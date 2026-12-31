@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2J3DRJLHXT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2J3DRJLHXT');
+  </script>
   <title>웨이렌터카 부산지점 · 실시간 예상 견적</title>
   <meta name="description" content="초량역 내방 · 부산역 · 김해공항 · 부산 전 지역 자택 딜리버리. 일반자차 포함 단기렌트·월렌트 예상 견적을 10초 만에 확인하세요." />
   <meta property="og:type" content="website" />
@@ -1736,6 +1744,27 @@
       const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
       const sep = isIos ? '&' : '?';
       window.location.href = `sms:${digits}${sep}body=${body}`;
+    });
+
+    // GA4 click tracking
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === 'function') gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (a) {
+        const href = a.getAttribute('href') || '';
+        if (href.includes('open.kakao.com')) {
+          trackEvent('click_kakao', { link_text: (a.textContent || '').trim() });
+        } else if (href.startsWith('tel:')) {
+          trackEvent('click_tel', { link_text: (a.textContent || '').trim() });
+        }
+      }
+      if (e.target.closest('#btnSendSms')) trackEvent('click_sms_quote');
+      if (e.target.closest('#tabShort')) trackEvent('switch_tab', { tab: 'short' });
+      if (e.target.closest('#tabMonthly')) trackEvent('switch_tab', { tab: 'monthly' });
     });
 
     // Init
