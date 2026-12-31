@@ -19,6 +19,7 @@
       --danger: #dc2626;
       --ok: #059669;
       --warn: #d97706;
+      --warn-soft: #fffbeb;
       --chip: #f1f5f9;
       --radius: 14px;
     }
@@ -32,6 +33,7 @@
         --muted: #94a3b8;
         --navy: #1e3a8a;
         --navy-soft: #172554;
+        --warn-soft: rgba(217, 119, 6, .16);
         --chip: #1e293b;
       }
     }
@@ -41,12 +43,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 104px;
+      padding-bottom: 108px;
+      user-select: none;
     }
+    input, textarea, select { user-select: text; }
     .header {
       background: linear-gradient(135deg, #0a1c52 0%, #163078 100%);
       color: #fff;
-      padding: 18px 16px 16px;
+      padding: 16px 16px 14px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -78,7 +82,7 @@
       max-width: 760px;
       margin: 6px auto 0;
       font-size: 12px;
-      color: rgba(255,255,255,.78);
+      color: rgba(255,255,255,.82);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -91,8 +95,8 @@
     }
     .toolbar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .search {
       flex: 1;
@@ -112,20 +116,70 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 0 12px;
-      font-size: 13px;
+      padding: 0 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
     .btn-sm:active { transform: scale(.98); }
+    .diff-box {
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, .35);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .diff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--warn);
+    }
+    .diff-list {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .diff-pill {
+      background: var(--surface);
+      border: 1px solid rgba(217, 119, 6, .32);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .diff-pill .arrow { color: var(--warn); font-weight: 800; margin: 0 2px; }
+    .diff-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .drag-tip {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 2px 9px;
+      text-align: right;
+    }
     .section {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 12px;
       margin-bottom: 10px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+      transition: border-color .12s ease, background-color .12s ease, box-shadow .12s ease;
+    }
+    .section.drop-over {
+      border-color: var(--accent);
+      border-style: dashed;
+      background: var(--navy-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
     }
     .sec-head {
       display: flex;
@@ -160,6 +214,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
+      min-height: 28px;
     }
     .car-chip {
       border: 1px solid var(--border);
@@ -172,14 +227,28 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      cursor: pointer;
-      transition: transform .08s ease, border-color .12s ease;
+      cursor: grab;
+      touch-action: manipulation;
+      transition: transform .08s ease, border-color .12s ease, opacity .12s ease;
     }
-    .car-chip:active { transform: scale(.96); }
+    .car-chip:active { cursor: grabbing; }
+    .car-chip.dragging { opacity: .35; transform: scale(.95); }
+    .car-chip.moved {
+      border-color: rgba(217, 119, 6, .6);
+      background: var(--warn-soft);
+    }
     .car-chip .memo {
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
+    }
+    .car-chip .from-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--warn);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
     .car-chip .age-badge {
       font-size: 10px;
@@ -189,11 +258,25 @@
       padding: 1px 5px;
       border-radius: 5px;
     }
-    .car-chip.dimmed { opacity: .28; }
+    .car-chip.dimmed { opacity: .24; }
     .empty-msg {
       font-size: 12px;
       color: var(--muted);
-      padding: 2px 0;
+      padding: 3px 0;
+    }
+    .drag-ghost {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      background: #0a1c52;
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(10, 28, 82, .35);
+      transform: translate(-50%, -125%) scale(1.05);
+      white-space: nowrap;
     }
     .age-box {
       background: var(--navy-soft);
@@ -217,7 +300,7 @@
       max-width: 760px;
       margin: 0 auto;
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
     .btn-primary {
       flex: 1;
@@ -226,7 +309,7 @@
       border-radius: 12px;
       background: #0a1c52;
       color: #fff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -237,10 +320,11 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 0 14px;
-      font-size: 13px;
+      padding: 0 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
     .backdrop {
       position: fixed;
@@ -383,8 +467,12 @@
   <main class="container">
     <div class="toolbar">
       <input class="search" id="searchInput" type="search" placeholder="차번호·차종 검색 (예: 6627, K5)" />
+      <button class="btn-sm" id="btnBaseline" type="button">📸 마감 기준점</button>
       <button class="btn-sm" id="btnAdd" type="button">+ 차량</button>
     </div>
+
+    <div class="diff-box" id="diffBox" style="display:none;"></div>
+    <div class="drag-tip">💡 짧게 탭: 수정 · 길게 눌러 드래그(PC 마우스 끌기): 즉시 이동</div>
 
     <div id="sections"></div>
 
@@ -405,8 +493,8 @@
       <p class="sheet-sub" id="editSub">위치를 선택하면 즉시 반영되고 대수가 자동 계산돼요.</p>
       <div class="loc-grid" id="locGrid"></div>
       <div id="memoWrap" style="display:none;">
-        <label class="field-label" for="memoInput">그 외 위치 메모 (예: 고왼, 좌동, 민락, 우암동)</label>
-        <input class="input" id="memoInput" type="text" placeholder="위치 메모 입력" />
+        <label class="field-label" for="memoInput">괄호 메모 (그 외·사고대차·배차불가용)</label>
+        <input class="input" id="memoInput" type="text" placeholder="예: 고왼, 우암동, 송, 공업사명 등" />
       </div>
       <label class="check-row">
         <input type="checkbox" id="age21Input" />
@@ -461,7 +549,7 @@
   <div class="toast" id="toast">복사됐어요!</div>
 
   <script>
-    const STORAGE_KEY = 'waybusan_ops_board_v1';
+    const STORAGE_KEY = 'waybusan_ops_board_v2';
     const FB_URL = 'https://waybusan-board-default-rtdb.asia-southeast1.firebasedatabase.app/opsBoard.json';
 
     const SECTIONS = [
@@ -475,6 +563,8 @@
       { id: 'accident', label: '사고대차', color: '#dc2626', showCount: false },
       { id: 'blocked', label: '배차불가', color: '#991b1b', showCount: false }
     ];
+    const SEC_MAP = Object.fromEntries(SECTIONS.map(s => [s.id, s.label]));
+    const MEMO_LOCS = new Set(['etc', 'accident', 'blocked']);
 
     const INITIAL_FLEET = [
       // 셀프 (14)
@@ -532,6 +622,12 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function makeBaselineMap(fleet) {
+      const m = {};
+      for (const c of fleet) m[c.id] = { loc: c.loc, memo: c.memo || '' };
+      return m;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -540,13 +636,19 @@
           if (Array.isArray(parsed.fleet)) return parsed;
         }
       } catch (e) {}
-      return { fleet: INITIAL_FLEET.map(c => ({ ...c })), updatedAt: '초기 데이터 · 2026-12-31' };
+      const init = INITIAL_FLEET.map(c => ({ ...c }));
+      return {
+        fleet: init,
+        updatedAt: '초기 데이터 · 2026-12-31',
+        baseline: makeBaselineMap(init),
+        baselineAt: '2026-12-31 초기 기준'
+      };
     }
 
-    function nowLabel() {
+    function nowLabel(suffix = '수정') {
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} 수정`;
+      return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())} ${suffix}`;
     }
 
     let state = loadState();
@@ -561,7 +663,13 @@
     }
 
     async function pushToServer() {
-      const payload = { fleet: state.fleet, updatedAt: state.updatedAt, ts: Date.now() };
+      const payload = {
+        fleet: state.fleet,
+        updatedAt: state.updatedAt,
+        baseline: state.baseline || makeBaselineMap(state.fleet),
+        baselineAt: state.baselineAt || '기준점',
+        ts: Date.now()
+      };
       lastPushAt = payload.ts;
       try {
         setSyncStatus('🔄 저장 중...');
@@ -573,7 +681,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         setSyncStatus('🟢 실시간 연결됨');
       } catch (e) {
-        setSyncStatus('🔴 오프라인 (재시도 중)');
+        setSyncStatus('🔴 오프라인');
         toast('서버 저장 실패 — 네트워크 확인');
       }
     }
@@ -582,7 +690,12 @@
       if (!data || !Array.isArray(data.fleet)) return;
       if (data.ts && data.ts === lastPushAt) return;
       isRemoteUpdating = true;
-      state = { fleet: data.fleet, updatedAt: data.updatedAt || nowLabel() };
+      state = {
+        fleet: data.fleet,
+        updatedAt: data.updatedAt || nowLabel(),
+        baseline: data.baseline || makeBaselineMap(data.fleet),
+        baselineAt: data.baselineAt || '기준점'
+      };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       render();
       isRemoteUpdating = false;
@@ -595,6 +708,12 @@
         const data = await res.json();
         if (data && Array.isArray(data.fleet)) {
           applyRemote(data);
+          // 기존 데이터에 baseline이 없으면 현재 상태를 기준점으로 1회 보강
+          if (!data.baseline) {
+            state.baseline = makeBaselineMap(state.fleet);
+            state.baselineAt = nowLabel('기준 저장');
+            await pushToServer();
+          }
         } else {
           await pushToServer();
         }
@@ -635,7 +754,7 @@
     }
 
     function saveState() {
-      state.updatedAt = nowLabel();
+      state.updatedAt = nowLabel('수정');
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       render();
       if (!isRemoteUpdating) pushToServer();
@@ -646,11 +765,31 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 1700);
+      toast._t = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
     function formatCarLine(c) {
       return c.memo ? `${c.model} ${c.num}(${c.memo})` : `${c.model} ${c.num}`;
+    }
+
+    function getMovedList() {
+      const base = state.baseline || {};
+      const moved = [];
+      for (const c of state.fleet) {
+        const b = base[c.id];
+        if (!b) continue;
+        const locChanged = b.loc !== c.loc;
+        const memoChanged = MEMO_LOCS.has(c.loc) && (b.memo || '') !== (c.memo || '');
+        if (locChanged || memoChanged) {
+          moved.push({
+            car: c,
+            fromLabel: b.memo ? `${SEC_MAP[b.loc] || b.loc}(${b.memo})` : (SEC_MAP[b.loc] || b.loc),
+            toLabel: c.memo ? `${SEC_MAP[c.loc] || c.loc}(${c.memo})` : (SEC_MAP[c.loc] || c.loc),
+            fromShort: SEC_MAP[b.loc] || b.loc
+          });
+        }
+      }
+      return moved;
     }
 
     function buildCopyText() {
@@ -678,10 +817,151 @@
       return lines.join('\n').trim();
     }
 
+    function moveCarDirect(carId, targetLoc) {
+      const c = state.fleet.find(x => x.id === carId);
+      if (!c) return;
+      if (c.loc === targetLoc && !MEMO_LOCS.has(targetLoc)) return;
+      if (MEMO_LOCS.has(targetLoc)) {
+        c.loc = targetLoc;
+        openEdit(c.id, true);
+        return;
+      }
+      const fromName = SEC_MAP[c.loc] || c.loc;
+      const toName = SEC_MAP[targetLoc] || targetLoc;
+      c.loc = targetLoc;
+      c.memo = '';
+      saveState();
+      toast(`${c.model} ${c.num}: ${fromName} → ${toName}`);
+    }
+
+    // 드래그 상태 (PC 마우스 + 모바일 터치 공용)
+    let draggingId = null;
+    let ghostEl = null;
+    let touchTimer = null;
+    let touchActive = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let suppressClickUntil = 0;
+
+    function clearDropHighlights() {
+      document.querySelectorAll('.section.drop-over').forEach(el => el.classList.remove('drop-over'));
+    }
+
+    function findSectionAt(x, y) {
+      const el = document.elementFromPoint(x, y);
+      return el ? el.closest('.section[data-sec]') : null;
+    }
+
+    function endTouchDrag(commit, x, y) {
+      clearTimeout(touchTimer);
+      if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+      document.querySelectorAll('.car-chip.dragging').forEach(el => el.classList.remove('dragging'));
+      if (touchActive && commit && draggingId) {
+        const secEl = findSectionAt(x, y);
+        if (secEl) {
+          const targetLoc = secEl.getAttribute('data-sec');
+          suppressClickUntil = Date.now() + 350;
+          moveCarDirect(draggingId, targetLoc);
+        }
+      }
+      clearDropHighlights();
+      touchActive = false;
+      draggingId = null;
+    }
+
+    function attachDragHandlers(btn, car) {
+      // PC HTML5 Drag & Drop
+      btn.setAttribute('draggable', 'true');
+      btn.addEventListener('dragstart', (e) => {
+        draggingId = car.id;
+        btn.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.setData('text/plain', car.id);
+          e.dataTransfer.effectAllowed = 'move';
+        }
+      });
+      btn.addEventListener('dragend', () => {
+        btn.classList.remove('dragging');
+        clearDropHighlights();
+        draggingId = null;
+      });
+
+      // 모바일 길게 눌러 드래그 (0.22초)
+      btn.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        clearTimeout(touchTimer);
+        touchTimer = setTimeout(() => {
+          touchActive = true;
+          draggingId = car.id;
+          btn.classList.add('dragging');
+          ghostEl = document.createElement('div');
+          ghostEl.className = 'drag-ghost';
+          ghostEl.textContent = `${car.model} ${car.num}`;
+          ghostEl.style.left = `${t.clientX}px`;
+          ghostEl.style.top = `${t.clientY}px`;
+          document.body.appendChild(ghostEl);
+          if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
+        }, 220);
+      }, { passive: true });
+
+      btn.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (!touchActive) {
+          if (Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 10) {
+            clearTimeout(touchTimer);
+          }
+          return;
+        }
+        e.preventDefault();
+        if (ghostEl) {
+          ghostEl.style.left = `${t.clientX}px`;
+          ghostEl.style.top = `${t.clientY}px`;
+        }
+        clearDropHighlights();
+        const secEl = findSectionAt(t.clientX, t.clientY);
+        if (secEl) secEl.classList.add('drop-over');
+      }, { passive: false });
+
+      btn.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0];
+        endTouchDrag(true, t.clientX, t.clientY);
+      });
+      btn.addEventListener('touchcancel', () => endTouchDrag(false, 0, 0));
+    }
+
     function render() {
       const q = $('searchInput').value.trim().toLowerCase();
       $('totalPill').textContent = `총 ${state.fleet.length}대`;
       $('updatedAt').textContent = state.updatedAt || '저장됨';
+
+      // 전날 대비 이동 요약
+      const movedList = getMovedList();
+      const movedMap = new Map(movedList.map(m => [m.car.id, m]));
+      const diffBox = $('diffBox');
+      if (movedList.length > 0) {
+        diffBox.style.display = 'block';
+        diffBox.innerHTML = `
+          <div class="diff-head">
+            <span>🔄 기준점 대비 이동 ${movedList.length}대</span>
+            <span style="font-size:11px;font-weight:600;color:var(--muted);">${state.baselineAt || '기준점'}</span>
+          </div>
+          <div class="diff-list">
+            ${movedList.map(m => `<span class="diff-pill">${m.car.model} ${m.car.num}: ${m.fromLabel}<span class="arrow">→</span>${m.toLabel}</span>`).join('')}
+          </div>
+        `;
+      } else {
+        diffBox.style.display = 'block';
+        diffBox.innerHTML = `
+          <div class="diff-head" style="color:var(--muted);">
+            <span>✅ 기준점 대비 이동 없음</span>
+            <span style="font-size:11px;font-weight:600;">${state.baselineAt || '기준점'}</span>
+          </div>
+          <div class="diff-hint">하루 마감 후 <strong>📸 마감 기준점</strong>을 눌러 두면 내일 이동한 차량만 노랗게 표시돼요.</div>
+        `;
+      }
 
       const container = $('sections');
       container.innerHTML = '';
@@ -690,6 +970,7 @@
         const items = state.fleet.filter(c => c.loc === sec.id);
         const card = document.createElement('section');
         card.className = 'section';
+        card.setAttribute('data-sec', sec.id);
         card.innerHTML = `
           <div class="sec-head">
             <div class="sec-title"><span class="dot" style="background:${sec.color}"></span>${sec.label}</div>
@@ -697,20 +978,42 @@
           </div>
           <div class="chips"></div>
         `;
+        // PC 드롭 이벤트
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          card.classList.add('drop-over');
+        });
+        card.addEventListener('dragleave', (e) => {
+          if (!card.contains(e.relatedTarget)) card.classList.remove('drop-over');
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drop-over');
+          const carId = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || draggingId;
+          if (carId) moveCarDirect(carId, sec.id);
+        });
+
         const chips = card.querySelector('.chips');
         if (!items.length) {
-          chips.innerHTML = '<span class="empty-msg">차량 없음</span>';
+          chips.innerHTML = '<span class="empty-msg">여기로 드래그해서 이동</span>';
         } else {
           for (const c of items) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'car-chip';
+            const mv = movedMap.get(c.id);
+            if (mv) btn.classList.add('moved');
             const match = !q || `${c.model} ${c.num} ${c.memo || ''}`.toLowerCase().includes(q);
             if (!match) btn.classList.add('dimmed');
             btn.innerHTML = `<span>${c.model} ${c.num}</span>` +
               (c.memo ? `<span class="memo">(${c.memo})</span>` : '') +
+              (mv ? `<span class="from-badge">${mv.fromShort}→</span>` : '') +
               (c.age21 ? `<span class="age-badge">21세</span>` : '');
-            btn.addEventListener('click', () => openEdit(c.id));
+            btn.addEventListener('click', () => {
+              if (Date.now() < suppressClickUntil) return;
+              openEdit(c.id);
+            });
+            attachDragHandlers(btn, c);
             chips.appendChild(btn);
           }
         }
@@ -727,14 +1030,14 @@
       $('ageBox').innerHTML = `<strong># 21세 차량 (${age21.length}대)</strong><br>${ageText || '없음'}`;
     }
 
-    function openEdit(id) {
+    function openEdit(id, focusMemo = false) {
       const c = state.fleet.find(x => x.id === id);
       if (!c) return;
       editingId = id;
       selectedLoc = c.loc;
       $('editTitle').textContent = `${c.model} ${c.num}`;
       $('memoInput').value = c.memo || '';
-      $('memoWrap').style.display = selectedLoc === 'etc' ? 'block' : 'none';
+      $('memoWrap').style.display = MEMO_LOCS.has(selectedLoc) ? 'block' : 'none';
       $('age21Input').checked = !!c.age21;
       const grid = $('locGrid');
       grid.innerHTML = '';
@@ -747,11 +1050,14 @@
           selectedLoc = sec.id;
           grid.querySelectorAll('.loc-btn').forEach(el => el.classList.remove('active'));
           b.classList.add('active');
-          $('memoWrap').style.display = selectedLoc === 'etc' ? 'block' : 'none';
+          $('memoWrap').style.display = MEMO_LOCS.has(selectedLoc) ? 'block' : 'none';
         });
         grid.appendChild(b);
       }
       $('editBackdrop').classList.add('open');
+      if (focusMemo && MEMO_LOCS.has(selectedLoc)) {
+        setTimeout(() => $('memoInput').focus(), 120);
+      }
     }
 
     function closeEdit() {
@@ -763,11 +1069,7 @@
       const c = state.fleet.find(x => x.id === editingId);
       if (!c) return;
       c.loc = selectedLoc;
-      if (selectedLoc === 'etc') {
-        c.memo = $('memoInput').value.trim();
-      } else if (selectedLoc !== 'blocked') {
-        c.memo = '';
-      }
+      c.memo = MEMO_LOCS.has(selectedLoc) ? $('memoInput').value.trim() : '';
       c.age21 = $('age21Input').checked;
       closeEdit();
       saveState();
@@ -788,6 +1090,15 @@
       if (e.target === $('editBackdrop')) closeEdit();
     });
 
+    // 마감 기준점 갱신
+    $('btnBaseline').addEventListener('click', () => {
+      if (!confirm('현재 차량 배치를 새 마감 기준점으로 저장할까요?\n(이전 기준점 대비 이동 표시가 초기화됩니다)')) return;
+      state.baseline = makeBaselineMap(state.fleet);
+      state.baselineAt = nowLabel('기준 저장');
+      saveState();
+      toast('📸 오늘 마감 기준점 저장 완료!');
+    });
+
     // 차량 추가
     const addLoc = $('addLoc');
     for (const sec of SECTIONS) {
@@ -796,9 +1107,8 @@
       opt.textContent = sec.label;
       addLoc.appendChild(opt);
     }
-
     addLoc.addEventListener('change', () => {
-      $('addMemoWrap').style.display = addLoc.value === 'etc' ? 'block' : 'none';
+      $('addMemoWrap').style.display = MEMO_LOCS.has(addLoc.value) ? 'block' : 'none';
     });
 
     $('btnAdd').addEventListener('click', () => {
@@ -824,7 +1134,7 @@
         model,
         num,
         loc: $('addLoc').value,
-        memo: $('addMemo').value.trim(),
+        memo: MEMO_LOCS.has($('addLoc').value) ? $('addMemo').value.trim() : '',
         age21: $('addAge21').checked
       });
       $('addBackdrop').classList.remove('open');
