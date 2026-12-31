@@ -785,6 +785,7 @@
               <h2 class="sec-title">차급 선택</h2>
             </div>
             <p class="sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
+            <div id="soldOutBanner" class="note-box hidden" style="background:var(--red-bg);color:var(--red);margin:-4px 0 12px;font-size:12px;"></div>
             <div id="carGrid" class="car-grid"></div>
           </div>
 
@@ -933,12 +934,17 @@
               <input id="custMemo" type="text" placeholder="희망 유종(가솔린/LPG), 카시트 등" />
             </div>
 
+            <div id="conflictBox" class="note-box hidden" style="background:var(--red-bg);color:var(--red);font-weight:700;border-left:3px solid var(--red);">
+              🚫 선택하신 일정은 해당 차급 마감 구간과 겹칩니다.<br />
+              <span style="font-weight:500;">날짜를 바꾸거나 다른 차급을 선택해 주세요.</span>
+            </div>
             <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);">
               ⚠ 아직 예약 확정이 아닙니다!<br />
               <span style="font-weight:500;opacity:.92;">오픈채팅·전화 상담으로 실제 배차 가능 여부와 최종 금액을 확인한 뒤 예약이 확정됩니다.</span>
             </div>
             <div class="note-box" style="margin-top:-4px;">
-              · 금·토·일 시작 24시간 블록은 주말 요금이 적용됩니다.
+              · 금·토·일 시작 24시간 블록은 주말 요금이 적용됩니다.<br />
+              · <span id="availUpdatedTxt">예약 현황 동기화 준비 중</span>
             </div>
 
             <div class="btn-stack">
@@ -1078,9 +1084,63 @@
 
     let config = loadConfig();
     let classes = loadClasses();
+    let availData = { updated_at: '', sold_out: {} };
     let selectedCarId = sessionStorage.getItem('wr_car') || 'semimid';
     let pickupPlace = '초량역 내방';
     let returnPlace = '초량역 내방';
+
+    function parseLocalDt(str) {
+      if (!str) return null;
+      return new Date(str.replace(' ', 'T') + (str.length === 16 ? ':00' : ''));
+    }
+
+    function fmtShortDt(str) {
+      if (!str) return '';
+      const p = str.split(' ');
+      const d = (p[0] || '').slice(5).replace('-', '/');
+      const t = (p[1] || '').slice(0, 5);
+      return t ? `${d} ${t}` : d;
+    }
+
+    function findConflict(carId, start, end) {
+      const list = (availData.sold_out && availData.sold_out[carId]) || [];
+      for (const slot of list) {
+        const s = parseLocalDt(slot.start);
+        const e = parseLocalDt(slot.end);
+        if (s && e && start < e && end > s) return slot;
+      }
+      return null;
+    }
+
+    function renderSoldOutBanner() {
+      const el = $('soldOutBanner');
+      if (!el) return;
+      const car = classes.find(c => c.id === selectedCarId) || classes[0];
+      const list = (availData.sold_out && availData.sold_out[car.id]) || [];
+      if (!list.length) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.classList.remove('hidden');
+      const tags = list.map(s => `${fmtShortDt(s.start)} ~ ${fmtShortDt(s.end)}`).join(' · ');
+      el.innerHTML = `<strong>🚫 ${car.name} 마감 일정</strong><br />${tags}`;
+    }
+
+    async function loadAvailability() {
+      try {
+        const res = await fetch(`availability.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && typeof json === 'object') {
+          availData = json;
+          if (json.updated_at && $('availUpdatedTxt')) {
+            $('availUpdatedTxt').textContent = `마감 현황 기준: ${json.updated_at} (정기 업데이트)`;
+          }
+          renderSoldOutBanner();
+          calcQuote();
+        }
+      } catch (e) {}
+    }
 
     const $ = id => document.getElementById(id);
     const fmt = n => Number(n || 0).toLocaleString('ko-KR');
@@ -1195,9 +1255,27 @@
       $('qRent').textContent = `${fmt(rent)}원`;
       $('qDelivery').textContent = delivCount ? `${fmt(delivery)}원 (${delivCount === 2 ? '왕복' : '편도'})` : '0원 (내방)';
       $('qTotal').textContent = fmt(total);
-      $('bbTotal').textContent = `${fmt(total)}원`;
 
-      return { car, sd, st, ed, et, hours, rent, delivery, delivCount, total, valid };
+      const conflict = valid ? findConflict(car.id, start, end) : null;
+      const cBox = $('conflictBox');
+      const btnCopy = $('btnCopy');
+      const btnSms = $('btnSendSms');
+      if (conflict) {
+        if (cBox) cBox.classList.remove('hidden');
+        if (btnCopy) { btnCopy.disabled = true; btnCopy.style.opacity = '.45'; btnCopy.textContent = '해당 일정 마감 (선택 불가)'; }
+        if (btnSms) { btnSms.disabled = true; btnSms.style.opacity = '.45'; }
+        $('bbSub').textContent = `${car.name} · 해당 일정 마감`;
+        $('bbTotal').textContent = '마감';
+        $('bbGoQuote').textContent = '일정 변경';
+      } else {
+        if (cBox) cBox.classList.add('hidden');
+        if (btnCopy) { btnCopy.disabled = false; btnCopy.style.opacity = '1'; btnCopy.textContent = '견적 문자 만들기 (복사용)'; }
+        if (btnSms) { btnSms.disabled = false; btnSms.style.opacity = '1'; }
+        $('bbTotal').textContent = `${fmt(total)}원`;
+        $('bbGoQuote').textContent = '견적 · 문의하기';
+      }
+
+      return { car, sd, st, ed, et, hours, rent, delivery, delivCount, total, valid, conflict };
     }
 
     function renderCars() {
@@ -1226,6 +1304,7 @@
           selectedCarId = btn.dataset.id;
           sessionStorage.setItem('wr_car', selectedCarId);
           renderCars();
+          renderSoldOutBanner();
           calcQuote();
         });
       });
@@ -1284,6 +1363,7 @@
     $('btnCopy').addEventListener('click', () => {
       const q = calcQuote();
       if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
+      if (q.conflict) { showToast('해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.'); return; }
       const txt = buildSummaryText(q);
       const wrap = $('summaryBoxWrap');
       const area = $('summaryText');
@@ -1365,6 +1445,7 @@
     $('btnSendSms').addEventListener('click', () => {
       const q = calcQuote();
       if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
+      if (q.conflict) { showToast('해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.'); return; }
       const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
       const body = encodeURIComponent(buildSummaryText(q));
       const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1377,6 +1458,7 @@
     renderCars();
     applyContactLinks();
     calcQuote();
+    loadAvailability();
   </script>
 </body>
 </html>
