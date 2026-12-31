@@ -7,91 +7,157 @@
   <title>웨이부산 차량 현황판</title>
   <style>
     :root {
-      --bg: #f3f5f9;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-2: #f7f8fb;
-      --border: #e2e6ef;
-      --text: #111827;
+      --surface-2: #f6f8fc;
+      --border: #dfe5ef;
+      --text: #0f172a;
       --muted: #64748b;
       --navy: #0a1c52;
-      --navy-soft: #eef2ff;
+      --navy-soft: #eaf0ff;
       --accent: #2563eb;
       --danger: #dc2626;
       --ok: #059669;
       --warn: #d97706;
       --warn-soft: #fffbeb;
-      --chip: #f1f5f9;
-      --radius: 14px;
+      --chip: #f8fafc;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, .05);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --surface: #131c31;
-        --surface-2: #18233d;
-        --border: #253354;
+        --bg: #070d1a;
+        --surface: #0f172a;
+        --surface-2: #162036;
+        --border: #23304c;
         --text: #f1f5f9;
         --muted: #94a3b8;
         --navy: #1e3a8a;
         --navy-soft: #172554;
         --warn-soft: rgba(217, 119, 6, .16);
-        --chip: #1e293b;
+        --chip: #162036;
+        --shadow: 0 6px 22px rgba(0, 0, 0, .28);
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(37,99,235,.07), transparent 42%),
+        var(--bg);
       color: var(--text);
       padding-bottom: 108px;
       user-select: none;
     }
     input, textarea, select { user-select: text; }
     .header {
-      background: linear-gradient(135deg, #0a1c52 0%, #163078 100%);
+      background: linear-gradient(135deg, #07143b 0%, #0d2363 55%, #173a91 100%);
       color: #fff;
-      padding: 16px 16px 14px;
+      padding: 18px 16px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 10px rgba(10, 28, 82, .18);
+      box-shadow: 0 6px 24px rgba(7, 20, 59, .24);
     }
     .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      max-width: 760px;
+      max-width: 980px;
       margin: 0 auto;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
     }
     .title {
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .total-pill {
-      background: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.14);
       border: 1px solid rgba(255,255,255,.28);
-      padding: 4px 10px;
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .sub-meta {
-      max-width: 760px;
-      margin: 6px auto 0;
-      font-size: 12px;
-      color: rgba(255,255,255,.82);
+      max-width: 980px;
+      margin: 8px auto 0;
+      font-size: 11.5px;
+      color: rgba(255,255,255,.8);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
+    .sync-badge {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
     .container {
-      max-width: 760px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 12px 12px 16px;
+      padding: 14px 12px 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .toolbar {
       display: flex;
@@ -100,141 +166,120 @@
     }
     .search {
       flex: 1;
-      height: 40px;
-      border-radius: 10px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 13px;
+      font-size: 14px;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .btn-sm {
+      height: 42px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       padding: 0 12px;
-      font-size: 14px;
-      outline: none;
-    }
-    .search:focus { border-color: var(--accent); }
-    .btn-sm {
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0 11px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: var(--shadow);
     }
     .btn-sm:active { transform: scale(.98); }
-    .diff-box {
-      background: var(--warn-soft);
-      border: 1px solid rgba(217, 119, 6, .35);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .diff-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 800;
-      color: var(--warn);
-    }
-    .diff-list {
-      margin-top: 7px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .diff-pill {
-      background: var(--surface);
-      border: 1px solid rgba(217, 119, 6, .32);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .diff-pill .arrow { color: var(--warn); font-weight: 800; margin: 0 2px; }
-    .diff-hint {
-      margin-top: 5px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .drag-tip {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 0 2px 9px;
-      text-align: right;
+    @media (min-width: 760px) {
+      .sections-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .section {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sec-color, var(--border));
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
-      transition: border-color .12s ease, background-color .12s ease, box-shadow .12s ease;
+      padding: 13px 13px 13px 12px;
+      box-shadow: var(--shadow);
+      transition: transform .12s ease, border-color .12s ease, background-color .12s ease, box-shadow .12s ease;
     }
     .section.drop-over {
       border-color: var(--accent);
+      border-left-color: var(--accent);
       border-style: dashed;
       background: var(--navy-soft);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+      transform: scale(1.01);
     }
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
       gap: 8px;
     }
     .sec-title {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       display: inline-block;
     }
     .count {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      min-height: 28px;
+      min-height: 30px;
     }
     .car-chip {
       border: 1px solid var(--border);
       background: var(--chip);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 7px 10px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       cursor: grab;
       touch-action: manipulation;
-      transition: transform .08s ease, border-color .12s ease, opacity .12s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      transition: transform .08s ease, border-color .12s ease, opacity .12s ease, box-shadow .12s ease;
     }
+    .car-chip:hover { border-color: var(--accent); box-shadow: 0 3px 8px rgba(37,99,235,.1); }
     .car-chip:active { cursor: grabbing; }
-    .car-chip.dragging { opacity: .35; transform: scale(.95); }
+    .car-chip .num {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .car-chip.dragging { opacity: .32; transform: scale(.94); }
     .car-chip.moved {
-      border-color: rgba(217, 119, 6, .6);
+      border-color: rgba(217, 119, 6, .65);
       background: var(--warn-soft);
     }
     .car-chip .memo {
@@ -290,17 +335,66 @@
     .bottom-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: var(--surface);
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       z-index: 30;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, .08);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      .bottom-bar { background: rgba(15,23,42,.88); }
     }
     .bottom-inner {
-      max-width: 760px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
-      gap: 7px;
+      gap: 8px;
+    }
+    .diff-box {
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, .35);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+    }
+    .diff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--warn);
+    }
+    .diff-list {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .diff-pill {
+      background: var(--surface);
+      border: 1px solid rgba(217, 119, 6, .32);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .diff-pill .arrow { color: var(--warn); font-weight: 800; margin: 0 3px; }
+    .diff-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .drag-tip {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 2px 9px;
+      text-align: right;
     }
     .btn-primary {
       flex: 1;
@@ -455,16 +549,21 @@
 <body>
   <header class="header">
     <div class="header-top">
-      <div class="title">★ 부산지점 차량 현황판</div>
+      <div class="brand-wrap">
+        <div class="brand-logo">W</div>
+        <div class="title">웨이부산 차량 현황판</div>
+      </div>
       <div class="total-pill" id="totalPill">총 43대</div>
     </div>
     <div class="sub-meta">
       <span id="updatedAt">초기 데이터 · 2026-12-31</span>
-      <span id="syncStatus">🟡 연결 중...</span>
+      <span class="sync-badge" id="syncStatus">🟡 연결 중...</span>
     </div>
   </header>
 
   <main class="container">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
     <div class="toolbar">
       <input class="search" id="searchInput" type="search" placeholder="차번호·차종 검색 (예: 6627, K5)" />
       <button class="btn-sm" id="btnBaseline" type="button">📸 마감 기준점</button>
@@ -474,7 +573,7 @@
     <div class="diff-box" id="diffBox" style="display:none;"></div>
     <div class="drag-tip">💡 짧게 탭: 수정 · 길게 눌러 드래그(PC 마우스 끌기): 즉시 이동</div>
 
-    <div id="sections"></div>
+    <div class="sections-grid" id="sections"></div>
 
     <div class="age-box" id="ageBox"></div>
   </main>
@@ -937,9 +1036,35 @@
       $('totalPill').textContent = `총 ${state.fleet.length}대`;
       $('updatedAt').textContent = state.updatedAt || '저장됨';
 
-      // 전날 대비 이동 요약
+      // 전날 대비 이동 요약 + KPI 카드
       const movedList = getMovedList();
       const movedMap = new Map(movedList.map(m => [m.car.id, m]));
+      const cBy = (ids) => state.fleet.filter(c => ids.includes(c.loc)).length;
+      const rentCnt = cBy(['self', 'monthly', 'accident']);
+      const parkCnt = cBy(['branch', 'road', 'choeup', 'sasang', 'etc']);
+      const blockCnt = cBy(['blocked']);
+      $('kpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">전체 보유</div>
+          <div class="kpi-val">${state.fleet.length}<span style="font-size:13px;font-weight:700;color:var(--muted);">대</span></div>
+          <div class="kpi-sub">배차불가 ${blockCnt}대 포함</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">대여중</div>
+          <div class="kpi-val" style="color:var(--accent);">${rentCnt}<span style="font-size:13px;font-weight:700;color:var(--muted);">대</span></div>
+          <div class="kpi-sub">셀프 ${cBy(['self'])} · 월렌트 ${cBy(['monthly'])} · 사고 ${cBy(['accident'])}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">보관 · 대기</div>
+          <div class="kpi-val" style="color:var(--ok);">${parkCnt}<span style="font-size:13px;font-weight:700;color:var(--muted);">대</span></div>
+          <div class="kpi-sub">지점 ${cBy(['branch'])} · 노면 ${cBy(['road'])} · 외곽 ${cBy(['choeup','sasang','etc'])}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">기준점 대비 이동</div>
+          <div class="kpi-val" style="color:${movedList.length ? 'var(--warn)' : 'var(--muted)'};">${movedList.length}<span style="font-size:13px;font-weight:700;color:var(--muted);">대</span></div>
+          <div class="kpi-sub">${movedList.length ? '노란 표시 확인' : '변동 없음'}</div>
+        </div>
+      `;
       const diffBox = $('diffBox');
       if (movedList.length > 0) {
         diffBox.style.display = 'block';
@@ -971,6 +1096,7 @@
         const card = document.createElement('section');
         card.className = 'section';
         card.setAttribute('data-sec', sec.id);
+        card.style.setProperty('--sec-color', sec.color);
         card.innerHTML = `
           <div class="sec-head">
             <div class="sec-title"><span class="dot" style="background:${sec.color}"></span>${sec.label}</div>
@@ -1005,7 +1131,7 @@
             if (mv) btn.classList.add('moved');
             const match = !q || `${c.model} ${c.num} ${c.memo || ''}`.toLowerCase().includes(q);
             if (!match) btn.classList.add('dimmed');
-            btn.innerHTML = `<span>${c.model} ${c.num}</span>` +
+            btn.innerHTML = `<span>${c.model}</span><span class="num">${c.num}</span>` +
               (c.memo ? `<span class="memo">(${c.memo})</span>` : '') +
               (mv ? `<span class="from-badge">${mv.fromShort}→</span>` : '') +
               (c.age21 ? `<span class="age-badge">21세</span>` : '');
