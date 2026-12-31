@@ -1079,9 +1079,9 @@
     }
 
     function updateAutoScroll(clientY) {
-      const edge = 72;
-      if (clientY < edge) autoScrollSpeed = -Math.ceil((edge - clientY) / 7);
-      else if (clientY > window.innerHeight - edge) autoScrollSpeed = Math.ceil((clientY - (window.innerHeight - edge)) / 7);
+      const edge = 52;
+      if (clientY < edge) autoScrollSpeed = -Math.ceil((edge - clientY) / 6);
+      else if (clientY > window.innerHeight - edge) autoScrollSpeed = Math.ceil((clientY - (window.innerHeight - edge)) / 6);
       else autoScrollSpeed = 0;
       if (autoScrollSpeed !== 0 && !autoScrollRaf) {
         autoScrollRaf = requestAnimationFrame(runAutoScroll);
@@ -1112,12 +1112,14 @@
       clearDropHighlights();
       autoScrollSpeed = 0;
       if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       touchActive = false;
       draggingId = null;
     }
 
     function attachDragHandlers(btn, car) {
-      // PC HTML5 Drag & Drop (폰은 스크롤 간섭 방지를 위해 원터치 클릭 이동 전용)
+      // PC HTML5 Drag & Drop
       btn.setAttribute('draggable', 'true');
       btn.addEventListener('dragstart', (e) => {
         draggingId = car.id;
@@ -1132,6 +1134,55 @@
         clearDropHighlights();
         draggingId = null;
       });
+
+      // 모바일 길게 눌러 드래그 (0.2초 발동 시 페이지 스크롤 완전 잠금 → 위·아래 끝에서만 자동 스크롤)
+      btn.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        clearTimeout(touchTimer);
+        touchTimer = setTimeout(() => {
+          touchActive = true;
+          draggingId = car.id;
+          btn.classList.add('dragging');
+          document.body.style.overflow = 'hidden';
+          document.documentElement.style.overflow = 'hidden';
+          ghostEl = document.createElement('div');
+          ghostEl.className = 'drag-ghost';
+          ghostEl.textContent = `${car.model} ${car.num}`;
+          ghostEl.style.left = `${t.clientX}px`;
+          ghostEl.style.top = `${t.clientY}px`;
+          document.body.appendChild(ghostEl);
+          if (navigator.vibrate) try { navigator.vibrate(18); } catch (err) {}
+        }, 200);
+      }, { passive: true });
+
+      btn.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (!touchActive) {
+          if (Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 8) {
+            clearTimeout(touchTimer);
+          }
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        if (ghostEl) {
+          ghostEl.style.left = `${t.clientX}px`;
+          ghostEl.style.top = `${t.clientY}px`;
+        }
+        updateAutoScroll(t.clientY);
+        clearDropHighlights();
+        const secEl = findSectionAt(t.clientX, t.clientY);
+        if (secEl) secEl.classList.add('drop-over');
+      }, { passive: false });
+
+      btn.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0];
+        endTouchDrag(true, t.clientX, t.clientY);
+      });
+      btn.addEventListener('touchcancel', () => endTouchDrag(false, 0, 0));
     }
 
     function render() {
