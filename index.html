@@ -1110,8 +1110,8 @@
             </div>
 
             <div id="conflictBox" class="note-box hidden" style="background:var(--red-bg);color:var(--red);font-weight:700;border-left:3px solid var(--red);">
-              🚫 선택하신 일정은 해당 차급 마감 구간과 겹칩니다.<br />
-              <span style="font-weight:500;">날짜를 바꾸거나 다른 차급을 선택해 주세요.</span>
+              🚫 선택하신 일정은 해당 차급 마감 구간과 겹칩니다.
+              <div id="conflictSuggest" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-weight:600;"></div>
             </div>
             <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);">
               ⚠ 아직 예약 확정이 아닙니다!<br />
@@ -1288,6 +1288,36 @@
       return null;
     }
 
+    function findNextOpenStart(carId, desiredStart, durationMs) {
+      let cur = new Date(desiredStart.getTime());
+      for (let i = 0; i < 40; i++) {
+        const end = new Date(cur.getTime() + durationMs);
+        const cf = findConflict(carId, cur, end);
+        if (!cf) return cur;
+        const cfEnd = parseLocalDt(cf.end);
+        if (!cfEnd || cfEnd <= cur) break;
+        const nextMs = Math.ceil(cfEnd.getTime() / 1800000) * 1800000;
+        cur = new Date(nextMs);
+        if (cur.getHours() >= 22) {
+          cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 9, 0, 0);
+        } else if (cur.getHours() < 8) {
+          cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate(), 9, 0, 0);
+        }
+      }
+      return null;
+    }
+
+    function fmtBtnDt(d) {
+      const w = ['일','월','화','수','목','금','토'][d.getDay()];
+      return `${d.getMonth() + 1}/${d.getDate()}(${w}) ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function findAltCars(curCar, start, end) {
+      const avail = classes.filter(c => c.id !== curCar.id && !findConflict(c.id, start, end));
+      avail.sort((a, b) => Math.abs(a.weekday - curCar.weekday) - Math.abs(b.weekday - curCar.weekday));
+      return avail.slice(0, 3);
+    }
+
     function renderSoldOutBanner() {
       const el = $('soldOutBanner');
       if (!el) return;
@@ -1439,6 +1469,57 @@
       const btnSms = $('btnSendSms');
       if (conflict) {
         if (cBox) cBox.classList.remove('hidden');
+        const sug = $('conflictSuggest');
+        if (sug) {
+          sug.innerHTML = '';
+          const nextStart = findNextOpenStart(car.id, start, diffMs);
+          if (nextStart) {
+            const nextEnd = new Date(nextStart.getTime() + diffMs);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-secondary';
+            btn.style.cssText = 'width:100%;padding:9px 10px;font-size:12px;border-color:var(--red);color:var(--text);background:var(--card);';
+            btn.textContent = `📅 ${fmtBtnDt(nextStart)}부터 가능해요 →`;
+            btn.addEventListener('click', () => {
+              $('startDate').value = toDateStr(nextStart);
+              $('startTime').value = `${pad(nextStart.getHours())}:${pad(nextStart.getMinutes())}`;
+              $('endDate').value = toDateStr(nextEnd);
+              $('endTime').value = `${pad(nextEnd.getHours())}:${pad(nextEnd.getMinutes())}`;
+              renderCalendar();
+              calcQuote();
+              showToast(`${fmtBtnDt(nextStart)}로 이동했어요!`);
+            });
+            sug.appendChild(btn);
+          }
+          const alts = findAltCars(car, start, end);
+          if (alts.length) {
+            const lbl = document.createElement('div');
+            lbl.style.cssText = 'font-size:11px;color:var(--text);opacity:.85;margin-top:2px;';
+            lbl.textContent = '같은 날짜에 바로 가능한 비슷한 차급';
+            sug.appendChild(lbl);
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;';
+            alts.forEach(ac => {
+              const diff = ac.weekday - car.weekday;
+              const diffTxt = diff === 0 ? '동일가' : (diff > 0 ? `+${Math.round(diff/10000)}만` : `${Math.round(diff/10000)}만`);
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'chip';
+              b.style.cssText = 'padding:6px 10px;font-size:11.5px;background:var(--card);color:var(--text);border-color:var(--line);';
+              b.textContent = `${ac.name} (${diffTxt})`;
+              b.addEventListener('click', () => {
+                selectedCarId = ac.id;
+                renderCars();
+                renderSoldOutBanner();
+                renderCalendar();
+                calcQuote();
+                showToast(`${ac.name} 차급으로 바꿨어요!`);
+              });
+              row.appendChild(b);
+            });
+            sug.appendChild(row);
+          }
+        }
         if (btnCopy) { btnCopy.disabled = true; btnCopy.style.opacity = '.45'; btnCopy.textContent = '해당 일정 마감 (선택 불가)'; }
         if (btnSms) { btnSms.disabled = true; btnSms.style.opacity = '.45'; }
         $('bbSub').textContent = `${car.name} · 해당 일정 마감`;
@@ -1446,6 +1527,7 @@
         $('bbGoQuote').textContent = '일정 변경';
       } else {
         if (cBox) cBox.classList.add('hidden');
+        if ($('conflictSuggest')) $('conflictSuggest').innerHTML = '';
         if (btnCopy) { btnCopy.disabled = false; btnCopy.style.opacity = '1'; btnCopy.textContent = '견적 문자 만들기 (복사용)'; }
         if (btnSms) { btnSms.disabled = false; btnSms.style.opacity = '1'; }
         $('bbTotal').textContent = `${fmt(total)}원`;
