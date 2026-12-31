@@ -777,7 +777,7 @@
     const FB_URL = 'https://waybusan-board-default-rtdb.asia-southeast1.firebasedatabase.app/opsBoard.json';
 
     const SECTIONS = [
-      { id: 'self', label: '셀프', color: '#2563eb', showCount: false },
+      { id: 'self', label: '단기', color: '#2563eb', showCount: false },
       { id: 'monthly', label: '월렌트', color: '#7c3aed', showCount: true, prefix: '현 ' },
       { id: 'branch', label: '지점', color: '#059669', showCount: true, prefix: '' },
       { id: 'road', label: '노면', color: '#0891b2', showCount: false },
@@ -1117,7 +1117,7 @@
     }
 
     function attachDragHandlers(btn, car) {
-      // PC HTML5 Drag & Drop
+      // PC HTML5 Drag & Drop (폰은 스크롤 간섭 방지를 위해 원터치 클릭 이동 전용)
       btn.setAttribute('draggable', 'true');
       btn.addEventListener('dragstart', (e) => {
         draggingId = car.id;
@@ -1132,52 +1132,6 @@
         clearDropHighlights();
         draggingId = null;
       });
-
-      // 모바일 길게 눌러 드래그 (0.22초)
-      btn.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const t = e.touches[0];
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-        clearTimeout(touchTimer);
-        touchTimer = setTimeout(() => {
-          touchActive = true;
-          draggingId = car.id;
-          btn.classList.add('dragging');
-          ghostEl = document.createElement('div');
-          ghostEl.className = 'drag-ghost';
-          ghostEl.textContent = `${car.model} ${car.num}`;
-          ghostEl.style.left = `${t.clientX}px`;
-          ghostEl.style.top = `${t.clientY}px`;
-          document.body.appendChild(ghostEl);
-          if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
-        }, 220);
-      }, { passive: true });
-
-      btn.addEventListener('touchmove', (e) => {
-        const t = e.touches[0];
-        if (!touchActive) {
-          if (Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 10) {
-            clearTimeout(touchTimer);
-          }
-          return;
-        }
-        e.preventDefault();
-        if (ghostEl) {
-          ghostEl.style.left = `${t.clientX}px`;
-          ghostEl.style.top = `${t.clientY}px`;
-        }
-        updateAutoScroll(t.clientY);
-        clearDropHighlights();
-        const secEl = findSectionAt(t.clientX, t.clientY);
-        if (secEl) secEl.classList.add('drop-over');
-      }, { passive: false });
-
-      btn.addEventListener('touchend', (e) => {
-        const t = e.changedTouches[0];
-        endTouchDrag(true, t.clientX, t.clientY);
-      });
-      btn.addEventListener('touchcancel', () => endTouchDrag(false, 0, 0));
     }
 
     function render() {
@@ -1201,7 +1155,7 @@
         <div class="kpi-card">
           <div class="kpi-label">대여중</div>
           <div class="kpi-val" style="color:var(--accent);">${rentCnt}<span style="font-size:13px;font-weight:700;color:var(--muted);">대</span></div>
-          <div class="kpi-sub">셀프 ${cBy(['self'])} · 월렌트 ${cBy(['monthly'])} · 사고 ${cBy(['accident'])}</div>
+          <div class="kpi-sub">단기 ${cBy(['self'])} · 월렌트 ${cBy(['monthly'])} · 사고 ${cBy(['accident'])}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">보관 · 대기</div>
