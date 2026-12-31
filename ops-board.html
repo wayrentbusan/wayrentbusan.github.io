@@ -691,7 +691,7 @@
     <div class="toolbar">
       <input class="search" id="searchInput" type="search" placeholder="번호·차종 검색" />
       <button class="btn-sm" id="btnDensity" type="button">크게</button>
-      <button class="btn-sm" id="btnBaseline" type="button">📸 기준점</button>
+      <button class="btn-sm" id="btnBaseline" type="button">📸 마감 저장</button>
       <button class="btn-sm" id="btnAdd" type="button">+ 추가</button>
     </div>
 
@@ -726,7 +726,7 @@
       </label>
       <div class="sheet-actions">
         <button class="btn-danger" id="btnDelete" type="button">삭제</button>
-        <button class="btn-primary" id="btnSaveEdit" type="button" style="height:44px;">저장</button>
+        <button class="btn-primary" id="btnSaveEdit" type="button" style="height:44px;">완료</button>
       </div>
     </div>
   </div>
@@ -1318,7 +1318,19 @@
           selectedLoc = sec.id;
           grid.querySelectorAll('.loc-btn').forEach(el => el.classList.remove('active'));
           b.classList.add('active');
-          $('memoWrap').style.display = MEMO_LOCS.has(selectedLoc) ? 'block' : 'none';
+          if (MEMO_LOCS.has(selectedLoc)) {
+            $('memoWrap').style.display = 'block';
+            setTimeout(() => $('memoInput').focus(), 80);
+          } else {
+            const fromName = SEC_MAP[c.loc] || c.loc;
+            const toName = SEC_MAP[selectedLoc] || selectedLoc;
+            c.loc = selectedLoc;
+            c.memo = '';
+            c.age21 = $('age21Input').checked;
+            closeEdit();
+            saveState();
+            toast(`${c.model} ${c.num}: ${fromName} → ${toName}`);
+          }
         });
         grid.appendChild(b);
       }
@@ -1332,6 +1344,14 @@
       $('editBackdrop').classList.remove('open');
       editingId = null;
     }
+
+    $('age21Input').addEventListener('change', () => {
+      const c = state.fleet.find(x => x.id === editingId);
+      if (!c) return;
+      c.age21 = $('age21Input').checked;
+      saveState();
+      toast(c.age21 ? '21세 차량으로 표시했어요' : '21세 표시를 해제했어요');
+    });
 
     $('btnSaveEdit').addEventListener('click', () => {
       const c = state.fleet.find(x => x.id === editingId);
