@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>웨이렌터카 부산지점 예약</title>
+  <title>웨이렌터카 부산지점 · 실시간 예상 견적</title>
+  <meta name="description" content="초량역 내방 · 부산역 · 김해공항 · 부산 전 지역 자택 딜리버리. 일반자차 포함 단기렌트·월렌트 예상 견적을 10초 만에 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="웨이렌터카 부산지점 · 실시간 예상 견적" />
+  <meta property="og:description" content="초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리. 1일 500km, 일반자차 포함 예상 견적 바로 확인!" />
+  <meta property="og:url" content="https://wayrentbusan.github.io/" />
+  <meta property="og:image" content="https://wayrentbusan.github.io/img/og-thumb.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="웨이렌터카 부산지점 · 실시간 예상 견적" />
+  <meta name="twitter:description" content="일반자차 포함 단기렌트·월렌트 예상 견적을 10초 만에 확인하세요." />
+  <meta name="twitter:image" content="https://wayrentbusan.github.io/img/og-thumb.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A1C52'/><text x='32' y='44' font-family='sans-serif' font-weight='900' font-size='32' text-anchor='middle' fill='white'>W.</text></svg>" />
   <style>
     :root {
       --ground: #F4F6FA;
@@ -730,6 +741,10 @@
           <span>초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리</span>
         </div>
       </div>
+      <div class="seg" role="tablist" aria-label="대여 구분">
+        <button id="tabShort" class="active" type="button">단기</button>
+        <button id="tabMonthly" type="button">월렌트</button>
+      </div>
     </div>
 
     <!-- 고객 화면 -->
@@ -936,12 +951,85 @@
                 <a class="btn btn-kakao" id="linkKakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 문의</a>
                 <a class="btn btn-secondary" id="linkTel" href="tel:01059630331">전화 상담</a>
               </div>
+              <button type="button" class="btn btn-secondary" id="btnSendMail" style="width:100%;">📩 이메일로 문의 남기기 (카톡 없이 접수)</button>
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- 월렌트 화면 -->
+    <div id="viewMonthly" class="hidden">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h2>부산 월렌트,<br />약정 주행거리별 예상 요금</h2>
+            <p>이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />1,000km 상향 시 +10만 원 (초과 단가 1km당 200원보다 유리!)</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <strong>일반자차 포함</strong>
+            <span>기본 요금 포함</span>
+          </div>
+          <div class="trust-item">
+            <strong>기본 2,000km</strong>
+            <span>1,000km당 +10만</span>
+          </div>
+          <div class="trust-item">
+            <strong>만 26세 이상</strong>
+            <span>운전경력 1년 이상</span>
+          </div>
+          <div class="trust-item">
+            <strong>초량역 내방</strong>
+            <span>부산 전역 딜리버리</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="sec-head">
+          <span class="step-num">1</span>
+          <h2 class="sec-title">월 약정 주행거리 선택</h2>
+        </div>
+        <div class="chips" id="mKmChips" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <button type="button" class="chip active" data-km="2000">월 2,000km<small>기본</small></button>
+          <button type="button" class="chip" data-km="3000">월 3,000km<small>+10만 원</small></button>
+          <button type="button" class="chip" data-km="4000">월 4,000km<small>+20만 원</small></button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="sec-head">
+          <span class="step-num">2</span>
+          <h2 class="sec-title">차급별 예상 월 이용료</h2>
+        </div>
+        <p class="sub">재고·연식·계약 기간에 따라 변동되며, 오픈채팅·전화 상담 후 최종 확정됩니다.</p>
+        <div id="monthlyGrid" class="car-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);margin-top:0;">
+          ⚠ 아직 예약 확정이 아닙니다!<br />
+          <span style="font-weight:500;opacity:.92;">월렌트 차량별 배차 가능 일정과 보증금 조건은 상담 후 안내·확정됩니다.</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 월렌트 문의</a>
+          <a class="btn btn-secondary" href="tel:01059630331">전화 상담</a>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- 숨김 메일 접수 폼 (무료 formsubmit.co 연동) -->
+  <form id="hiddenMailForm" action="https://formsubmit.co/sh.lee@wayrent.co.kr" method="POST" target="_blank" class="hidden">
+    <input type="hidden" name="_subject" id="fmSubject" value="[웨이렌터카 웹 견적 문의]" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="견적내용" id="fmBody" />
+    <input type="hidden" name="성함" id="fmName" />
+    <input type="hidden" name="연락처" id="fmPhone" />
+  </form>
 
   <!-- Mobile sticky summary bar -->
   <div class="bottom-bar" id="bottomBar">
@@ -1219,6 +1307,86 @@
       } catch (e) {
         showToast('아래 박스를 길게 눌러 복사해 주세요.');
       }
+    });
+
+    // Tabs (단기 / 월렌트)
+    const MONTHLY_DATA = [
+      { id: 'compact', name: '경차', ex: '레이 · 모닝', img: 'img/compact.jpg', base2k: 520000, note: '보증금 30만 · 확정 전' },
+      { id: 'ssuv', name: '소형 SUV', ex: '셀토스', img: 'img/ssuv.jpg', base2k: 780000, note: '3~4개월 · 보증금 50만' },
+      { id: 'msuv_lpg', name: '준중형 SUV (LPG)', ex: '스포티지 LPG', img: 'img/msuv.jpg', base2k: 800000, note: '3~4개월 · 보증금 50만' },
+      { id: 'msuv_gas', name: '준중형 SUV (가솔린)', ex: '스포티지 가솔린', img: 'img/msuv.jpg', base2k: 830000, note: '3~4개월 · 보증금 50만' },
+      { id: 'semimid', name: '준중형', ex: '아반떼', img: 'img/semimid.jpg', base2k: 0, rangeTxt: '월 58~70만 원대', note: '연식·조건별 상담' },
+      { id: 'mid', name: '중형', ex: 'K5 · 쏘나타', img: 'img/mid.jpg', base2k: 0, rangeTxt: '월 67~75만 원대', note: '연식·조건별 상담' },
+      { id: 'large', name: '대형', ex: '그랜저 · K8', img: 'img/large.jpg', base2k: 0, rangeTxt: '월 110만 원대~', note: '연식·조건별 상담' },
+      { id: 'lsuv', name: '중형 SUV', ex: '쏘렌토 · 싼타페', img: 'img/lsuv.jpg', base2k: 0, rangeTxt: '월 120~130만 원대', note: '연식·조건별 상담' }
+    ];
+    let selectedKm = 2000;
+
+    function renderMonthly() {
+      const extra = (selectedKm - 2000) / 1000 * 100000;
+      $('monthlyGrid').innerHTML = MONTHLY_DATA.map(m => {
+        const priceHtml = m.base2k
+          ? `<span class="car-price">월 ${fmt(m.base2k + extra)}원</span>`
+          : `<span class="car-price">${m.rangeTxt}</span>`;
+        return `
+          <div class="car-card" style="cursor:default;">
+            <div class="car-img-wrap">
+              <img src="${m.img}" alt="${m.name}" loading="lazy" />
+              <span class="car-tag">월 ${fmt(selectedKm)}km</span>
+            </div>
+            <div class="car-body">
+              <div class="car-name">${m.name}</div>
+              <div class="car-ex">${m.ex}</div>
+              <div class="car-price-line">
+                ${priceHtml}
+                <span class="car-price-sub">${m.note}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('tabShort').addEventListener('click', () => {
+      $('tabShort').classList.add('active');
+      $('tabMonthly').classList.remove('active');
+      $('viewCustomer').classList.remove('hidden');
+      $('viewMonthly').classList.add('hidden');
+      $('bottomBar').classList.remove('hidden');
+    });
+    $('tabMonthly').addEventListener('click', () => {
+      $('tabMonthly').classList.add('active');
+      $('tabShort').classList.remove('active');
+      $('viewMonthly').classList.remove('hidden');
+      $('viewCustomer').classList.add('hidden');
+      $('bottomBar').classList.add('hidden');
+      renderMonthly();
+    });
+    $('mKmChips').querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        $('mKmChips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        selectedKm = Number(ch.dataset.km) || 2000;
+        renderMonthly();
+      });
+    });
+
+    // 이메일 바로 문의 접수
+    $('btnSendMail').addEventListener('click', () => {
+      const q = calcQuote();
+      if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
+      const phone = $('custPhone').value.trim();
+      if (!phone) {
+        $('custPhone').focus();
+        showToast('회신받으실 연락처를 입력해 주세요!');
+        return;
+      }
+      $('fmSubject').value = `[웨이렌터카 웹 문의] ${q.car.name} · ${q.sd} (${fmt(q.total)}원)`;
+      $('fmBody').value = buildSummaryText(q);
+      $('fmName').value = $('custName').value.trim() || '미입력';
+      $('fmPhone').value = phone;
+      $('hiddenMailForm').submit();
+      showToast('이메일 문의 창을 열었어요! 전송 확인만 누르시면 됩니다.');
     });
 
     // Init
