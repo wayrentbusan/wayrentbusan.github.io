@@ -47,7 +47,7 @@
         radial-gradient(circle at top right, rgba(37,99,235,.07), transparent 42%),
         var(--bg);
       color: var(--text);
-      padding-bottom: 108px;
+      padding-bottom: 72px;
       user-select: none;
     }
     input, textarea, select { user-select: text; }
@@ -155,12 +155,20 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .sections-grid .section[data-sec="self"] { grid-column: span 2; }
     @media (min-width: 820px) {
+      .container { max-width: 1440px; padding: 8px 14px 10px; }
+      .header-top, .sub-meta, .bottom-inner { max-width: 1440px; }
       .sections-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .sections-grid .section[data-sec="self"] { grid-column: span 2; }
+      .sections-grid .section[data-sec="self"] { grid-column: span 1; }
+      .section { padding: 8px 10px; }
+      .chips { gap: 5px; }
+      .car-chip { padding: 5px 8px; font-size: 12px; }
+      .header { padding: 9px 14px 8px; }
+      .bottom-bar { padding: 7px 14px; }
+      .btn-primary, .btn-sub { height: 38px; font-size: 13.5px; }
     }
     .section {
       background: var(--surface);
@@ -229,7 +237,10 @@
       margin-bottom: 6px;
       font-size: 11px;
     }
-    .drag-tip { font-size: 10.5px; color: var(--muted); margin: 0 2px 5px; text-align: right; }
+    .drag-tip { display: none; }
+    @media (max-width: 819px) {
+      .drag-tip { display: block; font-size: 10.5px; color: var(--muted); margin: 0 2px 5px; text-align: right; }
+    }
     .age-box {
       background: var(--navy-soft);
       border: 1px solid rgba(37, 99, 235, .25);
