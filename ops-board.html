@@ -404,8 +404,10 @@
       <h3 class="sheet-title" id="editTitle">차량 이동</h3>
       <p class="sheet-sub" id="editSub">위치를 선택하면 즉시 반영되고 대수가 자동 계산돼요.</p>
       <div class="loc-grid" id="locGrid"></div>
-      <label class="field-label" for="memoInput">괄호 메모 (예: 고왼, 좌동, 민락, 우암동, 송)</label>
-      <input class="input" id="memoInput" type="text" placeholder="없으면 비워 두세요" />
+      <div id="memoWrap" style="display:none;">
+        <label class="field-label" for="memoInput">그 외 위치 메모 (예: 고왼, 좌동, 민락, 우암동)</label>
+        <input class="input" id="memoInput" type="text" placeholder="위치 메모 입력" />
+      </div>
       <label class="check-row">
         <input type="checkbox" id="age21Input" />
         <span>21세 차량으로 표시</span>
@@ -428,8 +430,10 @@
       <input class="input" id="addNum" type="text" inputmode="numeric" placeholder="4자리 번호" />
       <label class="field-label" for="addLoc">현재 위치</label>
       <select class="input" id="addLoc"></select>
-      <label class="field-label" for="addMemo">괄호 메모 (선택)</label>
-      <input class="input" id="addMemo" type="text" placeholder="없으면 비워 두세요" />
+      <div id="addMemoWrap" style="display:none;">
+        <label class="field-label" for="addMemo">그 외 위치 메모 (선택)</label>
+        <input class="input" id="addMemo" type="text" placeholder="예: 고왼, 좌동, 민락, 우암동" />
+      </div>
       <label class="check-row">
         <input type="checkbox" id="addAge21" />
         <span>21세 차량</span>
@@ -647,6 +651,7 @@
       selectedLoc = c.loc;
       $('editTitle').textContent = `${c.model} ${c.num}`;
       $('memoInput').value = c.memo || '';
+      $('memoWrap').style.display = selectedLoc === 'etc' ? 'block' : 'none';
       $('age21Input').checked = !!c.age21;
       const grid = $('locGrid');
       grid.innerHTML = '';
@@ -659,6 +664,7 @@
           selectedLoc = sec.id;
           grid.querySelectorAll('.loc-btn').forEach(el => el.classList.remove('active'));
           b.classList.add('active');
+          $('memoWrap').style.display = selectedLoc === 'etc' ? 'block' : 'none';
         });
         grid.appendChild(b);
       }
@@ -674,7 +680,11 @@
       const c = state.fleet.find(x => x.id === editingId);
       if (!c) return;
       c.loc = selectedLoc;
-      c.memo = $('memoInput').value.trim();
+      if (selectedLoc === 'etc') {
+        c.memo = $('memoInput').value.trim();
+      } else if (selectedLoc !== 'blocked') {
+        c.memo = '';
+      }
       c.age21 = $('age21Input').checked;
       closeEdit();
       saveState();
@@ -704,11 +714,16 @@
       addLoc.appendChild(opt);
     }
 
+    addLoc.addEventListener('change', () => {
+      $('addMemoWrap').style.display = addLoc.value === 'etc' ? 'block' : 'none';
+    });
+
     $('btnAdd').addEventListener('click', () => {
       $('addModel').value = '';
       $('addNum').value = '';
       $('addMemo').value = '';
       $('addLoc').value = 'branch';
+      $('addMemoWrap').style.display = 'none';
       $('addAge21').checked = false;
       $('addBackdrop').classList.add('open');
     });
