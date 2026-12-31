@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>웨이부산 차량 현황판</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #f7f8fb;
+      --border: #e2e6ef;
+      --text: #111827;
+      --muted: #64748b;
+      --navy: #0a1c52;
+      --navy-soft: #eef2ff;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --ok: #059669;
+      --warn: #d97706;
+      --chip: #f1f5f9;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-2: #18233d;
+        --border: #253354;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --navy: #1e3a8a;
+        --navy-soft: #172554;
+        --chip: #1e293b;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 104px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0a1c52 0%, #163078 100%);
+      color: #fff;
+      padding: 18px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(10, 28, 82, .18);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .total-pill {
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sub-meta {
+      max-width: 760px;
+      margin: 6px auto 0;
+      font-size: 12px;
+      color: rgba(255,255,255,.78);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px 16px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .btn-sm {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sm:active { transform: scale(.98); }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .car-chip {
+      border: 1px solid var(--border);
+      background: var(--chip);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform .08s ease, border-color .12s ease;
+    }
+    .car-chip:active { transform: scale(.96); }
+    .car-chip .memo {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .car-chip .age-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: #2563eb;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .car-chip.dimmed { opacity: .28; }
+    .empty-msg {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 0;
+    }
+    .age-box {
+      background: var(--navy-soft);
+      border: 1px solid rgba(37, 99, 235, .25);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .age-box strong { color: var(--accent); }
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, .08);
+    }
+    .bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-primary {
+      flex: 1;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: #0a1c52;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:active { transform: scale(.99); }
+    .btn-sub {
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .sheet-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .loc-btn {
+      padding: 11px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .loc-btn.active {
+      background: #0a1c52;
+      color: #fff;
+      border-color: #0a1c52;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 11px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-danger {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(220,38,38,.3);
+      background: rgba(220,38,38,.08);
+      color: var(--danger);
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preview-box {
+      width: 100%;
+      min-height: 300px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: inherit;
+      margin-bottom: 12px;
+      resize: vertical;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="title">★ 부산지점 차량 현황판</div>
+      <div class="total-pill" id="totalPill">총 43대</div>
+    </div>
+    <div class="sub-meta">
+      <span id="updatedAt">초기 데이터 · 2026-12-31</span>
+      <span>차량 터치 → 위치 이동</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <input class="search" id="searchInput" type="search" placeholder="차번호·차종 검색 (예: 6627, K5)" />
+      <button class="btn-sm" id="btnAdd" type="button">+ 차량</button>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="age-box" id="ageBox"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="btn-sub" id="btnPreview" type="button">미리보기</button>
+      <button class="btn-primary" id="btnCopy" type="button">📋 단톡방용 복사</button>
+    </div>
+  </div>
+
+  <!-- 이동/수정 시트 -->
+  <div class="backdrop" id="editBackdrop">
+    <div class="sheet">
+      <h3 class="sheet-title" id="editTitle">차량 이동</h3>
+      <p class="sheet-sub" id="editSub">위치를 선택하면 즉시 반영되고 대수가 자동 계산돼요.</p>
+      <div class="loc-grid" id="locGrid"></div>
+      <label class="field-label" for="memoInput">괄호 메모 (예: 고왼, 좌동, 민락, 우암동, 송)</label>
+      <input class="input" id="memoInput" type="text" placeholder="없으면 비워 두세요" />
+      <label class="check-row">
+        <input type="checkbox" id="age21Input" />
+        <span>21세 차량으로 표시</span>
+      </label>
+      <div class="sheet-actions">
+        <button class="btn-danger" id="btnDelete" type="button">삭제</button>
+        <button class="btn-primary" id="btnSaveEdit" type="button" style="height:44px;">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 추가 시트 -->
+  <div class="backdrop" id="addBackdrop">
+    <div class="sheet">
+      <h3 class="sheet-title">새 차량 추가</h3>
+      <p class="sheet-sub">목록에 없는 차량을 추가할 수 있어요.</p>
+      <label class="field-label" for="addModel">차종 (예: K5, 아반떼, 카니발)</label>
+      <input class="input" id="addModel" type="text" placeholder="차종 입력" />
+      <label class="field-label" for="addNum">뒷번호 4자리 (예: 6627)</label>
+      <input class="input" id="addNum" type="text" inputmode="numeric" placeholder="4자리 번호" />
+      <label class="field-label" for="addLoc">현재 위치</label>
+      <select class="input" id="addLoc"></select>
+      <label class="field-label" for="addMemo">괄호 메모 (선택)</label>
+      <input class="input" id="addMemo" type="text" placeholder="없으면 비워 두세요" />
+      <label class="check-row">
+        <input type="checkbox" id="addAge21" />
+        <span>21세 차량</span>
+      </label>
+      <div class="sheet-actions">
+        <button class="btn-sub" id="btnCancelAdd" type="button" style="height:44px;">닫기</button>
+        <button class="btn-primary" id="btnConfirmAdd" type="button" style="height:44px;">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 미리보기/수동 복사 시트 -->
+  <div class="backdrop" id="previewBackdrop">
+    <div class="sheet">
+      <h3 class="sheet-title">단톡방 전송 문구</h3>
+      <p class="sheet-sub">아래 텍스트를 바로 복사해 단톡방에 붙여 넣으세요.</p>
+      <textarea class="preview-box" id="previewText" readonly></textarea>
+      <div class="sheet-actions">
+        <button class="btn-sub" id="btnClosePreview" type="button" style="height:44px;">닫기</button>
+        <button class="btn-primary" id="btnCopyFromPreview" type="button" style="height:44px;">전체 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사됐어요!</div>
+
+  <script>
+    const STORAGE_KEY = 'waybusan_ops_board_v1';
+
+    const SECTIONS = [
+      { id: 'self', label: '셀프', color: '#2563eb', showCount: false },
+      { id: 'monthly', label: '월렌트', color: '#7c3aed', showCount: true, prefix: '현 ' },
+      { id: 'branch', label: '지점', color: '#059669', showCount: true, prefix: '' },
+      { id: 'road', label: '노면', color: '#0891b2', showCount: false },
+      { id: 'choeup', label: '초읍', color: '#ea580c', showCount: false },
+      { id: 'sasang', label: '사상', color: '#ca8a04', showCount: false },
+      { id: 'etc', label: '그 외', color: '#64748b', showCount: false },
+      { id: 'accident', label: '사고대차', color: '#dc2626', showCount: false },
+      { id: 'blocked', label: '배차불가', color: '#991b1b', showCount: false }
+    ];
+
+    const INITIAL_FLEET = [
+      // 셀프 (14)
+      { id: '6637', model: 'K5', num: '6637', loc: 'self', memo: '', age21: false },
+      { id: '6625', model: '아반떼', num: '6625', loc: 'self', memo: '', age21: false },
+      { id: '6626', model: '아반떼', num: '6626', loc: 'self', memo: '', age21: true },
+      { id: '6632', model: '쏘나타', num: '6632', loc: 'self', memo: '', age21: false },
+      { id: '6649', model: '모닝', num: '6649', loc: 'self', memo: '', age21: false },
+      { id: '9354', model: '셀토스', num: '9354', loc: 'self', memo: '', age21: false },
+      { id: '6631', model: '스포티지', num: '6631', loc: 'self', memo: '', age21: false },
+      { id: '6653', model: '스포티지', num: '6653', loc: 'self', memo: '', age21: false },
+      { id: '6634', model: '쏘렌토', num: '6634', loc: 'self', memo: '', age21: false },
+      { id: '6658', model: '싼타페', num: '6658', loc: 'self', memo: '', age21: false },
+      { id: '6606', model: '팰리', num: '6606', loc: 'self', memo: '', age21: false },
+      { id: '6615', model: '팰리', num: '6615', loc: 'self', memo: '', age21: false },
+      { id: '6656', model: '카니발', num: '6656', loc: 'self', memo: '', age21: false },
+      { id: '2851', model: '스타리아', num: '2851', loc: 'self', memo: '', age21: false },
+      // 월렌트 (8)
+      { id: '1590', model: 'K5', num: '1590', loc: 'monthly', memo: '', age21: false },
+      { id: '6601', model: 'K5', num: '6601', loc: 'monthly', memo: '', age21: false },
+      { id: '6603', model: 'K5', num: '6603', loc: 'monthly', memo: '', age21: false },
+      { id: '9836', model: 'K5', num: '9836', loc: 'monthly', memo: '', age21: false },
+      { id: '6618', model: 'K8', num: '6618', loc: 'monthly', memo: '', age21: false },
+      { id: '9814', model: '아반떼', num: '9814', loc: 'monthly', memo: '', age21: false },
+      { id: '6621', model: '레이', num: '6621', loc: 'monthly', memo: '', age21: false },
+      { id: '6623', model: '레이', num: '6623', loc: 'monthly', memo: '', age21: false },
+      // 지점 (7)
+      { id: '6602', model: 'K5', num: '6602', loc: 'branch', memo: '', age21: false },
+      { id: '6627', model: '아반떼', num: '6627', loc: 'branch', memo: '', age21: true },
+      { id: '6655', model: '아반떼', num: '6655', loc: 'branch', memo: '', age21: true },
+      { id: '6660', model: '아반떼', num: '6660', loc: 'branch', memo: '', age21: true },
+      { id: '6630', model: '쏘나타', num: '6630', loc: 'branch', memo: '', age21: false },
+      { id: '6633', model: '쏘나타', num: '6633', loc: 'branch', memo: '', age21: false },
+      { id: '6659', model: '쏘나타', num: '6659', loc: 'branch', memo: '', age21: false },
+      // 노면 (4)
+      { id: '6654', model: '아반떼', num: '6654', loc: 'road', memo: '', age21: true },
+      { id: '6635', model: '싼타페', num: '6635', loc: 'road', memo: '', age21: false },
+      { id: '6638', model: '카니발', num: '6638', loc: 'road', memo: '', age21: false },
+      { id: '2852', model: '스타리아', num: '2852', loc: 'road', memo: '', age21: false },
+      // 초읍 (1)
+      { id: '8652', model: '테슬라', num: '8652', loc: 'choeup', memo: '', age21: false },
+      // 사상 (3)
+      { id: '6620', model: '스포티지', num: '6620', loc: 'sasang', memo: '', age21: false },
+      { id: '6663', model: '카니발', num: '6663', loc: 'sasang', memo: '', age21: false },
+      { id: '6629', model: '스타리아', num: '6629', loc: 'sasang', memo: '', age21: false },
+      // 그 외 (5)
+      { id: '6665', model: '그랜저', num: '6665', loc: 'etc', memo: '고왼', age21: false },
+      { id: '6622', model: '레이', num: '6622', loc: 'etc', memo: '좌동', age21: false },
+      { id: '6661', model: '캐스퍼', num: '6661', loc: 'etc', memo: '민락', age21: false },
+      { id: '6666', model: '셀토스', num: '6666', loc: 'etc', memo: '우암동', age21: false },
+      { id: '6624', model: '카니발', num: '6624', loc: 'etc', memo: '우암동', age21: false },
+      // 배차불가 (1)
+      { id: '9821', model: 'K5', num: '9821', loc: 'blocked', memo: '송', age21: false }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.fleet)) return parsed;
+        }
+      } catch (e) {}
+      return { fleet: INITIAL_FLEET.map(c => ({ ...c })), updatedAt: '초기 데이터 · 2026-12-31' };
+    }
+
+    function nowLabel() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} 수정`;
+    }
+
+    let state = loadState();
+    let editingId = null;
+    let selectedLoc = null;
+
+    function saveState() {
+      state.updatedAt = nowLabel();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    }
+
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 1700);
+    }
+
+    function formatCarLine(c) {
+      return c.memo ? `${c.model} ${c.num}(${c.memo})` : `${c.model} ${c.num}`;
+    }
+
+    function buildCopyText() {
+      const lines = [`★부산지점 차량 현황★ ${state.fleet.length}대`];
+      for (const sec of SECTIONS) {
+        const items = state.fleet.filter(c => c.loc === sec.id);
+        let heading = `# ${sec.label}`;
+        if (sec.showCount) heading += `(${sec.prefix || ''}${items.length}대)`;
+        lines.push(heading);
+        for (const c of items) lines.push(formatCarLine(c));
+        lines.push('');
+      }
+      const age21 = state.fleet.filter(c => c.age21);
+      lines.push('# 21세 차량');
+      if (age21.length) {
+        const grouped = {};
+        for (const c of age21) {
+          if (!grouped[c.model]) grouped[c.model] = [];
+          grouped[c.model].push(c.num);
+        }
+        for (const [m, nums] of Object.entries(grouped)) {
+          lines.push(`${m} ${nums.join(', ')}`);
+        }
+      }
+      return lines.join('\n').trim();
+    }
+
+    function render() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      $('totalPill').textContent = `총 ${state.fleet.length}대`;
+      $('updatedAt').textContent = state.updatedAt || '저장됨';
+
+      const container = $('sections');
+      container.innerHTML = '';
+
+      for (const sec of SECTIONS) {
+        const items = state.fleet.filter(c => c.loc === sec.id);
+        const card = document.createElement('section');
+        card.className = 'section';
+        card.innerHTML = `
+          <div class="sec-head">
+            <div class="sec-title"><span class="dot" style="background:${sec.color}"></span>${sec.label}</div>
+            <div class="count">${items.length}대</div>
+          </div>
+          <div class="chips"></div>
+        `;
+        const chips = card.querySelector('.chips');
+        if (!items.length) {
+          chips.innerHTML = '<span class="empty-msg">차량 없음</span>';
+        } else {
+          for (const c of items) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'car-chip';
+            const match = !q || `${c.model} ${c.num} ${c.memo || ''}`.toLowerCase().includes(q);
+            if (!match) btn.classList.add('dimmed');
+            btn.innerHTML = `<span>${c.model} ${c.num}</span>` +
+              (c.memo ? `<span class="memo">(${c.memo})</span>` : '') +
+              (c.age21 ? `<span class="age-badge">21세</span>` : '');
+            btn.addEventListener('click', () => openEdit(c.id));
+            chips.appendChild(btn);
+          }
+        }
+        container.appendChild(card);
+      }
+
+      const age21 = state.fleet.filter(c => c.age21);
+      const grouped = {};
+      for (const c of age21) {
+        if (!grouped[c.model]) grouped[c.model] = [];
+        grouped[c.model].push(c.num);
+      }
+      const ageText = Object.entries(grouped).map(([m, nums]) => `${m} ${nums.join(', ')}`).join(' · ');
+      $('ageBox').innerHTML = `<strong># 21세 차량 (${age21.length}대)</strong><br>${ageText || '없음'}`;
+    }
+
+    function openEdit(id) {
+      const c = state.fleet.find(x => x.id === id);
+      if (!c) return;
+      editingId = id;
+      selectedLoc = c.loc;
+      $('editTitle').textContent = `${c.model} ${c.num}`;
+      $('memoInput').value = c.memo || '';
+      $('age21Input').checked = !!c.age21;
+      const grid = $('locGrid');
+      grid.innerHTML = '';
+      for (const sec of SECTIONS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'loc-btn' + (sec.id === selectedLoc ? ' active' : '');
+        b.textContent = sec.label;
+        b.addEventListener('click', () => {
+          selectedLoc = sec.id;
+          grid.querySelectorAll('.loc-btn').forEach(el => el.classList.remove('active'));
+          b.classList.add('active');
+        });
+        grid.appendChild(b);
+      }
+      $('editBackdrop').classList.add('open');
+    }
+
+    function closeEdit() {
+      $('editBackdrop').classList.remove('open');
+      editingId = null;
+    }
+
+    $('btnSaveEdit').addEventListener('click', () => {
+      const c = state.fleet.find(x => x.id === editingId);
+      if (!c) return;
+      c.loc = selectedLoc;
+      c.memo = $('memoInput').value.trim();
+      c.age21 = $('age21Input').checked;
+      closeEdit();
+      saveState();
+      toast('위치 반영 완료!');
+    });
+
+    $('btnDelete').addEventListener('click', () => {
+      const c = state.fleet.find(x => x.id === editingId);
+      if (!c) return;
+      if (!confirm(`${c.model} ${c.num} 차량을 목록에서 삭제할까요?`)) return;
+      state.fleet = state.fleet.filter(x => x.id !== editingId);
+      closeEdit();
+      saveState();
+      toast('삭제했어요');
+    });
+
+    $('editBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('editBackdrop')) closeEdit();
+    });
+
+    // 차량 추가
+    const addLoc = $('addLoc');
+    for (const sec of SECTIONS) {
+      const opt = document.createElement('option');
+      opt.value = sec.id;
+      opt.textContent = sec.label;
+      addLoc.appendChild(opt);
+    }
+
+    $('btnAdd').addEventListener('click', () => {
+      $('addModel').value = '';
+      $('addNum').value = '';
+      $('addMemo').value = '';
+      $('addLoc').value = 'branch';
+      $('addAge21').checked = false;
+      $('addBackdrop').classList.add('open');
+    });
+    $('btnCancelAdd').addEventListener('click', () => $('addBackdrop').classList.remove('open'));
+    $('addBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('addBackdrop')) $('addBackdrop').classList.remove('open');
+    });
+    $('btnConfirmAdd').addEventListener('click', () => {
+      const model = $('addModel').value.trim();
+      const num = $('addNum').value.trim();
+      if (!model || !num) { toast('차종과 번호를 입력해 주세요'); return; }
+      const id = `${num}_${Date.now()}`;
+      state.fleet.push({
+        id,
+        model,
+        num,
+        loc: $('addLoc').value,
+        memo: $('addMemo').value.trim(),
+        age21: $('addAge21').checked
+      });
+      $('addBackdrop').classList.remove('open');
+      saveState();
+      toast('차량 추가 완료!');
+    });
+
+    // 복사 & 미리보기
+    function copyText(txt, openFallback = false) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          toast('단톡방용 문구 복사 완료!');
+        }).catch(() => {
+          if (openFallback) openPreview();
+          else fallbackExecCopy(txt);
+        });
+      } else {
+        fallbackExecCopy(txt);
+      }
+    }
+
+    function fallbackExecCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('단톡방용 문구 복사 완료!');
+      } catch (e) {
+        openPreview();
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openPreview() {
+      $('previewText').value = buildCopyText();
+      $('previewBackdrop').classList.add('open');
+    }
+
+    $('btnCopy').addEventListener('click', () => copyText(buildCopyText(), true));
+    $('btnPreview').addEventListener('click', openPreview);
+    $('btnClosePreview').addEventListener('click', () => $('previewBackdrop').classList.remove('open'));
+    $('previewBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('previewBackdrop')) $('previewBackdrop').classList.remove('open');
+    });
+    $('btnCopyFromPreview').addEventListener('click', () => {
+      const ta = $('previewText');
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      copyText(ta.value, false);
+    });
+
+    $('searchInput').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
