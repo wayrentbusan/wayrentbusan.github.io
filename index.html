@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>웨이렌터카 부산지점 예약</title>
+  <style>
+    :root {
+      --ground: #F4F6FA;
+      --card: #FFFFFF;
+      --fill: #F1F3F6;
+      --text: #111318;
+      --quiet: #5F6673;
+      --faint: #98A0AD;
+      --navy: #0A1C52;
+      --navy-2: #14307A;
+      --navy-soft: rgba(10, 28, 82, .08);
+      --key: #0A1C52;
+      --on-key: #FFFFFF;
+      --green: #0A8450;
+      --green-bg: rgba(10, 132, 80, .10);
+      --amber: #B26A00;
+      --amber-bg: rgba(178, 106, 0, .12);
+      --red: #C62828;
+      --red-bg: rgba(198, 40, 40, .10);
+      --radius-card: 20px;
+      --radius-ctl: 12px;
+      --line: rgba(17, 19, 24, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #0D1016;
+        --card: #161A23;
+        --fill: rgba(255, 255, 255, .07);
+        --text: #F4F6FA;
+        --quiet: #AEB5C4;
+        --faint: #788092;
+        --navy: #142B6E;
+        --navy-2: #1F3E99;
+        --navy-soft: rgba(110, 148, 255, .16);
+        --key: #FFFFFF;
+        --on-key: #0A1C52;
+        --green: #4BD693;
+        --green-bg: rgba(75, 214, 147, .14);
+        --amber: #F5B54D;
+        --amber-bg: rgba(245, 181, 77, .16);
+        --red: #FF6B6B;
+        --red-bg: rgba(255, 107, 107, .16);
+        --line: rgba(255, 255, 255, .08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px calc(102px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 820px) {
+      .wrap { padding: 20px 20px calc(48px + env(safe-area-inset-bottom)); }
+    }
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #0A1C52, #1D3D99);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+    .brand-txt { min-width: 0; }
+    .brand-txt h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-txt span {
+      display: block;
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,.09);
+    }
+    .seg button:active, .btn:active, .car-card:active, .chip:active, .faq-q:active {
+      transform: scale(.97);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(120% 130% at 95% 10%, #1F44A8 0%, #0A1C52 55%, #071338 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      margin-bottom: 14px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: rgba(255,255,255,.8);
+      line-height: 1.48;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (min-width: 600px) {
+      .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .trust-item {
+      background: rgba(255,255,255,.11);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .trust-item span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,.74);
+      margin-top: 2px;
+    }
+
+    /* Layout */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .grid-main {
+        grid-template-columns: 1.22fr .78fr;
+        align-items: start;
+      }
+      .sticky-col {
+        position: sticky;
+        top: 16px;
+      }
+    }
+    .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .sub {
+      font-size: 12px;
+      color: var(--quiet);
+      margin: -6px 0 12px;
+      line-height: 1.4;
+    }
+
+    /* Car Cards */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .car-card {
+      appearance: none;
+      border: 2px solid transparent;
+      width: 100%;
+      text-align: left;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 120ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+    .car-card.active {
+      border-color: var(--key);
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(10, 28, 82, .12);
+    }
+    .car-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 560 / 340;
+      background: #F1F3F6;
+      overflow: hidden;
+    }
+    .car-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .car-sel-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      opacity: 0;
+      transform: scale(.9);
+      transition: opacity 140ms ease-out, transform 140ms ease-out;
+    }
+    .car-card.active .car-sel-dot { opacity: 1; transform: scale(1); }
+    .car-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(17,19,24,.72);
+      color: #FFFFFF;
+    }
+    .car-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .car-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .car-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .car-seat {
+      font-size: 11px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .car-ex {
+      font-size: 11.5px;
+      color: var(--quiet);
+      line-height: 1.3;
+    }
+    .car-price-line {
+      margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .car-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .car-price-sub {
+      font-size: 11px;
+      color: var(--quiet);
+    }
+
+    /* Form */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      margin-bottom: 10px;
+    }
+    .field-row .field { margin-bottom: 0; }
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--quiet);
+    }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--radius-ctl);
+      background: var(--fill);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 520px) {
+      .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+    .chip small {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--quiet);
+      margin-top: 1px;
+    }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .chip.active small {
+      color: var(--on-key);
+      opacity: .78;
+    }
+
+    /* Quote Card */
+    .quote-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .quote-preview img {
+      width: 78px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #F1F3F6;
+    }
+    .quote-preview-info strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .quote-preview-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      padding: 6px 0;
+      gap: 8px;
+    }
+    .quote-row span:first-child { color: var(--quiet); }
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0 8px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .quote-total .lbl { font-size: 14px; font-weight: 700; }
+    .quote-total .amt { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; }
+    .quote-total .unit { font-size: 15px; color: var(--quiet); margin-left: 2px; font-weight: 600; }
+    .note-box {
+      background: var(--fill);
+      border-radius: var(--radius-ctl);
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.55;
+      margin: 10px 0 12px;
+    }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      appearance: none;
+      border: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-ctl);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .btn-primary { background: var(--key); color: var(--on-key); }
+    .btn-secondary { background: var(--fill); color: var(--text); }
+    .btn-kakao { background: #FEE500; color: #191919; }
+    .btn-danger { background: var(--red-bg); color: var(--red); min-height: 34px; font-size: 12px; padding: 0 10px; }
+    .hidden { display: none !important; }
+
+    /* Location & FAQ */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13.5px;
+    }
+    .info-row span { color: var(--quiet); flex-shrink: 0; }
+    .info-row strong { text-align: right; font-weight: 700; }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-q {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      width: 100%;
+      text-align: left;
+      padding: 13px 0;
+      min-height: 46px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 0 13px;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.55;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-arrow {
+      font-size: 12px;
+      color: var(--quiet);
+      transition: transform 150ms ease-out;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* Sticky bottom bar (mobile) */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: var(--card);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, .10);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .bottom-bar { display: none; }
+    }
+    .bb-price {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .bb-price span {
+      font-size: 11px;
+      color: var(--quiet);
+    }
+    .bb-price strong {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .bb-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      border: 0;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Admin */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .kpi .k-lbl { font-size: 12px; color: var(--quiet); }
+    .kpi .k-val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .inq-item {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 8px;
+    }
+    .inq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .inq-name { font-size: 15px; font-weight: 700; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .badge-new { background: var(--amber-bg); color: var(--amber); }
+    .badge-ok { background: var(--green-bg); color: var(--green); }
+    .badge-cancel { background: var(--red-bg); color: var(--red); }
+    .inq-detail { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+    .inq-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mini-btn {
+      appearance: none;
+      border: 0;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn.active { background: var(--key); color: var(--on-key); }
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+    }
+    .rate-name { font-size: 13px; font-weight: 600; }
+    .empty {
+      text-align: center;
+      color: var(--quiet);
+      font-size: 13px;
+      padding: 20px 12px;
+      line-height: 1.5;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 28px rgba(0,0,0,.22);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease-out;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-mark">W.</div>
+        <div class="brand-txt">
+          <h1>웨이렌터카 부산지점</h1>
+          <span>초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 고객 화면 -->
+    <div id="viewCustomer">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h2>중개 수수료 없이,<br />직거래 예상 요금 바로 확인</h2>
+            <p>이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />견적 문자 복사 후 오픈채팅·전화로 재고 확인이 끝나야 최종 확정돼요.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <strong>일반자차 포함</strong>
+            <span>기본 요금 포함</span>
+          </div>
+          <div class="trust-item">
+            <strong>1일 500km</strong>
+            <span>초과 1km당 200원</span>
+          </div>
+          <div class="trust-item">
+            <strong>만 26세 이상</strong>
+            <span>운전경력 1년 이상</span>
+          </div>
+          <div class="trust-item">
+            <strong>딜리버리 1만</strong>
+            <span>편도 · 내방 0원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <div class="stack">
+          <!-- 1. 차급 선택 -->
+          <div class="card">
+            <div class="sec-head">
+              <span class="step-num">1</span>
+              <h2 class="sec-title">차급 선택</h2>
+            </div>
+            <p class="sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
+            <div id="carGrid" class="car-grid"></div>
+          </div>
+
+          <!-- 2. 대여 일정 -->
+          <div class="card">
+            <div class="sec-head">
+              <span class="step-num">2</span>
+              <h2 class="sec-title">대여 일정</h2>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="startDate">인수일</label>
+                <input id="startDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="startTime">인수 시각</label>
+                <select id="startTime"></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="endDate">반납일</label>
+                <input id="endDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="endTime">반납 시각</label>
+                <select id="endTime"></select>
+              </div>
+            </div>
+            <p class="sub" style="margin:2px 0 0;">· 24시간 미만 단독 대여는 1일 요금 · 추가 1시간은 일 요금 10%(11시간↑는 1일 일괄)</p>
+          </div>
+
+          <!-- 3. 인수 / 반납 장소 -->
+          <div class="card">
+            <div class="sec-head">
+              <span class="step-num">3</span>
+              <h2 class="sec-title">인수 · 반납 장소</h2>
+            </div>
+            <div class="field">
+              <label>인수 장소</label>
+              <div class="chips" id="pickupChips">
+                <button type="button" class="chip active" data-val="초량역 내방">초량역 내방<small>0원</small></button>
+                <button type="button" class="chip" data-val="부산역">부산역<small>+10,000원</small></button>
+                <button type="button" class="chip" data-val="김해공항">김해공항<small>+10,000원</small></button>
+                <button type="button" class="chip" data-val="부산 자택">부산 자택<small>+10,000원</small></button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>반납 장소</label>
+              <div class="chips" id="returnChips">
+                <button type="button" class="chip active" data-val="초량역 내방">초량역 내방<small>0원</small></button>
+                <button type="button" class="chip" data-val="부산역">부산역<small>+10,000원</small></button>
+                <button type="button" class="chip" data-val="김해공항">김해공항<small>+10,000원</small></button>
+                <button type="button" class="chip" data-val="부산 자택">부산 자택<small>+10,000원</small></button>
+              </div>
+            </div>
+            <div class="field hidden" id="addrWrap" style="margin-top:10px;margin-bottom:0;">
+              <label for="addrInput">딜리버리 주소 (부산 지역)</label>
+              <input id="addrInput" type="text" placeholder="예: 부산 동구 초량동 ○○아파트" />
+            </div>
+          </div>
+
+          <!-- 위치 및 이용 안내 -->
+          <div class="card">
+            <div class="sec-head">
+              <h2 class="sec-title">이용 안내 & 자주 묻는 질문</h2>
+            </div>
+            <div class="info-row">
+              <span>초량역 내방</span>
+              <strong>부산 동구 중앙대로 270</strong>
+            </div>
+            <div class="info-row">
+              <span>대여 자격</span>
+              <strong>만 26세 이상 · 운전경력 1년 이상</strong>
+            </div>
+            <div class="info-row">
+              <span>약정 주행거리</span>
+              <strong>1일 500km (초과 1km당 200원)</strong>
+            </div>
+            <div style="margin-top:8px;">
+              <div class="faq-item">
+                <button type="button" class="faq-q"><span>자차 보험은 어떻게 포함되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a">표시된 모든 요금에 기본 일반자차가 포함되어 있습니다. 세부 보장 조건은 오픈채팅이나 전화 상담 시 안내해 드립니다.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q"><span>24시간 넘게 빌리면 시간 요금은 어떻게 되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a">24시간 미만 단독 대여는 1일 요금이 적용됩니다. 24시간 초과 후 추가되는 시간은 해당 요일 1일 요금의 10%씩 계산되며, 11시간 이상 추가 시 1일 요금으로 일괄 적용됩니다.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q"><span>부산역·김해공항 말고 집 앞에서도 받을 수 있나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a">네! 초량역 내방(무료) 외에도 부산역·김해공항은 물론 부산 전 지역 자택·숙소·회사까지 편도 10,000원 딜리버리가 가능합니다.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q"><span>예약 확정은 어떻게 진행되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a">오른쪽(또는 아래) 견적 문자를 만들어 복사한 뒤 오픈채팅이나 전화로 보내 주시면, 실시간 배차 가능 차량을 확인해 바로 확정 안내를 드립니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Quote Column -->
+        <div class="sticky-col" id="quoteSection">
+          <div class="card">
+            <div class="sec-head">
+              <span class="step-num">4</span>
+              <h2 class="sec-title">예상 견적 · 바로 문의</h2>
+            </div>
+
+            <div class="quote-preview">
+              <img id="qImg" src="img/semimid.jpg" alt="선택 차급" />
+              <div class="quote-preview-info">
+                <strong id="qCar">-</strong>
+                <span id="qDuration">-</span>
+              </div>
+            </div>
+
+            <div class="quote-row">
+              <span>차량 요금 <small id="qBreakdown" style="color:var(--quiet);font-weight:500;"></small></span>
+              <strong id="qRent">0원</strong>
+            </div>
+            <div class="quote-row">
+              <span>딜리버리</span>
+              <strong id="qDelivery">0원</strong>
+            </div>
+            <div class="quote-row">
+              <span>일반자차 보험</span>
+              <strong style="color:var(--green);">기본 포함</strong>
+            </div>
+            <div class="quote-total">
+              <span class="lbl">예상 합계</span>
+              <div><span class="amt" id="qTotal">0</span><span class="unit">원</span></div>
+            </div>
+
+            <div class="field-row" style="margin-top:8px;">
+              <div class="field">
+                <label for="custName">성함 (선택)</label>
+                <input id="custName" type="text" placeholder="홍길동" />
+              </div>
+              <div class="field">
+                <label for="custPhone">연락처 (선택)</label>
+                <input id="custPhone" type="tel" placeholder="010-0000-0000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="custMemo">요청사항 (선택)</label>
+              <input id="custMemo" type="text" placeholder="희망 유종(가솔린/LPG), 카시트 등" />
+            </div>
+
+            <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);">
+              ⚠ 아직 예약 확정이 아닙니다!<br />
+              <span style="font-weight:500;opacity:.92;">오픈채팅·전화 상담으로 실제 배차 가능 여부와 최종 금액을 확인한 뒤 예약이 확정됩니다.</span>
+            </div>
+            <div class="note-box" style="margin-top:-4px;">
+              · 금·토·일 시작 24시간 블록은 주말 요금이 적용됩니다.
+            </div>
+
+            <div class="btn-stack">
+              <button type="button" class="btn btn-primary" id="btnCopy">견적 문자 만들기 (복사용)</button>
+              <div id="summaryBoxWrap" class="hidden">
+                <label for="summaryText" style="display:block;margin-bottom:4px;">아래 박스를 길게 눌러 복사 → 오픈채팅에 붙여넣기</label>
+                <textarea id="summaryText" readonly style="min-height:132px;font-size:13px;line-height:1.45;"></textarea>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-kakao" id="linkKakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 문의</a>
+                <a class="btn btn-secondary" id="linkTel" href="tel:01059630331">전화 상담</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile sticky summary bar -->
+  <div class="bottom-bar" id="bottomBar">
+    <div class="bb-price">
+      <span id="bbSub">예상 견적 · 확정 전</span>
+      <strong id="bbTotal">0원</strong>
+    </div>
+    <button type="button" class="bb-btn" id="bbGoQuote">견적 · 문의하기</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_CLASSES = [
+      { id: 'compact', name: '경차', seat: '4~5인', tag: '가성비', ex: '모닝 · 레이 · 캐스퍼', img: 'img/compact.jpg', weekday: 40000, weekend: 45000 },
+      { id: 'semimid', name: '준중형', seat: '5인', tag: '인기', ex: '아반떼', img: 'img/semimid.jpg', weekday: 50000, weekend: 55000 },
+      { id: 'mid', name: '중형', seat: '5인', tag: '스테디', ex: 'K5 · 쏘나타', img: 'img/mid.jpg', weekday: 55000, weekend: 60000 },
+      { id: 'large', name: '대형', seat: '5인', tag: '프리미엄', ex: '그랜저 · K8', img: 'img/large.jpg', weekday: 80000, weekend: 90000 },
+      { id: 'ssuv', name: '소형 SUV', seat: '5인', tag: '도심·여행', ex: '셀토스', img: 'img/ssuv.jpg', weekday: 60000, weekend: 70000 },
+      { id: 'msuv', name: '준중형 SUV', seat: '5인', tag: '인기', ex: '스포티지', img: 'img/msuv.jpg', weekday: 65000, weekend: 75000 },
+      { id: 'lsuv', name: '중형 SUV', seat: '5~7인', tag: '패밀리', ex: '쏘렌토 · 싼타페 · 팰리세이드', img: 'img/lsuv.jpg', weekday: 90000, weekend: 100000 },
+      { id: 'van', name: 'RV · 승합', seat: '9~11인', tag: '대가족', ex: '카니발 9인승 · 스타리아 11인승', img: 'img/van.jpg', weekday: 150000, weekend: 170000 },
+      { id: 'ev', name: '전기 SUV', seat: '5인', tag: '전기차', ex: '테슬라 Model Y', img: 'img/ev.jpg', weekday: 170000, weekend: 190000 }
+    ];
+
+    const DEFAULT_CONFIG = {
+      phone: '010-5963-0331',
+      kakaoUrl: 'https://open.kakao.com/o/s5OXQVIe',
+      deliveryFee: 10000
+    };
+
+    const LS_CONFIG = 'wayrent_cfg_v1';
+    const LS_RATE_PREFIX = 'wayrent_rate_';
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(LS_CONFIG);
+        return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+      } catch (e) {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function loadClasses() {
+      return DEFAULT_CLASSES.map(c => {
+        try {
+          const raw = localStorage.getItem(LS_RATE_PREFIX + c.id);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return { ...c, weekday: Number(p.weekday) || c.weekday, weekend: Number(p.weekend) || c.weekend };
+          }
+        } catch (e) {}
+        return { ...c };
+      });
+    }
+
+    let config = loadConfig();
+    let classes = loadClasses();
+    let selectedCarId = sessionStorage.getItem('wr_car') || 'semimid';
+    let pickupPlace = '초량역 내방';
+    let returnPlace = '초량역 내방';
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toDateStr(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function initTimes() {
+      const opts = [];
+      for (let h = 8; h <= 22; h++) {
+        opts.push(`${pad(h)}:00`, `${pad(h)}:30`);
+      }
+      const html = opts.map(t => `<option value="${t}">${t}</option>`).join('');
+      $('startTime').innerHTML = html;
+      $('endTime').innerHTML = html;
+      const now = new Date();
+      const s = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const e = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+      $('startDate').value = toDateStr(s);
+      $('endDate').value = toDateStr(e);
+      $('startTime').value = '10:00';
+      $('endTime').value = '10:00';
+    }
+
+    function isWeekendDay(date) {
+      const d = date.getDay();
+      return d === 0 || d === 5 || d === 6; // 금·토·일
+    }
+
+    function calcQuote() {
+      const car = classes.find(c => c.id === selectedCarId) || classes[0];
+      const sd = $('startDate').value;
+      const ed = $('endDate').value;
+      const st = $('startTime').value || '10:00';
+      const et = $('endTime').value || '10:00';
+      const start = new Date(`${sd}T${st}:00`);
+      const end = new Date(`${ed}T${et}:00`);
+      const diffMs = end - start;
+      const valid = !isNaN(diffMs) && diffMs > 0;
+      const hours = valid ? Math.ceil(diffMs / 3600000) : 0;
+
+      let rent = 0;
+      let wdDays = 0;
+      let weDays = 0;
+      let extraHours = 0;
+
+      if (valid) {
+        const fullDays = Math.floor(hours / 24);
+        const remHours = hours % 24;
+        if (fullDays === 0) {
+          if (isWeekendDay(start)) {
+            weDays = 1;
+            rent = car.weekend;
+          } else {
+            wdDays = 1;
+            rent = car.weekday;
+          }
+        } else {
+          const blocks = fullDays + (remHours >= 11 ? 1 : 0);
+          for (let i = 0; i < blocks; i++) {
+            const dt = new Date(start.getTime() + i * 86400000);
+            if (isWeekendDay(dt)) {
+              weDays++;
+              rent += car.weekend;
+            } else {
+              wdDays++;
+              rent += car.weekday;
+            }
+          }
+          if (remHours > 0 && remHours < 11) {
+            extraHours = remHours;
+            const tailDt = new Date(start.getTime() + fullDays * 86400000);
+            const rate = isWeekendDay(tailDt) ? car.weekend : car.weekday;
+            rent += Math.round(rate * 0.1 * remHours);
+          }
+        }
+      }
+
+      const fee = Number(config.deliveryFee) || 0;
+      const delivCount = (pickupPlace !== '초량역 내방' ? 1 : 0) + (returnPlace !== '초량역 내방' ? 1 : 0);
+      const delivery = delivCount * fee;
+      const total = rent + delivery;
+
+      $('qImg').src = car.img;
+      $('qCar').textContent = `${car.name} (${car.ex})`;
+      if (!valid) {
+        $('qDuration').textContent = '일정을 확인해 주세요';
+        $('qBreakdown').textContent = '';
+        $('bbSub').textContent = '일정 확인 필요';
+      } else {
+        const d = Math.floor(hours / 24);
+        const h = hours % 24;
+        const durTxt = `${d > 0 ? d + '일 ' : ''}${h > 0 ? h + '시간' : ''} (총 ${hours}시간)`.trim();
+        $('qDuration').textContent = durTxt;
+        const parts = [];
+        if (wdDays) parts.push(`평일 ${wdDays}`);
+        if (weDays) parts.push(`주말 ${weDays}`);
+        if (extraHours) parts.push(`+${extraHours}h`);
+        $('qBreakdown').textContent = parts.length ? `(${parts.join(' · ')})` : '';
+        $('bbSub').textContent = `${car.name} · 확정 전 예상 견적`;
+      }
+      $('qRent').textContent = `${fmt(rent)}원`;
+      $('qDelivery').textContent = delivCount ? `${fmt(delivery)}원 (${delivCount === 2 ? '왕복' : '편도'})` : '0원 (내방)';
+      $('qTotal').textContent = fmt(total);
+      $('bbTotal').textContent = `${fmt(total)}원`;
+
+      return { car, sd, st, ed, et, hours, rent, delivery, delivCount, total, valid };
+    }
+
+    function renderCars() {
+      $('carGrid').innerHTML = classes.map(c => `
+        <button type="button" class="car-card ${c.id === selectedCarId ? 'active' : ''}" data-id="${c.id}">
+          <div class="car-img-wrap">
+            <img src="${c.img}" alt="${c.name}" loading="lazy" />
+            <span class="car-tag">${c.tag}</span>
+            <span class="car-sel-dot">선택됨</span>
+          </div>
+          <div class="car-body">
+            <div class="car-name-row">
+              <span class="car-name">${c.name}</span>
+              <span class="car-seat">${c.seat}</span>
+            </div>
+            <div class="car-ex">${c.ex}</div>
+            <div class="car-price-line">
+              <span class="car-price">${fmt(c.weekday)}원~</span>
+              <span class="car-price-sub">주말 ${fmt(c.weekend)}원</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+      $('carGrid').querySelectorAll('.car-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCarId = btn.dataset.id;
+          sessionStorage.setItem('wr_car', selectedCarId);
+          renderCars();
+          calcQuote();
+        });
+      });
+    }
+
+    function applyContactLinks() {
+      const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
+      $('linkTel').href = `tel:${digits}`;
+      $('linkKakao').href = config.kakaoUrl && config.kakaoUrl.startsWith('http')
+        ? config.kakaoUrl
+        : 'https://open.kakao.com/o/s5OXQVIe';
+    }
+
+    function buildSummaryText(q) {
+      const addr = (pickupPlace === '부산 자택' || returnPlace === '부산 자택') && $('addrInput').value.trim()
+        ? `\n주소: ${$('addrInput').value.trim()}` : '';
+      const name = $('custName').value.trim();
+      const phone = $('custPhone').value.trim();
+      const custLine = (name || phone) ? `\n예약자: ${name || '-'} ${phone ? '(' + phone + ')' : ''}` : '';
+      const memo = $('custMemo').value.trim() ? `\n요청: ${$('custMemo').value.trim()}` : '';
+      return `[웨이렌터카 부산지점 예약 문의 · 확정 전]\n차급: ${q.car.name} (${q.car.ex})\n일정: ${q.sd} ${q.st} ~ ${q.ed} ${q.et} (${q.hours}시간)\n인수/반납: ${pickupPlace} / ${returnPlace}${addr}\n예상 요금: ${fmt(q.total)}원 (일반자차 포함 · 딜리버리 ${fmt(q.delivery)}원)${custLine}${memo}\n* 상담 및 재고 확인 후 최종 확정 부탁드립니다.`;
+    }
+
+    function bindChips(containerId, cb) {
+      const box = $(containerId);
+      box.querySelectorAll('.chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          box.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+          cb(ch.dataset.val);
+          $('addrWrap').classList.toggle('hidden', pickupPlace !== '부산 자택' && returnPlace !== '부산 자택');
+          calcQuote();
+        });
+      });
+    }
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Sticky bar jump
+    $('bbGoQuote').addEventListener('click', () => {
+      $('quoteSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    ['startDate','startTime','endDate','endTime'].forEach(id => {
+      $(id).addEventListener('change', calcQuote);
+    });
+
+    bindChips('pickupChips', v => { pickupPlace = v; });
+    bindChips('returnChips', v => { returnPlace = v; });
+
+    $('btnCopy').addEventListener('click', () => {
+      const q = calcQuote();
+      if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
+      const txt = buildSummaryText(q);
+      const wrap = $('summaryBoxWrap');
+      const area = $('summaryText');
+      area.value = txt;
+      wrap.classList.remove('hidden');
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('견적 문자를 만들었어요! 길게 눌러 복사 후 오픈채팅에 보내세요.');
+      } catch (e) {
+        showToast('아래 박스를 길게 눌러 복사해 주세요.');
+      }
+    });
+
+    // Init
+    initTimes();
+    renderCars();
+    applyContactLinks();
+    calcQuote();
+  </script>
+</body>
+</html>
