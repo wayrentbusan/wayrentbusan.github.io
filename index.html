@@ -9,11 +9,11 @@
   <meta property="og:title" content="웨이렌터카 부산지점 · 실시간 예상 견적" />
   <meta property="og:description" content="초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리. 1일 500km, 일반자차 포함 예상 견적 바로 확인!" />
   <meta property="og:url" content="https://wayrentbusan.github.io/" />
-  <meta property="og:image" content="https://wayrentbusan.github.io/img/og-thumb.png" />
+  <meta property="og:image" content="https://wayrentbusan.github.io/img/og-thumb.png?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="웨이렌터카 부산지점 · 실시간 예상 견적" />
   <meta name="twitter:description" content="일반자차 포함 단기렌트·월렌트 예상 견적을 10초 만에 확인하세요." />
-  <meta name="twitter:image" content="https://wayrentbusan.github.io/img/og-thumb.png" />
+  <meta name="twitter:image" content="https://wayrentbusan.github.io/img/og-thumb.png?v=2" />
   <link rel="canonical" href="https://wayrentbusan.github.io/" />
   <script type="application/ld+json">
   {
@@ -21,7 +21,7 @@
     "@type": "AutoRental",
     "name": "웨이렌터카 부산지점",
     "url": "https://wayrentbusan.github.io/",
-    "image": "https://wayrentbusan.github.io/img/og-thumb.png",
+    "image": "https://wayrentbusan.github.io/img/og-thumb.png?v=2",
     "telephone": "+82-10-5963-0331",
     "address": {
       "@type": "PostalAddress",
@@ -1207,15 +1207,16 @@
 
   <script>
     const DEFAULT_CLASSES = [
-      { id: 'compact', name: '경차', seat: '4~5인', tag: '가성비', ex: '모닝 · 레이 · 캐스퍼', img: 'img/compact.jpg', weekday: 40000, weekend: 45000 },
-      { id: 'semimid', name: '준중형', seat: '5인', tag: '인기', ex: '아반떼', img: 'img/semimid.jpg', weekday: 50000, weekend: 55000 },
-      { id: 'mid', name: '중형', seat: '5인', tag: '스테디', ex: 'K5 · 쏘나타', img: 'img/mid.jpg', weekday: 55000, weekend: 60000 },
-      { id: 'large', name: '대형', seat: '5인', tag: '프리미엄', ex: '그랜저 · K8', img: 'img/grandeur.jpg?v=2', weekday: 80000, weekend: 90000 },
-      { id: 'ssuv', name: '소형 SUV', seat: '5인', tag: '도심·여행', ex: '셀토스', img: 'img/ssuv.jpg', weekday: 60000, weekend: 70000 },
-      { id: 'msuv', name: '준중형 SUV', seat: '5인', tag: '인기', ex: '스포티지', img: 'img/msuv.jpg', weekday: 65000, weekend: 75000 },
-      { id: 'lsuv', name: '중형 SUV', seat: '5~7인', tag: '패밀리', ex: '쏘렌토 · 싼타페 · 팰리세이드', img: 'img/lsuv.jpg', weekday: 90000, weekend: 100000 },
-      { id: 'van', name: 'RV · 승합', seat: '9~11인', tag: '대가족', ex: '카니발 9인승 · 스타리아 11인승', img: 'img/van.jpg', weekday: 150000, weekend: 170000 },
-      { id: 'ev', name: '전기 SUV', seat: '5인', tag: '전기차', ex: '테슬라 Model Y', img: 'img/ev.jpg', weekday: 170000, weekend: 190000 }
+      { id: 'compact_ray', name: '경차 (레이)', seat: '4~5인', tag: '가성비', ex: '레이 · 모닝', img: 'img/ray.jpg?v=3', weekday: 40000, weekend: 45000 },
+      { id: 'compact_casper', name: '경차 (캐스퍼)', seat: '4인', tag: '감성·도심', ex: '캐스퍼', img: 'img/casper.jpg?v=3', weekday: 40000, weekend: 45000 },
+      { id: 'semimid', name: '준중형', seat: '5인', tag: '인기', ex: '아반떼', img: 'img/semimid.jpg?v=3', weekday: 50000, weekend: 55000 },
+      { id: 'mid', name: '중형', seat: '5인', tag: '스테디', ex: 'K5 · 쏘나타', img: 'img/mid.jpg?v=3', weekday: 55000, weekend: 60000 },
+      { id: 'large', name: '대형', seat: '5인', tag: '프리미엄', ex: '그랜저 · K8', img: 'img/grandeur.jpg?v=3', weekday: 80000, weekend: 90000 },
+      { id: 'ssuv', name: '소형 SUV', seat: '5인', tag: '도심·여행', ex: '셀토스', img: 'img/ssuv.jpg?v=3', weekday: 60000, weekend: 70000 },
+      { id: 'msuv', name: '준중형 SUV', seat: '5인', tag: '인기', ex: '스포티지', img: 'img/msuv.jpg?v=3', weekday: 65000, weekend: 75000 },
+      { id: 'lsuv', name: '중형 SUV', seat: '5~7인', tag: '패밀리', ex: '쏘렌토 · 싼타페 · 팰리세이드', img: 'img/lsuv.jpg?v=3', weekday: 90000, weekend: 100000 },
+      { id: 'van', name: 'RV · 승합', seat: '9~11인', tag: '대가족', ex: '카니발 9인승 · 스타리아 11인승', img: 'img/van.jpg?v=3', weekday: 150000, weekend: 170000 },
+      { id: 'ev', name: '전기 SUV', seat: '5인', tag: '전기차', ex: '테슬라 Model Y', img: 'img/ev.jpg?v=3', weekday: 170000, weekend: 190000 }
     ];
 
     const DEFAULT_CONFIG = {
@@ -1663,15 +1664,16 @@
 
     // Tabs (단기 / 월렌트)
     const MONTHLY_DATA = [
-      { id: 'compact', name: '경차', ex: '레이 · 모닝', img: 'img/compact.jpg', base2k: 520000, note: '보증금 30만 · 확정 전' },
-      { id: 'ssuv', name: '소형 SUV', ex: '셀토스', img: 'img/ssuv.jpg', base2k: 780000, note: '3~4개월 · 보증금 50만' },
-      { id: 'msuv_lpg', name: '준중형 SUV (LPG)', ex: '스포티지 LPG', img: 'img/msuv.jpg', base2k: 800000, note: '3~4개월 · 보증금 50만' },
-      { id: 'msuv_gas', name: '준중형 SUV (가솔린)', ex: '스포티지 가솔린', img: 'img/msuv.jpg', base2k: 830000, note: '3~4개월 · 보증금 50만' },
-      { id: 'semimid', name: '준중형', ex: '아반떼', img: 'img/semimid.jpg', base2k: 650000, note: '신형 기준 · 확정 전' },
-      { id: 'mid', name: '중형', ex: 'K5 · 쏘나타', img: 'img/mid.jpg', base2k: 750000, note: '신형 기준 · 확정 전' },
-      { id: 'large_k8', name: '대형 (K8)', ex: 'K8', img: 'img/k8.jpg', base2k: 1050000, note: '신형 기준 · 확정 전' },
-      { id: 'large_gr', name: '대형 (그랜저)', ex: '그랜저', img: 'img/grandeur.jpg?v=2', base2k: 1200000, note: '신형 기준 · 확정 전' },
-      { id: 'lsuv', name: '중형 SUV', ex: '쏘렌토 · 싼타페', img: 'img/lsuv.jpg', base2k: 1200000, note: '신형 기준 · 확정 전' }
+      { id: 'compact_ray', name: '경차 (레이)', ex: '레이 · 모닝', img: 'img/ray.jpg?v=3', base2k: 520000, note: '보증금 30만 · 확정 전' },
+      { id: 'compact_casper', name: '경차 (캐스퍼)', ex: '캐스퍼', img: 'img/casper.jpg?v=3', base2k: 520000, note: '보증금 30만 · 확정 전' },
+      { id: 'ssuv', name: '소형 SUV', ex: '셀토스', img: 'img/ssuv.jpg?v=3', base2k: 780000, note: '3~4개월 · 보증금 50만' },
+      { id: 'msuv_lpg', name: '준중형 SUV (LPG)', ex: '스포티지 LPG', img: 'img/msuv.jpg?v=3', base2k: 800000, note: '3~4개월 · 보증금 50만' },
+      { id: 'msuv_gas', name: '준중형 SUV (가솔린)', ex: '스포티지 가솔린', img: 'img/msuv.jpg?v=3', base2k: 830000, note: '3~4개월 · 보증금 50만' },
+      { id: 'semimid', name: '준중형', ex: '아반떼', img: 'img/semimid.jpg?v=3', base2k: 650000, note: '신형 기준 · 확정 전' },
+      { id: 'mid', name: '중형', ex: 'K5 · 쏘나타', img: 'img/mid.jpg?v=3', base2k: 750000, note: '신형 기준 · 확정 전' },
+      { id: 'large_k8', name: '대형 (K8)', ex: 'K8', img: 'img/k8.jpg?v=3', base2k: 1050000, note: '신형 기준 · 확정 전' },
+      { id: 'large_gr', name: '대형 (그랜저)', ex: '그랜저', img: 'img/grandeur.jpg?v=3', base2k: 1200000, note: '신형 기준 · 확정 전' },
+      { id: 'lsuv', name: '중형 SUV', ex: '쏘렌토 · 싼타페', img: 'img/lsuv.jpg?v=3', base2k: 1200000, note: '신형 기준 · 확정 전' }
     ];
     let selectedKm = 2000;
 
