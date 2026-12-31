@@ -1066,25 +1066,31 @@
     let touchStartX = 0;
     let touchStartY = 0;
     let suppressClickUntil = 0;
-    let autoScrollRaf = null;
+    let autoScrollTimer = null;
     let autoScrollSpeed = 0;
 
     function runAutoScroll() {
       if (!touchActive || autoScrollSpeed === 0) {
-        autoScrollRaf = null;
+        if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
         return;
       }
-      window.scrollBy(0, autoScrollSpeed);
-      autoScrollRaf = requestAnimationFrame(runAutoScroll);
+      const se = document.scrollingElement || document.documentElement;
+      if (se) se.scrollTop += autoScrollSpeed;
+      else window.scrollBy(0, autoScrollSpeed);
     }
 
     function updateAutoScroll(clientY) {
-      const edge = 52;
-      if (clientY < edge) autoScrollSpeed = -Math.ceil((edge - clientY) / 6);
-      else if (clientY > window.innerHeight - edge) autoScrollSpeed = Math.ceil((clientY - (window.innerHeight - edge)) / 6);
+      const h = window.innerHeight || document.documentElement.clientHeight;
+      const topEdge = 96;
+      const bottomEdge = 120;
+      if (clientY < topEdge) autoScrollSpeed = -Math.max(4, Math.ceil((topEdge - clientY) / 10));
+      else if (clientY > h - bottomEdge) autoScrollSpeed = Math.max(4, Math.ceil((clientY - (h - bottomEdge)) / 10));
       else autoScrollSpeed = 0;
-      if (autoScrollSpeed !== 0 && !autoScrollRaf) {
-        autoScrollRaf = requestAnimationFrame(runAutoScroll);
+      if (autoScrollSpeed !== 0 && !autoScrollTimer) {
+        autoScrollTimer = setInterval(runAutoScroll, 16);
+      } else if (autoScrollSpeed === 0 && autoScrollTimer) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
       }
     }
 
@@ -1111,7 +1117,7 @@
       }
       clearDropHighlights();
       autoScrollSpeed = 0;
-      if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+      if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
       touchActive = false;
       draggingId = null;
     }
