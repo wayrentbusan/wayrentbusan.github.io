@@ -153,11 +153,41 @@
     }
     .sections-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 7px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
     }
-    .sections-grid .section[data-sec="self"] { grid-column: span 2; }
+    .sections-grid .section[data-sec="self"] { grid-column: span 1; }
+    @media (max-width: 819px) {
+      .header { padding: 7px 10px 6px; }
+      .brand-logo { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+      .title { font-size: 13.5px; }
+      .total-pill { font-size: 11px; padding: 2px 7px; }
+      .sub-meta { margin-top: 3px; font-size: 10px; }
+      .container { padding: 5px 5px 6px; }
+      .kpi-grid { gap: 4px; margin-bottom: 5px; }
+      .kpi-card { padding: 4px 5px; border-radius: 7px; }
+      .kpi-label { font-size: 9px; }
+      .kpi-val { font-size: 12px; }
+      .toolbar { gap: 4px; margin-bottom: 5px; }
+      .search { height: 29px; font-size: 11.5px; padding: 0 8px; }
+      .btn-sm { height: 29px; font-size: 10.5px; padding: 0 7px; }
+      .section { padding: 4px 5px; border-radius: 8px; border-left-width: 3px; }
+      .sec-head { margin-bottom: 3px; }
+      .sec-title { font-size: 10.5px; gap: 3px; }
+      .dot { width: 5px; height: 5px; }
+      .count { font-size: 9px; padding: 0 4px; }
+      .chips { gap: 2.5px; min-height: 18px; }
+      .car-chip { padding: 2.5px 4px; font-size: 9.5px; border-radius: 5px; gap: 2px; width: 100%; justify-content: center; }
+      .car-chip .memo { font-size: 8.5px; }
+      .car-chip .from-badge, .car-chip .age-badge { font-size: 7.5px; padding: 0 2px; }
+      .empty-msg { font-size: 9px; }
+      .age-box { padding: 4px 7px; font-size: 10px; margin-bottom: 4px; }
+      .bottom-bar { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+      .btn-primary, .btn-sub { height: 34px; font-size: 12px; }
+      body { padding-bottom: 52px; }
+      .drag-tip { display: none !important; }
+    }
     @media (min-width: 820px) {
       .container { max-width: 1440px; padding: 8px 14px 10px; }
       .header-top, .sub-meta, .bottom-inner { max-width: 1440px; }
@@ -991,6 +1021,27 @@
     let touchStartX = 0;
     let touchStartY = 0;
     let suppressClickUntil = 0;
+    let autoScrollRaf = null;
+    let autoScrollSpeed = 0;
+
+    function runAutoScroll() {
+      if (!touchActive || autoScrollSpeed === 0) {
+        autoScrollRaf = null;
+        return;
+      }
+      window.scrollBy(0, autoScrollSpeed);
+      autoScrollRaf = requestAnimationFrame(runAutoScroll);
+    }
+
+    function updateAutoScroll(clientY) {
+      const edge = 72;
+      if (clientY < edge) autoScrollSpeed = -Math.ceil((edge - clientY) / 7);
+      else if (clientY > window.innerHeight - edge) autoScrollSpeed = Math.ceil((clientY - (window.innerHeight - edge)) / 7);
+      else autoScrollSpeed = 0;
+      if (autoScrollSpeed !== 0 && !autoScrollRaf) {
+        autoScrollRaf = requestAnimationFrame(runAutoScroll);
+      }
+    }
 
     function clearDropHighlights() {
       document.querySelectorAll('.section.drop-over').forEach(el => el.classList.remove('drop-over'));
@@ -1014,6 +1065,8 @@
         }
       }
       clearDropHighlights();
+      autoScrollSpeed = 0;
+      if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       touchActive = false;
       draggingId = null;
     }
@@ -1069,6 +1122,7 @@
           ghostEl.style.left = `${t.clientX}px`;
           ghostEl.style.top = `${t.clientY}px`;
         }
+        updateAutoScroll(t.clientY);
         clearDropHighlights();
         const secEl = findSectionAt(t.clientX, t.clientY);
         if (secEl) secEl.classList.add('drop-over');
@@ -1128,14 +1182,7 @@
           </div>
         `;
       } else {
-        diffBox.style.display = 'block';
-        diffBox.innerHTML = `
-          <div class="diff-head" style="color:var(--muted);">
-            <span>✅ 기준점 대비 이동 없음</span>
-            <span style="font-size:11px;font-weight:600;">${state.baselineAt || '기준점'}</span>
-          </div>
-          <div class="diff-hint">하루 마감 후 <strong>📸 마감 기준점</strong>을 눌러 두면 내일 이동한 차량만 노랗게 표시돼요.</div>
-        `;
+        diffBox.style.display = 'none';
       }
 
       const container = $('sections');
