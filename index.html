@@ -951,7 +951,7 @@
                 <a class="btn btn-kakao" id="linkKakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 문의</a>
                 <a class="btn btn-secondary" id="linkTel" href="tel:01059630331">전화 상담</a>
               </div>
-              <button type="button" class="btn btn-secondary" id="btnSendMail" style="width:100%;">📩 이메일로 문의 남기기 (카톡 없이 접수)</button>
+              <button type="button" class="btn btn-secondary" id="btnSendSms" style="width:100%;">💬 문자로 견적 바로 보내기</button>
             </div>
           </div>
         </div>
@@ -1020,16 +1020,6 @@
       </div>
     </div>
   </div>
-
-  <!-- 숨김 메일 접수 폼 (무료 formsubmit.co 연동) -->
-  <form id="hiddenMailForm" action="https://formsubmit.co/sh.lee@wayrent.co.kr" method="POST" target="_blank" class="hidden">
-    <input type="hidden" name="_subject" id="fmSubject" value="[웨이렌터카 웹 견적 문의]" />
-    <input type="hidden" name="_captcha" value="false" />
-    <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="견적내용" id="fmBody" />
-    <input type="hidden" name="성함" id="fmName" />
-    <input type="hidden" name="연락처" id="fmPhone" />
-  </form>
 
   <!-- Mobile sticky summary bar -->
   <div class="bottom-bar" id="bottomBar">
@@ -1371,22 +1361,15 @@
       });
     });
 
-    // 이메일 바로 문의 접수
-    $('btnSendMail').addEventListener('click', () => {
+    // 문자로 견적 바로 보내기 (외부 서버·인증 0%)
+    $('btnSendSms').addEventListener('click', () => {
       const q = calcQuote();
       if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
-      const phone = $('custPhone').value.trim();
-      if (!phone) {
-        $('custPhone').focus();
-        showToast('회신받으실 연락처를 입력해 주세요!');
-        return;
-      }
-      $('fmSubject').value = `[웨이렌터카 웹 문의] ${q.car.name} · ${q.sd} (${fmt(q.total)}원)`;
-      $('fmBody').value = buildSummaryText(q);
-      $('fmName').value = $('custName').value.trim() || '미입력';
-      $('fmPhone').value = phone;
-      $('hiddenMailForm').submit();
-      showToast('이메일 문의 창을 열었어요! 전송 확인만 누르시면 됩니다.');
+      const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
+      const body = encodeURIComponent(buildSummaryText(q));
+      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const sep = isIos ? '&' : '?';
+      window.location.href = `sms:${digits}${sep}body=${body}`;
     });
 
     // Init
