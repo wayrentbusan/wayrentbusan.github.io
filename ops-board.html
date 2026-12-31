@@ -376,7 +376,7 @@
     </div>
     <div class="sub-meta">
       <span id="updatedAt">초기 데이터 · 2026-12-31</span>
-      <span>차량 터치 → 위치 이동</span>
+      <span id="syncStatus">🟡 연결 중...</span>
     </div>
   </header>
 
@@ -462,6 +462,7 @@
 
   <script>
     const STORAGE_KEY = 'waybusan_ops_board_v1';
+    const FB_URL = 'https://waybusan-board-default-rtdb.asia-southeast1.firebasedatabase.app/opsBoard.json';
 
     const SECTIONS = [
       { id: 'self', label: '셀프', color: '#2563eb', showCount: false },
@@ -551,11 +552,93 @@
     let state = loadState();
     let editingId = null;
     let selectedLoc = null;
+    let isRemoteUpdating = false;
+    let lastPushAt = 0;
+
+    function setSyncStatus(text) {
+      const el = $('syncStatus');
+      if (el) el.textContent = text;
+    }
+
+    async function pushToServer() {
+      const payload = { fleet: state.fleet, updatedAt: state.updatedAt, ts: Date.now() };
+      lastPushAt = payload.ts;
+      try {
+        setSyncStatus('🔄 저장 중...');
+        const res = await fetch(FB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncStatus('🟢 실시간 연결됨');
+      } catch (e) {
+        setSyncStatus('🔴 오프라인 (재시도 중)');
+        toast('서버 저장 실패 — 네트워크 확인');
+      }
+    }
+
+    function applyRemote(data) {
+      if (!data || !Array.isArray(data.fleet)) return;
+      if (data.ts && data.ts === lastPushAt) return;
+      isRemoteUpdating = true;
+      state = { fleet: data.fleet, updatedAt: data.updatedAt || nowLabel() };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+      isRemoteUpdating = false;
+    }
+
+    async function initRealtime() {
+      try {
+        const res = await fetch(FB_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.fleet)) {
+          applyRemote(data);
+        } else {
+          await pushToServer();
+        }
+        setSyncStatus('🟢 실시간 연결됨');
+      } catch (e) {
+        setSyncStatus('🔴 연결 오류');
+      }
+
+      if (window.EventSource) {
+        try {
+          const es = new EventSource(FB_URL);
+          es.addEventListener('put', (ev) => {
+            try {
+              const msg = JSON.parse(ev.data);
+              if (msg.path === '/' && msg.data && Array.isArray(msg.data.fleet)) {
+                applyRemote(msg.data);
+                setSyncStatus('🟢 실시간 연결됨');
+              }
+            } catch (e) {}
+          });
+          es.onopen = () => setSyncStatus('🟢 실시간 연결됨');
+          es.onerror = () => setSyncStatus('🟡 재연결 중...');
+        } catch (e) {}
+      }
+
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible') {
+          try {
+            const res = await fetch(FB_URL);
+            const data = await res.json();
+            if (data && Array.isArray(data.fleet)) {
+              applyRemote(data);
+              setSyncStatus('🟢 실시간 연결됨');
+            }
+          } catch (e) {}
+        }
+      });
+    }
 
     function saveState() {
       state.updatedAt = nowLabel();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       render();
+      if (!isRemoteUpdating) pushToServer();
     }
 
     function toast(msg) {
@@ -799,6 +882,7 @@
 
     $('searchInput').addEventListener('input', render);
     render();
+    initRealtime();
   </script>
 </body>
 </html>
