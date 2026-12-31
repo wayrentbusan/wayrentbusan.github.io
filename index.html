@@ -614,6 +614,81 @@
       flex-shrink: 0;
     }
     .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 4px 0 6px;
+    }
+    @media (max-width: 640px) {
+      .loc-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .loc-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .loc-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--line);
+    }
+    .loc-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .loc-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .loc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-bg, rgba(37,99,235,.12));
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .loc-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .loc-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .loc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+    }
+    .loc-btn.naver { color: #03C75A; border-color: rgba(3,199,90,.35); }
+    .loc-btn.kakao { color: #B48A00; border-color: rgba(250,225,0,.6); }
 
     /* Sticky bottom bar (mobile) */
     .bottom-bar {
@@ -1023,6 +1098,49 @@
             </div>
           </div>
 
+          <!-- 픽업 · 반납 위치 안내 -->
+          <div class="card">
+            <div class="sec-head">
+              <h2 class="sec-title">픽업 · 반납 위치 안내</h2>
+              <span class="sec-sub">실제 현장 로드뷰</span>
+            </div>
+            <div class="loc-grid">
+              <div class="loc-card">
+                <img src="img/loc-choryang.jpg" alt="초량역 내방 제1노상공영주차장" loading="lazy" />
+                <div class="loc-body">
+                  <div class="loc-name">초량역 내방 <span class="loc-badge">무료</span></div>
+                  <div class="loc-desc">부산 동구 초량동 1168-1<br />제1노상공영주차장 (하이트진로 앞)</div>
+                  <div class="loc-btns">
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener">카카오맵</a>
+                  </div>
+                </div>
+              </div>
+              <div class="loc-card">
+                <img src="img/loc-busan.jpg" alt="부산역 5번 출구 아스티호텔 옆" loading="lazy" />
+                <div class="loc-body">
+                  <div class="loc-name">부산역 <span class="loc-badge">편도 1만</span></div>
+                  <div class="loc-desc">나가는 곳 5번 (아스티호텔 옆)<br />스타벅스 앞 중앙대로214번길</div>
+                  <div class="loc-btns">
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">카카오맵</a>
+                  </div>
+                </div>
+              </div>
+              <div class="loc-card">
+                <img src="img/loc-airport.jpg" alt="김해국제공항 GATE4 건너편 P1주차장" loading="lazy" />
+                <div class="loc-body">
+                  <div class="loc-name">김해공항 <span class="loc-badge">편도 1만</span></div>
+                  <div class="loc-desc">국내선 GATE 4 건너편<br />택시승차장 횡단보도 앞 P1 주차장</div>
+                  <div class="loc-btns">
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- 위치 및 이용 안내 -->
           <div class="card">
             <div class="sec-head">
@@ -1030,7 +1148,7 @@
             </div>
             <div class="info-row">
               <span>초량역 내방</span>
-              <strong>부산 동구 중앙대로 270</strong>
+              <strong>초량동 1168-1 (제1노상공영주차장)</strong>
             </div>
             <div class="info-row">
               <span>대여 자격</span>
