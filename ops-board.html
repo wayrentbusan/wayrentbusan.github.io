@@ -1112,8 +1112,6 @@
       clearDropHighlights();
       autoScrollSpeed = 0;
       if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
       touchActive = false;
       draggingId = null;
     }
@@ -1146,8 +1144,6 @@
           touchActive = true;
           draggingId = car.id;
           btn.classList.add('dragging');
-          document.body.style.overflow = 'hidden';
-          document.documentElement.style.overflow = 'hidden';
           ghostEl = document.createElement('div');
           ghostEl.className = 'drag-ghost';
           ghostEl.textContent = `${car.model} ${car.num}`;
