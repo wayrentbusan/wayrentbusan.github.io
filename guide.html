@@ -83,6 +83,7 @@
       margin: 0 auto;
       padding: 14px 14px 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -97,7 +98,7 @@
     .bt { min-width: 0; }
     .bt h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
     .bt p { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: #BFD3FF; letter-spacing: -.01em; }
-    .head-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .head-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
     .lang-seg {
       display: inline-flex; align-items: center;
       background: rgba(255, 255, 255, .16);
@@ -370,6 +371,18 @@
       z-index: 130;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Narrow phones: keep header on one row where possible */
+    @media (max-width: 420px) {
+      .head-in { padding: 12px 12px; gap: 8px; }
+      .logo { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; }
+      .bt h1 { font-size: 15.5px; }
+      .bt p { font-size: 11.5px; }
+      .lang-seg button { padding: 6px 7px; min-height: 28px; font-size: 11.5px; }
+      .back-link { padding: 6px 8px; min-height: 30px; font-size: 11.5px; }
+      .sec-title { font-size: 18px; }
+      .place-head h3 { font-size: 18px; }
+    }
 
     /* English fitting tweaks */
     html[lang="en"] .bt h1 { font-size: 15.5px; }
