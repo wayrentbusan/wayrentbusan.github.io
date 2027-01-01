@@ -716,6 +716,22 @@
     }
     .loc-btn.naver { color: #03C75A; border-color: rgba(3,199,90,.35); }
     .loc-btn.kakao { color: #B48A00; border-color: rgba(250,225,0,.6); }
+    .guide-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+    .guide-link:active { transform: scale(.99); }
+    .guide-link .guide-arrow { margin-left: auto; font-size: 17px; line-height: 1; opacity: .75; }
 
     /* Sticky bottom bar (mobile) */
     .bottom-bar {
@@ -1247,10 +1263,10 @@
                 </div>
               </div>
               <div class="loc-card">
-                <img src="img/loc-airport.jpg" alt="김해국제공항 GATE4 건너편 P1주차장" loading="lazy" data-i18n-alt="loc_alt_airport" />
+                <img src="img/loc-airport.jpg" alt="김해공항 도착층 4번게이트 건너편 P1 국내선주차장" loading="lazy" data-i18n-alt="loc_alt_airport" />
                 <div class="loc-body">
                   <div class="loc-name"><span data-i18n="place_airport">김해공항</span> <span class="loc-badge" data-i18n="badge_10k">편도 1만</span></div>
-                  <div class="loc-desc" data-i18n-html="loc_desc_airport">국내선 GATE 4 건너편<br />택시승차장 횡단보도 앞 P1 주차장</div>
+                  <div class="loc-desc" data-i18n-html="loc_desc_airport">김해공항 도착층 4번게이트<br />건너편 P1 국내선주차장</div>
                   <div class="loc-btns">
                     <a class="loc-btn naver" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener" data-i18n="btn_naver">네이버지도</a>
                     <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener" data-i18n="btn_kakao">카카오맵</a>
@@ -1258,6 +1274,7 @@
                 </div>
               </div>
             </div>
+            <a class="guide-link" href="guide.html"><span aria-hidden="true">📱</span><span data-i18n="guide_link">배차·반납 전체 가이드 보기</span><span class="guide-arrow" aria-hidden="true">›</span></a>
           </div>
 
           <!-- 대여 조건 · 보험 · 변경·취소 요약 (접이식) -->
@@ -1820,12 +1837,13 @@
       badge_10k: '₩10,000 one-way',
       loc_alt_choryang: 'Public parking lot at Choryang Station',
       loc_alt_busan: 'Busan Station Exit 5, next to Asti Hotel',
-      loc_alt_airport: 'Gimhae International Airport, P1 parking across from GATE 4',
+      loc_alt_airport: 'Gimhae Airport, P1 Domestic Parking across from Arrivals Gate 4',
       loc_desc_choryang: '1168-1 Choryang-dong, Dong-gu, Busan (Choryang Station)<br />1st Street Public Parking Lot, in front of HiteJinro<br />부산 동구 초량동 1168-1 제1노상공영주차장 (하이트진로 앞)',
       loc_desc_busan: 'Exit 5 (next to Asti Hotel)<br />In front of the Starbucks 1F main entrance<br />부산역 5번 출구 아스티호텔 스타벅스 1층 정문 앞',
-      loc_desc_airport: 'Across from Domestic Terminal GATE 4<br />P1 Parking, crosswalk in front of the taxi stand<br />국내선 GATE 4 건너편 택시승차장 횡단보도 앞 P1 주차장',
+      loc_desc_airport: 'Arrivals Gate 4 across the street<br />P1 Domestic Parking<br />김해공항 도착층 4번게이트 건너편 P1 국내선주차장',
       btn_naver: 'Naver Map',
       btn_kakao: 'Kakao Map',
+      guide_link: 'Full pickup & return guide',
       rules_title: 'Rental terms · insurance · changes & cancellations',
       rule1_q: '① Key rental requirements',
       rule1_a: 'You must be 26 or older with at least 1 year of driving experience. Please bring your driver\'s licence when picking up the car.',
