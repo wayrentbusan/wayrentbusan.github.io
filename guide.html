@@ -288,6 +288,15 @@
       .rlink.copied { color: var(--blue); border-color: rgba(110, 148, 255, .5); }
     }
     .rcopy { margin-top: 12px; }
+    .rintro {
+      margin: 0 0 12px; padding: 10px 12px;
+      background: var(--blue-soft); border: 1px solid rgba(37, 99, 235, .28);
+      border-radius: 14px;
+      font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.55;
+    }
+    @media (prefers-color-scheme: dark) {
+      .rintro { border-color: rgba(110, 148, 255, .32); }
+    }
 
     /* ---------- FAQ accordion ---------- */
     .faq {
@@ -666,8 +675,10 @@
     <section class="sec" id="return">
       <div class="sec-head">
         <h2 class="sec-title" data-i18n="sec_return_title">② 비대면 반납 안내</h2>
-        <p class="sec-sub" data-i18n="sec_return_sub">대면으로 만나지 못하는 경우, 아래 순서대로 진행해 주세요.</p>
+        <p class="sec-sub" data-i18n="sec_return_sub">아래 3단계와 장소별 주차 위치만 확인해 주세요.</p>
       </div>
+
+      <p class="rintro" data-i18n="ret_intro">반납 오시기 전 먼저 연락 주세요. 담당자와 일정이 맞지 않는 경우 아래 절차로 비대면 반납을 진행합니다.</p>
 
       <div class="card">
         <ol class="tlist rsteps">
@@ -1039,7 +1050,8 @@
       btn_kakao: 'Kakao Map',
 
       sec_return_title: '② Contactless Return',
-      sec_return_sub: 'If we cannot meet you in person, please follow these steps.',
+      sec_return_sub: 'Just check the three steps and the parking spot for your place below.',
+      ret_intro: 'Please contact us before returning the vehicle. If we are unable to meet in person, please follow the contactless return steps below.',
       ret1_t: 'Park in the place you were guided to',
       ret1_b: 'Park safely in the place you were guided to.',
       ret2_t: 'Take your belongings · Leave the key inside the car',
@@ -1060,7 +1072,7 @@
       ret_place_delivery: 'Home · anywhere delivery',
       ret_where_delivery: 'Park in the parking spot you were guided to.',
       copy_addr: '⧉ Copy address',
-      copy_return_link: '🔗 Copy return guide link',
+      copy_return_link: 'Copy return guide link',
       toast_return_copied: 'Return guide link copied!',
       toast_addr_copied: 'Address copied!',
 
