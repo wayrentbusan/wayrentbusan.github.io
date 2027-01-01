@@ -125,16 +125,6 @@
       padding: 6px 9px; min-height: 30px; border-radius: 999px; cursor: pointer;
     }
     .lang-seg button.active { background: #fff; color: #0A1C52; }
-    .back-link {
-      display: inline-flex; align-items: center; gap: 2px;
-      padding: 7px 10px; min-height: 34px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .1);
-      border: 1px solid rgba(255, 255, 255, .28);
-      color: #fff; font-size: 12px; font-weight: 700; text-decoration: none;
-      white-space: nowrap;
-    }
-    .back-link:active { transform: scale(.97); }
 
     /* ---------- Sticky jump nav ---------- */
     .jump {
@@ -473,7 +463,6 @@
       .bt h1 { font-size: 15.5px; }
       .bt p { font-size: 11.5px; }
       .lang-seg button { padding: 6px 7px; min-height: 28px; font-size: 11.5px; }
-      .back-link { padding: 6px 8px; min-height: 30px; font-size: 11.5px; }
       .sec-title { font-size: 18px; }
       .place-head h3 { font-size: 18px; }
     }
@@ -503,7 +492,6 @@
           <button id="langKo" class="active" type="button" data-lang="ko">KO</button>
           <button id="langEn" type="button" data-lang="en">EN</button>
         </div>
-        <a class="back-link" href="index.html" data-i18n="back_link">예약 페이지</a>
       </div>
     </div>
   </header>
@@ -962,7 +950,6 @@
   <footer>
     <strong data-i18n="brand_name">웨이렌터카 부산지점</strong>
     <span data-i18n="footer_tag">초량역 내방 · 부산역 · 김해공항 · 노포터미널</span><br />
-    <a href="index.html" data-i18n="footer_back">예약 페이지로 돌아가기 →</a>
   </footer>
 
   <!-- ===== Fixed bottom bar ===== -->
@@ -1002,7 +989,6 @@
     const EN_STATIC = {
       brand_name: 'Way Rent Car Busan',
       brand_sub: 'Pickup & Return Guide',
-      back_link: 'Booking page',
       nav_loc: 'Pickup & Return',
       nav_return: 'Contactless Return',
       nav_terms: 'Fuel & Terms',
@@ -1135,7 +1121,6 @@
       after_call_s: '1661-7977 · press 1 · 24/7',
 
       footer_tag: 'Choryang Stn. office · Busan Station · Gimhae Airport · Nopo Terminal',
-      footer_back: 'Back to booking page →',
 
       bottom_call: 'Call',
       bottom_kakao: 'Open Chat',
