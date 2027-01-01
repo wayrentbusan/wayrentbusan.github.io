@@ -733,7 +733,7 @@
     .guide-link:active { transform: scale(.99); }
     .guide-link .guide-arrow { margin-left: auto; font-size: 17px; line-height: 1; opacity: .75; }
 
-    /* Sticky bottom bar (mobile) */
+    /* Sticky bottom bar (mobile) — short-term + monthly tabs */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -742,11 +742,11 @@
       z-index: 80;
       background: var(--card);
       box-shadow: 0 -6px 24px rgba(0, 0, 0, .10);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     @media (min-width: 820px) {
       .bottom-bar { display: none; }
@@ -755,29 +755,44 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
     .bb-price span {
       font-size: 11px;
       color: var(--quiet);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .bb-price strong {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
+      white-space: nowrap;
     }
     .bb-btn {
       flex-shrink: 0;
-      min-height: 44px;
-      padding: 0 18px;
+      min-height: 42px;
+      padding: 0 16px;
       border-radius: 12px;
       background: var(--key);
       color: var(--on-key);
       border: 0;
       font: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+    }
+    .soldout-inq-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.3;
     }
 
     /* Admin */
@@ -1078,6 +1093,42 @@
     html[lang="en"] .brand-txt h1 { font-size: 15px; }
     html[lang="en"] .brand-txt span { font-size: 10.5px; line-height: 1.25; }
     html[lang="en"] .seg button { padding: 0 10px; font-size: 12px; }
+
+    /* Monthly mini calculator (mileage × months) */
+    .chip-label { font-size: 12px; font-weight: 700; color: var(--quiet); margin: 0 0 6px; }
+    .m-month-sub { margin: 10px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+    .car-total { align-self: flex-start; margin-top: 3px; font-size: 11.5px; font-weight: 700; background: var(--navy-soft); padding: 4px 7px; border-radius: 8px; line-height: 1.3; }
+    .mcalc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 10px; }
+    .mcalc-meta span { font-size: 11.5px; font-weight: 700; color: var(--text); background: var(--navy-soft); padding: 5px 9px; border-radius: 999px; line-height: 1.2; }
+    .mcalc-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .mcalc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .mcalc-table th { font-size: 11px; font-weight: 700; color: var(--quiet); text-align: right; padding: 0 4px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .mcalc-table th:first-child, .mcalc-table td:first-child { text-align: left; padding-left: 0; }
+    .mcalc-table td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+    .mcalc-table td:first-child { white-space: normal; line-height: 1.3; }
+    .mcalc-table tr:last-child td { border-bottom: 0; padding-bottom: 2px; }
+    .mcalc-table .mc-class strong { display: block; font-size: 12px; font-weight: 700; }
+    .mcalc-table .mc-class small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 500; color: var(--quiet); }
+    .mcalc-table .mc-total strong { font-weight: 800; }
+    .mcalc-foot { margin: 9px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+    html[lang="en"] .mcalc-table { font-size: 11.5px; }
+    html[lang="en"] .mcalc-table th { font-size: 10.5px; }
+    html[lang="en"] .mcalc-meta span { font-size: 11px; }
+
+    /* EN-only IDP notice */
+    .idp-slot { display: none; }
+    html[lang="en"] .idp-slot { display: block; }
+    #viewMonthly .idp-slot { margin-bottom: 14px; }
+    .idp-card { border: 1.5px solid var(--navy-soft); }
+    .idp-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .idp-ico { font-size: 22px; line-height: 1.1; flex-shrink: 0; }
+    .idp-title { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .idp-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+    .idp-list { margin: 0 0 10px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .idp-list li { position: relative; padding-left: 18px; font-size: 12.5px; line-height: 1.45; }
+    .idp-list li::before { content: "✓"; position: absolute; left: 2px; top: 0; font-size: 12px; font-weight: 800; color: var(--green); }
+    .idp-age { font-size: 12px; color: var(--quiet); background: var(--fill); border-radius: 10px; padding: 8px 10px; line-height: 1.4; }
+    .idp-age strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -1277,6 +1328,9 @@
             <a class="guide-link" href="guide.html"><span aria-hidden="true">📱</span><span data-i18n="guide_link">배차·반납 전체 가이드 보기</span><span class="guide-arrow" aria-hidden="true">›</span></a>
           </div>
 
+          <!-- EN 전용: 국제운전면허증(IDP) 준비 안내 -->
+          <div class="idp-slot" data-idp></div>
+
           <!-- 대여 조건 · 보험 · 변경·취소 요약 (접이식) -->
           <div class="card" id="rulesCard">
             <div class="sec-head">
@@ -1445,23 +1499,48 @@
       <div class="card" style="margin-bottom:14px;">
         <div class="sec-head">
           <span class="step-num">1</span>
-          <h2 class="sec-title" data-i18n="m_sec1">월 약정 주행거리 선택</h2>
+          <h2 class="sec-title" data-i18n="m_sec1">약정 주행거리 · 이용 개월 선택</h2>
         </div>
+        <div class="chip-label" data-i18n="m_lbl_km">약정 주행거리</div>
         <div class="chips" id="mKmChips" style="grid-template-columns:repeat(3,minmax(0,1fr));">
           <button type="button" class="chip active" data-km="2000"><span data-i18n="m_km2">월 2,000km</span><small data-i18n="m_km2_s">기본</small></button>
           <button type="button" class="chip" data-km="3000"><span data-i18n="m_km3">월 3,000km</span><small data-i18n="m_km3_s">+10만 원</small></button>
           <button type="button" class="chip" data-km="4000"><span data-i18n="m_km4">월 4,000km</span><small data-i18n="m_km4_s">+20만 원</small></button>
         </div>
+        <div class="chip-label" style="margin-top:12px;" data-i18n="m_lbl_months">이용 개월 수</div>
+        <div class="chips" id="mMonthChips" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <button type="button" class="chip active" data-months="1"><span data-i18n="m_mo1">1개월</span></button>
+          <button type="button" class="chip" data-months="2"><span data-i18n="m_mo2">2개월</span></button>
+          <button type="button" class="chip" data-months="3"><span data-i18n="m_mo3">3개월</span></button>
+          <button type="button" class="chip" data-months="6"><span data-i18n="m_mo6">6개월</span></button>
+        </div>
+        <p class="m-month-sub" data-i18n="m_month_sub">월 요금 × 개월 수 = 총 예상 대여료 (확정 전)</p>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
         <div class="sec-head">
           <span class="step-num">2</span>
+          <h2 class="sec-title" data-i18n="m_calc_title">차급별 미니 비교표</h2>
+        </div>
+        <p class="sub" data-i18n="m_calc_sub">선택한 주행거리·개월 수 기준으로 차급별 총 예상 대여료를 비교해 보세요.</p>
+        <div class="mcalc-meta" id="mCalcMeta"></div>
+        <div class="mcalc-wrap">
+          <table class="mcalc-table" id="mCalcTable"></table>
+        </div>
+        <p class="mcalc-foot" data-i18n="m_calc_foot">보증금·요금은 확정 전 예상치이며, 상담 후 확정됩니다. 배차 가능 일정에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="sec-head">
+          <span class="step-num">3</span>
           <h2 class="sec-title" data-i18n="m_sec2">차급별 예상 월 이용료</h2>
         </div>
         <p class="sub" data-i18n="m_sub">재고·연식·계약 기간에 따라 변동되며, 오픈채팅·전화 상담 후 최종 확정됩니다.</p>
         <div id="monthlyGrid" class="car-grid"></div>
       </div>
+
+      <!-- EN 전용: 국제운전면허증(IDP) 준비 안내 -->
+      <div class="idp-slot" data-idp></div>
 
       <div class="card">
         <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);margin-top:0;">
@@ -1482,7 +1561,7 @@
       <span id="bbSub">예상 견적 · 확정 전</span>
       <strong id="bbTotal">0원</strong>
     </div>
-    <button type="button" class="bb-btn" id="bbGoQuote">견적 · 문의하기</button>
+    <button type="button" class="bb-btn" id="bbGoQuote">견적 보내기</button>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -1717,8 +1796,9 @@
         btn_copy: '견적 문자 만들기 (복사용)',
         btn_copy_soldout: '해당 일정 마감 (선택 불가)',
         bb_soldout: '마감',
-        bb_go_change: '일정 변경',
-        bb_go_quote: '견적 · 문의하기',
+        bb_go_change: '취소표 문의',
+        bb_go_quote: '견적 보내기',
+        sms_soldout_btn: '💬 취소표 · 유사 차급 문자 문의',
         bb_conflict: (name) => `${name} · 해당 일정 마감`,
         toast_check_dates: '인수·반납 일정을 확인해 주세요.',
         toast_soldout: '해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.',
@@ -1729,7 +1809,18 @@
         toast_link_copied: '조건 링크를 복사했어요!',
         toast_link_prompt: '아래 주소를 복사해 주세요.',
         monthly_price: (n) => `월 ${fmt(n)}원`,
-        monthly_km_tag: (km) => `월 ${fmt(km)}km`
+        monthly_km_tag: (km) => `월 ${fmt(km)}km`,
+        months_label: (mo) => `${mo}개월`,
+        monthly_total: (mo, total) => `${mo}개월 총 예상 ${fmt(total)}원`,
+        monthly_term: (term) => `${term} 기준`,
+        monthly_deposit_short: (amt) => `${fmt(amt / 10000)}만원`,
+        monthly_deposit_ask: '문의 시 안내',
+        monthly_extra_km: (rate) => `초과 km 1km당 ${fmt(rate)}원`,
+        bb_monthly_sub: (name, km, mo) => `${name} · 월 ${fmt(km)}km · ${mo}개월`,
+        mcalc_class: '차급',
+        mcalc_monthly: '월 이용료',
+        mcalc_total: (mo) => `${mo}개월 총 예상`,
+        mcalc_deposit: '보증금'
       },
       en: {
         doc_title: 'Way Rent Car Busan · Instant Estimate',
@@ -1760,8 +1851,9 @@
         btn_copy: 'Build quote text (to copy)',
         btn_copy_soldout: 'Sold out for these dates',
         bb_soldout: 'Sold out',
-        bb_go_change: 'Change dates',
-        bb_go_quote: 'Quote · Contact',
+        bb_go_change: 'Cancellation inquiry',
+        bb_go_quote: 'Send quote',
+        sms_soldout_btn: '💬 Text us: cancellation / similar car',
         bb_conflict: (name) => `${name} · sold out for these dates`,
         toast_check_dates: 'Please check your pick-up and return dates.',
         toast_soldout: 'Those dates are sold out. Please choose another date.',
@@ -1772,7 +1864,18 @@
         toast_link_copied: 'Link copied!',
         toast_link_prompt: 'Copy the link below.',
         monthly_price: (n) => `₩${fmt(n)}/mo`,
-        monthly_km_tag: (km) => `${fmt(km)} km/mo`
+        monthly_km_tag: (km) => `${fmt(km)} km/mo`,
+        months_label: (mo) => `${mo} ${mo === 1 ? 'month' : 'months'}`,
+        monthly_total: (mo, total) => `${mo}-month total ₩${fmt(total)}`,
+        monthly_term: (term) => `${term.replace(/\s*months?$/i, '')}-month terms`,
+        monthly_deposit_short: (amt) => `₩${fmt(amt)}`,
+        monthly_deposit_ask: 'Ask us',
+        monthly_extra_km: (rate) => `Extra km ₩${fmt(rate)}/km`,
+        bb_monthly_sub: (name, km, mo) => `${name} · ${fmt(km)} km/mo · ${mo} ${mo === 1 ? 'month' : 'months'}`,
+        mcalc_class: 'Class',
+        mcalc_monthly: 'Monthly',
+        mcalc_total: (mo) => `${mo}-month total`,
+        mcalc_deposit: 'Deposit'
       }
     };
 
@@ -1896,7 +1999,14 @@
       trust_mkm_t: '2,000 km base',
       trust_mkm_s: '+₩100k per 1,000 km',
       trust_off_s: 'Delivery across Busan',
-      m_sec1: 'Choose your monthly mileage',
+      m_sec1: 'Mileage plan & rental length',
+      m_lbl_km: 'Mileage plan',
+      m_lbl_months: 'Rental length',
+      m_mo1: '1 month',
+      m_mo2: '2 months',
+      m_mo3: '3 months',
+      m_mo6: '6 months',
+      m_month_sub: 'Monthly rate × months = estimated total (not confirmed)',
       m_km2: '2,000 km / month',
       m_km2_s: 'Base',
       m_km3: '3,000 km / month',
@@ -1906,6 +2016,9 @@
       m_sec2: 'Estimated monthly rate by class',
       m_sub: 'Rates vary with stock, model year and contract length; final terms are confirmed after Open Chat or phone consultation.',
       m_warn_desc: 'Available dates and deposit terms for each monthly car are confirmed after consultation.',
+      m_calc_title: 'Mini comparison by class',
+      m_calc_sub: 'Compare the estimated total for each class at your selected mileage and length.',
+      m_calc_foot: 'Deposits and rates are estimates, not confirmed — final terms are set after consultation and depend on availability.',
       m_btn_kakao: 'Monthly via Open Chat'
     };
 
@@ -2138,6 +2251,18 @@
             });
             sug.appendChild(row);
           }
+          // 마감 시 바로 문의: 취소표 · 유사 차급 문자 문의 (KO|EN)
+          const inqBtn = document.createElement('button');
+          inqBtn.type = 'button';
+          inqBtn.className = 'btn btn-primary soldout-inq-btn';
+          inqBtn.textContent = t('sms_soldout_btn');
+          inqBtn.addEventListener('click', () => {
+            const fresh = calcQuote();
+            if (!fresh.valid || !fresh.conflict) return;
+            trackEvent('click_sms_quote', { kind: 'soldout_cta', car: fresh.car.id });
+            openSmsLink(buildSoldOutInquiry(fresh));
+          });
+          sug.appendChild(inqBtn);
         }
         if (btnCopy) { btnCopy.disabled = true; btnCopy.style.opacity = '.45'; btnCopy.textContent = t('btn_copy_soldout'); }
         if (btnSms) { btnSms.disabled = true; btnSms.style.opacity = '.45'; }
@@ -2152,6 +2277,7 @@
         $('bbTotal').textContent = won(total);
         $('bbGoQuote').textContent = t('bb_go_quote');
       }
+      if (currentTab() === 'monthly') renderMonthlyBar();
 
       return { car, sd, st, ed, et, hours, rent, delivery, delivCount, total, valid, conflict };
     }
@@ -2247,6 +2373,42 @@
       return `[웨이렌터카 부산지점 예약 문의 · 확정 전]\n차급: ${q.car.name} (${q.car.ex})\n일정: ${q.sd} ${q.st} ~ ${q.ed} ${q.et} (${q.hours}시간)\n인수/반납: ${pickupPlace} / ${returnPlace}${addr}\n예상 요금: ${fmt(q.total)}원 (일반자차 포함 · 딜리버리 ${fmt(q.delivery)}원)${custLine}${memo}\n* 상담 및 재고 확인 후 최종 확정 부탁드립니다.`;
     }
 
+    // 기존 문자 견적 전송과 동일한 sms: 링크 방식 (연락처·구분자 동일)
+    function openSmsLink(bodyText) {
+      const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
+      const body = encodeURIComponent(bodyText);
+      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const sep = isIos ? '&' : '?';
+      window.location.href = `sms:${digits}${sep}body=${body}`;
+    }
+
+    // 마감 일정 → 취소표 · 유사 차급 문자 문의 (선택 차급명 · 대여~반납 일시 자동 입력)
+    function buildSoldOutInquiry(q) {
+      const name = `${carLabel(q.car)} (${carEx(q.car)})`;
+      const when = `${q.sd} ${q.st} ~ ${q.ed} ${q.et}`;
+      if (currentLang === 'en') {
+        return `[Way Rent Car Busan — cancellation / similar car inquiry]\nClass: ${name}\nDates: ${when} (${q.hours}h)\nThis class is sold out for these dates. Could you check for a cancellation or a similar class?`;
+      }
+      return `[웨이렌터카 부산지점 취소표·대체 차급 문의]\n선택 차급: ${name}\n일정: ${when} (${q.hours}시간)\n선택한 일정이 마감되어 취소표 또는 유사 차급 가능 여부를 문의드립니다.`;
+    }
+
+    // 월렌트 탭 → 선택 차급 · 약정 주행거리 · 개월 수 기반 문자 문의
+    function buildMonthlyInquiry() {
+      const sel = MONTHLY_DATA.find(x => x.id === selectedMonthlyId) || MONTHLY_DATA[0];
+      const en = currentLang === 'en' && MONTHLY_EN[sel.id] ? MONTHLY_EN[sel.id] : null;
+      const name = en ? en.name : sel.name;
+      const ex = en ? en.ex : sel.ex;
+      const rate = monthlyRateAt(sel, selectedKm) || 0;
+      const total = rate * selectedMonths;
+      const dep = monthlyDepositOf(sel);
+      if (currentLang === 'en') {
+        const depTxt = dep ? `Deposit: ₩${fmt(dep)}` : 'Deposit: ask us';
+        return `[Way Rent Car Busan — monthly rental inquiry (not confirmed)]\nClass: ${name} (${ex})\nPlan: ${fmt(selectedKm)} km/mo · ${selectedMonths} ${selectedMonths === 1 ? 'month' : 'months'}\nEstimated total: ₩${fmt(total)} (₩${fmt(rate)}/mo × ${selectedMonths})\n${depTxt}\n* Final terms are confirmed after checking availability via Open Chat or phone.`;
+      }
+      const depTxt = dep ? `보증금: ${t('monthly_deposit_short', dep)}` : `보증금: ${t('monthly_deposit_ask')}`;
+      return `[웨이렌터카 부산지점 월렌트 문의 · 확정 전]\n차급: ${name} (${ex})\n약정: 월 ${fmt(selectedKm)}km · ${selectedMonths}개월\n예상 총 대여료: ${fmt(total)}원 (월 ${fmt(rate)}원 × ${selectedMonths}개월)\n${depTxt}\n* 상담 및 재고 확인 후 최종 확정 부탁드립니다.`;
+    }
+
     function bindChips(containerId, cb) {
       const box = $(containerId);
       box.querySelectorAll('.chip').forEach(ch => {
@@ -2267,9 +2429,22 @@
       });
     });
 
-    // Sticky bar jump
+    // Mobile sticky bar: 현재 탭 기준 원터치 문자 견적/취소표 문의
     $('bbGoQuote').addEventListener('click', () => {
-      $('quoteSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (currentTab() === 'monthly') {
+        trackEvent('click_sms_quote', { kind: 'monthly', car: selectedMonthlyId });
+        openSmsLink(buildMonthlyInquiry());
+        return;
+      }
+      const q = calcQuote();
+      if (!q.valid) { showToast(t('toast_check_dates')); return; }
+      if (q.conflict) {
+        trackEvent('click_sms_quote', { kind: 'soldout_bar', car: q.car.id });
+        openSmsLink(buildSoldOutInquiry(q));
+        return;
+      }
+      trackEvent('click_sms_quote', { kind: 'bar' });
+      openSmsLink(buildSummaryText(q));
     });
 
     // Custom Calendar & Quick Chips
@@ -2432,23 +2607,58 @@
       { id: 'van_diesel', name: '신형 카니발 (디젤)', ex: '더 뉴 카니발 9인승 디젤', img: 'img/van.jpg?v=3', base2k: 1050000, note: '보증금 50만 · 확정 전' },
       { id: 'van_hev', name: '신형 카니발 (하이브리드)', ex: '더 뉴 카니발 9인승 HEV', img: 'img/van.jpg?v=3', base2k: 1150000, note: '보증금 50만 · 확정 전' }
     ];
-    let selectedKm = 2000;
+    const MONTHLY_KM_BASE = 2000;
+    const MONTHLY_KM_STEP = 1000;
+    const MONTHLY_KM_STEP_WON = 100000; // 기존 데이터 기준: 1,000km당 +10만 원
+    const MONTHLY_EXTRA_KM_WON = 200;   // 기존 데이터 기준: 초과 1km당 200원 (hero_m_desc·trust_km_s)
+    let selectedKm = MONTHLY_KM_BASE;
+    let selectedMonths = 1;
+    let selectedMonthlyId = MONTHLY_DATA[0].id;
+
+    function monthlyRateAt(m, km) {
+      if (!m || m.base2k === undefined || m.base2k === null) return null;
+      return m.base2k + ((km - MONTHLY_KM_BASE) / MONTHLY_KM_STEP) * MONTHLY_KM_STEP_WON;
+    }
+
+    // 보증금은 MONTHLY_DATA.note 원문에서만 읽는다 (예: '보증금 30만 · 확정 전', '3~4개월 · 보증금 50만').
+    // note에 명시가 없는 차급은 null → '문의 시 안내' / 'Ask us'.
+    function monthlyDepositOf(m) {
+      const hit = /보증금\s*([\d,]+)\s*만/.exec((m && m.note) || '');
+      return hit ? Math.round(Number(hit[1].replace(/,/g, '')) * 10000) : null;
+    }
+
+    function monthlyTermOf(m) {
+      const en = currentLang === 'en' && MONTHLY_EN[m.id] ? MONTHLY_EN[m.id] : null;
+      const src = (en ? en.note : m.note) || '';
+      const hit = /\d+\s*[~–-]\s*\d+\s*(?:개월|months?)/.exec(src);
+      return hit ? hit[0].replace(/\s+/g, ' ').trim() : null;
+    }
+
+    function monthlyName(m) {
+      const en = currentLang === 'en' && MONTHLY_EN[m.id] ? MONTHLY_EN[m.id] : null;
+      return en ? en.name : m.name;
+    }
 
     function renderMonthly() {
-      const extra = (selectedKm - 2000) / 1000 * 100000;
       $('monthlyGrid').innerHTML = MONTHLY_DATA.map(m => {
-        const en = currentLang === 'en' ? MONTHLY_EN[m.id] : null;
+        const en = currentLang === 'en' && MONTHLY_EN[m.id] ? MONTHLY_EN[m.id] : null;
         const name = en ? en.name : m.name;
         const ex = en ? en.ex : m.ex;
         const note = en ? en.note : m.note;
-        const priceHtml = m.base2k
-          ? `<span class="car-price">${t('monthly_price', m.base2k + extra)}</span>`
-          : `<span class="car-price">${m.rangeTxt}</span>`;
+        const rate = monthlyRateAt(m, selectedKm);
+        const active = m.id === selectedMonthlyId;
+        const priceHtml = rate !== null
+          ? `<span class="car-price">${t('monthly_price', rate)}</span>`
+          : `<span class="car-price">${m.rangeTxt || ''}</span>`;
+        const totalHtml = (rate !== null && selectedMonths > 1)
+          ? `<div class="car-total">${t('monthly_total', selectedMonths, rate * selectedMonths)}</div>`
+          : '';
         return `
-          <div class="car-card" style="cursor:default;">
+          <button type="button" class="car-card ${active ? 'active' : ''}" data-mid="${m.id}">
             <div class="car-img-wrap">
               <img src="${m.img}" alt="${name}" loading="lazy" />
               <span class="car-tag">${t('monthly_km_tag', selectedKm)}</span>
+              <span class="car-sel-dot">${t('car_selected')}</span>
             </div>
             <div class="car-body">
               <div class="car-name">${name}</div>
@@ -2457,10 +2667,53 @@
                 ${priceHtml}
                 <span class="car-price-sub">${note}</span>
               </div>
+              ${totalHtml}
             </div>
-          </div>
+          </button>
         `;
       }).join('');
+      $('monthlyGrid').querySelectorAll('.car-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (selectedMonthlyId === btn.dataset.mid) return;
+          selectedMonthlyId = btn.dataset.mid;
+          renderMonthly();
+          trackEvent('select_monthly_car', { car: selectedMonthlyId });
+        });
+      });
+      renderMonthlyCalc();
+      if (currentTab() === 'monthly') renderMonthlyBar();
+    }
+
+    function renderMonthlyCalc() {
+      const table = $('mCalcTable');
+      if (!table) return;
+      const meta = $('mCalcMeta');
+      if (meta) {
+        meta.innerHTML = `<span>${t('monthly_km_tag', selectedKm)}</span><span>${t('months_label', selectedMonths)}</span><span>${t('monthly_extra_km', MONTHLY_EXTRA_KM_WON)}</span>`;
+      }
+      const head = `<thead><tr><th>${t('mcalc_class')}</th><th>${t('mcalc_monthly')}</th><th>${t('mcalc_total', selectedMonths)}</th><th>${t('mcalc_deposit')}</th></tr></thead>`;
+      const body = MONTHLY_DATA.map(m => {
+        const rate = monthlyRateAt(m, selectedKm);
+        const dep = monthlyDepositOf(m);
+        const term = monthlyTermOf(m);
+        const depTxt = dep ? t('monthly_deposit_short', dep) : t('monthly_deposit_ask');
+        const totalTxt = rate !== null ? won(rate * selectedMonths) : (m.rangeTxt || depTxt);
+        return `<tr>
+          <td class="mc-class"><strong>${monthlyName(m)}</strong>${term ? `<small>${t('monthly_term', term)}</small>` : ''}</td>
+          <td>${rate !== null ? won(rate) : '-'}</td>
+          <td class="mc-total"><strong>${totalTxt}</strong></td>
+          <td>${depTxt}</td>
+        </tr>`;
+      }).join('');
+      table.innerHTML = `${head}<tbody>${body}</tbody>`;
+    }
+
+    function renderMonthlyBar() {
+      const sel = MONTHLY_DATA.find(x => x.id === selectedMonthlyId) || MONTHLY_DATA[0];
+      const rate = monthlyRateAt(sel, selectedKm) || 0;
+      $('bbSub').textContent = t('bb_monthly_sub', monthlyName(sel), selectedKm, selectedMonths);
+      $('bbTotal').textContent = won(rate * selectedMonths);
+      $('bbGoQuote').textContent = t('bb_go_quote');
     }
 
     function switchTab(tab) {
@@ -2469,8 +2722,8 @@
       $('tabShort').classList.toggle('active', !monthly);
       $('viewMonthly').classList.toggle('hidden', !monthly);
       $('viewCustomer').classList.toggle('hidden', monthly);
-      $('bottomBar').classList.toggle('hidden', monthly);
       if (monthly) renderMonthly();
+      else calcQuote();
     }
     $('tabShort').addEventListener('click', () => switchTab('short'));
     $('tabMonthly').addEventListener('click', () => switchTab('monthly'));
@@ -2478,7 +2731,15 @@
       ch.addEventListener('click', () => {
         $('mKmChips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
         ch.classList.add('active');
-        selectedKm = Number(ch.dataset.km) || 2000;
+        selectedKm = Number(ch.dataset.km) || MONTHLY_KM_BASE;
+        renderMonthly();
+      });
+    });
+    $('mMonthChips').querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        $('mMonthChips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        selectedMonths = Number(ch.dataset.months) || 1;
         renderMonthly();
       });
     });
@@ -2488,11 +2749,7 @@
       const q = calcQuote();
       if (!q.valid) { showToast(t('toast_check_dates')); return; }
       if (q.conflict) { showToast(t('toast_soldout')); return; }
-      const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
-      const body = encodeURIComponent(buildSummaryText(q));
-      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      const sep = isIos ? '&' : '?';
-      window.location.href = `sms:${digits}${sep}body=${body}`;
+      openSmsLink(buildSummaryText(q));
     });
 
     // GA4 click tracking
@@ -2642,6 +2899,25 @@
     $('langKo').addEventListener('click', () => { if (currentLang !== 'ko') applyLang('ko', { track: true }); });
     $('langEn').addEventListener('click', () => { if (currentLang !== 'en') applyLang('en', { track: true }); });
     $('btnShareLink').addEventListener('click', copyShareLink);
+
+    // EN 전용: 국제운전면허증(IDP) 준비 안내 (KO에서는 .idp-slot { display:none })
+    const IDP_HTML = `
+      <div class="card idp-card" role="note" aria-label="International Driving Permit notice">
+        <div class="idp-head">
+          <span class="idp-ico" aria-hidden="true">🪪</span>
+          <div>
+            <strong class="idp-title">International visitors: what to bring</strong>
+            <span class="idp-sub">Originals only — no photos, copies or phone screenshots.</span>
+          </div>
+        </div>
+        <ul class="idp-list">
+          <li><strong>Passport</strong></li>
+          <li><strong>Home driver's licence</strong> (original)</li>
+          <li><strong>International Driving Permit (IDP)</strong> — issued under the 1949 Geneva or 1968 Vienna Convention</li>
+        </ul>
+        <div class="idp-age">Driver age: <strong>26 or older</strong> (1+ year of driving experience)</div>
+      </div>`;
+    document.querySelectorAll('[data-idp]').forEach(el => { el.innerHTML = IDP_HTML; });
 
     // Init
     initTimes();
