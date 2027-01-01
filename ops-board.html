@@ -151,6 +151,52 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .sort-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .sort-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .sort-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 5px 0 6px;
+      white-space: nowrap;
+    }
+    .sort-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: background .12s, color .12s;
+    }
+    .sort-btn.active {
+      background: #0A1C52;
+      color: #FFFFFF;
+    }
+    @media (max-width: 819px) {
+      .sort-row { margin-bottom: 4px; }
+      .sort-group { padding: 1.5px; gap: 2px; border-radius: 7px; }
+      .sort-label { font-size: 9.5px; padding: 0 4px 0 5px; }
+      .sort-btn { font-size: 10px; padding: 2.5px 8px; border-radius: 5px; }
+    }
     .sections-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -696,7 +742,15 @@
     </div>
 
     <div class="diff-box" id="diffBox" style="display:none;"></div>
-    <div class="drag-tip">💡 짧게 탭: 수정 · 길게 눌러 드래그(PC 마우스 끌기): 즉시 이동</div>
+    <div class="sort-row">
+      <div class="sort-group" id="sortGroup" role="group" aria-label="정렬">
+        <span class="sort-label">정렬</span>
+        <button class="sort-btn active" type="button" data-sort="default">기본</button>
+        <button class="sort-btn" type="button" data-sort="model">차종순</button>
+        <button class="sort-btn" type="button" data-sort="num">번호순</button>
+      </div>
+      <div class="drag-tip" style="margin:0;">💡 짧게 탭: 수정 · 길게 눌러 드래그(PC 마우스 끌기): 즉시 이동</div>
+    </div>
 
     <div class="sections-grid" id="sections"></div>
 
@@ -1016,10 +1070,37 @@
       return moved;
     }
 
+    let sortMode = 'default';
+    try {
+      const savedSort = localStorage.getItem('ops_sort');
+      if (savedSort === 'model' || savedSort === 'num' || savedSort === 'default') sortMode = savedSort;
+    } catch (e) {}
+
+    function sortCars(list) {
+      if (sortMode === 'default') return list;
+      return [...list].sort((a, b) => {
+        if (sortMode === 'model') {
+          const m = (a.model || '').localeCompare(b.model || '', 'ko');
+          if (m !== 0) return m;
+          return (Number(a.num) || 0) - (Number(b.num) || 0);
+        }
+        const na = Number(a.num) || 0;
+        const nb = Number(b.num) || 0;
+        if (na !== nb) return na - nb;
+        return (a.model || '').localeCompare(b.model || '', 'ko');
+      });
+    }
+
+    function updateSortButtons() {
+      document.querySelectorAll('#sortGroup .sort-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sort === sortMode);
+      });
+    }
+
     function buildCopyText() {
       const lines = [`★부산지점 차량 현황★ ${state.fleet.length}대`];
       for (const sec of SECTIONS) {
-        const items = state.fleet.filter(c => c.loc === sec.id);
+        const items = sortCars(state.fleet.filter(c => c.loc === sec.id));
         let heading = `# ${sec.label}`;
         if (sec.showCount) heading += `(${sec.prefix || ''}${items.length}대)`;
         lines.push(heading);
@@ -1241,7 +1322,7 @@
       container.innerHTML = '';
 
       for (const sec of SECTIONS) {
-        const items = state.fleet.filter(c => c.loc === sec.id);
+        const items = sortCars(state.fleet.filter(c => c.loc === sec.id));
         const card = document.createElement('section');
         card.className = 'section';
         card.setAttribute('data-sec', sec.id);
@@ -1496,6 +1577,16 @@
         $('btnDensity').textContent = '컴팩트';
       }
     } catch (e) {}
+
+    document.querySelectorAll('#sortGroup .sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sortMode = btn.dataset.sort;
+        try { localStorage.setItem('ops_sort', sortMode); } catch (e) {}
+        updateSortButtons();
+        render();
+      });
+    });
+    updateSortButtons();
 
     $('searchInput').addEventListener('input', render);
     render();
