@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A1C52" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="W 현황판" />
+  <link rel="manifest" href="manifest-ops.json" />
+  <link rel="apple-touch-icon" href="img/ops-icon-192.png" />
+  <link rel="icon" type="image/png" href="img/ops-icon-192.png" />
   <title>웨이부산 차량 현황판</title>
   <style>
     :root {
@@ -714,6 +722,53 @@
       white-space: nowrap;
     }
     .toast.show { opacity: 1; }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 20px);
+      white-space: normal;
+      text-align: left;
+    }
+    .toast.has-undo { pointer-events: auto; }
+    .toast-undo {
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0a1c52;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toast-undo:active { transform: scale(.96); }
+    .memo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: -6px 0 12px;
+    }
+    .memo-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .memo-chip.active {
+      background: #0a1c52;
+      color: #ffffff;
+      border-color: #0a1c52;
+    }
+    .memo-chip:active { transform: scale(.96); }
   </style>
 </head>
 <body>
@@ -773,6 +828,7 @@
       <div id="memoWrap" style="display:none;">
         <label class="field-label" for="memoInput">괄호 메모 (그 외·사고대차·배차불가용)</label>
         <input class="input" id="memoInput" type="text" placeholder="예: 고왼, 우암동, 송, 공업사명 등" />
+        <div class="memo-chips" id="editMemoChips"></div>
       </div>
       <label class="check-row">
         <input type="checkbox" id="age21Input" />
@@ -799,6 +855,7 @@
       <div id="addMemoWrap" style="display:none;">
         <label class="field-label" for="addMemo">그 외 위치 메모 (선택)</label>
         <input class="input" id="addMemo" type="text" placeholder="예: 고왼, 좌동, 민락, 우암동" />
+        <div class="memo-chips" id="addMemoChips"></div>
       </div>
       <label class="check-row">
         <input type="checkbox" id="addAge21" />
@@ -935,6 +992,62 @@
     let isRemoteUpdating = false;
     let lastPushAt = 0;
 
+    // ── 1단계 되돌리기(Undo) ──
+    let undoSnapshot = null;
+
+    function saveUndoSnapshot() {
+      undoSnapshot = JSON.parse(JSON.stringify(state.fleet));
+    }
+
+    function undoLast() {
+      if (!undoSnapshot) return;
+      const snap = undoSnapshot;
+      undoSnapshot = null;
+      state.fleet = JSON.parse(JSON.stringify(snap));
+      saveState();
+      if ($('editBackdrop').classList.contains('open') && editingId) {
+        const cur = state.fleet.find(x => x.id === editingId);
+        if (cur) $('age21Input').checked = !!cur.age21;
+      }
+      toast('↩ 직전 상태로 되돌렸어요');
+    }
+
+    // ── 자주 쓰는 메모 원터치 칩 ──
+    const MEMO_CHIPS = {
+      etc: ['고왼', '좌동', '민락', '우암동', '송정', '정관', '반여'],
+      accident: ['수리중', '공업사', '점검중', '세차', '매각예정'],
+      blocked: ['수리중', '공업사', '점검중', '세차', '매각예정']
+    };
+
+    function syncMemoChipActive(box, input) {
+      const cur = input.value.trim();
+      box.querySelectorAll('.memo-chip').forEach(b => {
+        b.classList.toggle('active', b.textContent === cur);
+      });
+    }
+
+    function renderMemoChips(kind, loc) {
+      const box = $(kind === 'edit' ? 'editMemoChips' : 'addMemoChips');
+      const input = $(kind === 'edit' ? 'memoInput' : 'addMemo');
+      if (!box || !input) return;
+      const list = MEMO_CHIPS[loc] || [];
+      box.innerHTML = '';
+      if (!list.length) return;
+      const cur = input.value.trim();
+      for (const label of list) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'memo-chip' + (cur === label ? ' active' : '');
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          input.value = input.value.trim() === label ? '' : label;
+          syncMemoChipActive(box, input);
+          input.focus();
+        });
+        box.appendChild(b);
+      }
+    }
+
     function setSyncStatus(text) {
       const el = $('syncStatus');
       if (el) el.textContent = text;
@@ -1038,12 +1151,36 @@
       if (!isRemoteUpdating) pushToServer();
     }
 
-    function toast(msg) {
+    function toast(msg, opts) {
       const el = $('toast');
-      el.textContent = msg;
-      el.classList.add('show');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+      el.innerHTML = '';
+      const txt = document.createElement('span');
+      txt.textContent = msg;
+      el.appendChild(txt);
+      el.classList.remove('has-undo');
+      if (opts && opts.undo && undoSnapshot) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-undo';
+        btn.textContent = '↩ 되돌리기';
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          undoLast();
+        });
+        el.appendChild(btn);
+        el.classList.add('has-undo');
+        el.classList.add('show');
+        toast._t = setTimeout(() => {
+          el.classList.remove('show');
+          el.classList.remove('has-undo');
+        }, 5500);
+      } else {
+        el.classList.add('show');
+        toast._t = setTimeout(() => {
+          el.classList.remove('show');
+        }, 1800);
+      }
     }
 
     function formatCarLine(c) {
@@ -1146,16 +1283,17 @@
       if (!c) return;
       if (c.loc === targetLoc && !MEMO_LOCS.has(targetLoc)) return;
       if (MEMO_LOCS.has(targetLoc)) {
-        c.loc = targetLoc;
-        openEdit(c.id, true);
+        // 메모 입력 시트만 먼저 열고, [완료] 때 한 번에 저장 (취소하면 원상 유지)
+        openEdit(c.id, true, targetLoc);
         return;
       }
       const fromName = SEC_MAP[c.loc] || c.loc;
       const toName = SEC_MAP[targetLoc] || targetLoc;
+      saveUndoSnapshot();
       c.loc = targetLoc;
       c.memo = '';
       saveState();
-      toast(`${c.model} ${c.num}: ${fromName} → ${toName}`);
+      toast(`${c.model} ${c.num}: ${fromName} → ${toName}`, { undo: true });
     }
 
     // 드래그 상태 (PC 마우스 + 모바일 터치 공용)
@@ -1405,14 +1543,15 @@
       $('ageBox').innerHTML = `<strong># 21세 차량 (${age21.length}대)</strong><br>${ageText || '없음'}`;
     }
 
-    function openEdit(id, focusMemo = false) {
+    function openEdit(id, focusMemo = false, presetLoc = null) {
       const c = state.fleet.find(x => x.id === id);
       if (!c) return;
       editingId = id;
-      selectedLoc = c.loc;
+      selectedLoc = presetLoc || c.loc;
       $('editTitle').textContent = `${c.model} ${c.num}`;
       $('memoInput').value = c.memo || '';
       $('memoWrap').style.display = MEMO_LOCS.has(selectedLoc) ? 'block' : 'none';
+      renderMemoChips('edit', selectedLoc);
       $('age21Input').checked = !!c.age21;
       const grid = $('locGrid');
       grid.innerHTML = '';
@@ -1427,16 +1566,18 @@
           b.classList.add('active');
           if (MEMO_LOCS.has(selectedLoc)) {
             $('memoWrap').style.display = 'block';
+            renderMemoChips('edit', selectedLoc);
             setTimeout(() => $('memoInput').focus(), 80);
           } else {
             const fromName = SEC_MAP[c.loc] || c.loc;
             const toName = SEC_MAP[selectedLoc] || selectedLoc;
+            saveUndoSnapshot();
             c.loc = selectedLoc;
             c.memo = '';
             c.age21 = $('age21Input').checked;
             closeEdit();
             saveState();
-            toast(`${c.model} ${c.num}: ${fromName} → ${toName}`);
+            toast(`${c.model} ${c.num}: ${fromName} → ${toName}`, { undo: true });
           }
         });
         grid.appendChild(b);
@@ -1455,30 +1596,33 @@
     $('age21Input').addEventListener('change', () => {
       const c = state.fleet.find(x => x.id === editingId);
       if (!c) return;
+      saveUndoSnapshot();
       c.age21 = $('age21Input').checked;
       saveState();
-      toast(c.age21 ? '21세 차량으로 표시했어요' : '21세 표시를 해제했어요');
+      toast(c.age21 ? '21세 차량으로 표시했어요' : '21세 표시를 해제했어요', { undo: true });
     });
 
     $('btnSaveEdit').addEventListener('click', () => {
       const c = state.fleet.find(x => x.id === editingId);
       if (!c) return;
+      saveUndoSnapshot();
       c.loc = selectedLoc;
       c.memo = MEMO_LOCS.has(selectedLoc) ? $('memoInput').value.trim() : '';
       c.age21 = $('age21Input').checked;
       closeEdit();
       saveState();
-      toast('위치 반영 완료!');
+      toast('위치 반영 완료!', { undo: true });
     });
 
     $('btnDelete').addEventListener('click', () => {
       const c = state.fleet.find(x => x.id === editingId);
       if (!c) return;
       if (!confirm(`${c.model} ${c.num} 차량을 목록에서 삭제할까요?`)) return;
+      saveUndoSnapshot();
       state.fleet = state.fleet.filter(x => x.id !== editingId);
       closeEdit();
       saveState();
-      toast('삭제했어요');
+      toast('삭제했어요', { undo: true });
     });
 
     $('editBackdrop').addEventListener('click', (e) => {
@@ -1504,7 +1648,10 @@
     }
     addLoc.addEventListener('change', () => {
       $('addMemoWrap').style.display = MEMO_LOCS.has(addLoc.value) ? 'block' : 'none';
+      renderMemoChips('add', addLoc.value);
     });
+    $('memoInput').addEventListener('input', () => syncMemoChipActive($('editMemoChips'), $('memoInput')));
+    $('addMemo').addEventListener('input', () => syncMemoChipActive($('addMemoChips'), $('addMemo')));
 
     $('btnAdd').addEventListener('click', () => {
       $('addModel').value = '';
@@ -1512,6 +1659,7 @@
       $('addMemo').value = '';
       $('addLoc').value = 'branch';
       $('addMemoWrap').style.display = 'none';
+      renderMemoChips('add', 'branch');
       $('addAge21').checked = false;
       $('addBackdrop').classList.add('open');
     });
@@ -1524,6 +1672,7 @@
       const num = $('addNum').value.trim();
       if (!model || !num) { toast('차종과 번호를 입력해 주세요'); return; }
       const id = `${num}_${Date.now()}`;
+      saveUndoSnapshot();
       state.fleet.push({
         id,
         model,
@@ -1534,7 +1683,7 @@
       });
       $('addBackdrop').classList.remove('open');
       saveState();
-      toast('차량 추가 완료!');
+      toast('차량 추가 완료!', { undo: true });
     });
 
     // 복사 & 미리보기

@@ -1,0 +1,27 @@
+{
+  "name": "웨이렌터카 현황판",
+  "short_name": "W 현황판",
+  "description": "웨이렌터카 부산지점 직원용 실시간 차량 현황판",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./ops-board.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1C52",
+  "theme_color": "#0A1C52",
+  "icons": [
+    {
+      "src": "img/ops-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/ops-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

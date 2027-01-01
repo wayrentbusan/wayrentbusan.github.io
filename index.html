@@ -979,6 +979,89 @@
       margin-right: 4px;
       vertical-align: middle;
     }
+
+    /* Language toggle & top-right stack */
+    .top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .lang-seg button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,.10);
+    }
+    .lang-seg button:active { transform: scale(.96); }
+    .lang-bar {
+      width: 1px;
+      height: 11px;
+      background: var(--faint);
+      opacity: .55;
+      flex-shrink: 0;
+    }
+
+    /* Rental rules summary (collapsible) */
+    .rule-item { border-bottom: 1px solid var(--line); }
+    .rule-item:last-child { border-bottom: 0; }
+    .rule-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rule-item summary::-webkit-details-marker { display: none; }
+    .rule-arrow {
+      font-size: 12px;
+      color: var(--quiet);
+      transition: transform 150ms ease-out;
+      flex-shrink: 0;
+    }
+    .rule-item[open] .rule-arrow { transform: rotate(180deg); }
+    .rule-a {
+      padding: 0 0 13px;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.6;
+    }
+
+    /* English text fitting tweaks */
+    html[lang="en"] .qchip { font-size: 11px; line-height: 1.15; padding: 3px 3px; min-height: 42px; }
+    html[lang="en"] #qTotalUnit { display: none; }
+    html[lang="en"] .car-name { font-size: 13px; }
+    html[lang="en"] .brand-txt h1 { font-size: 15px; }
+    html[lang="en"] .brand-txt span { font-size: 10.5px; line-height: 1.25; }
+    html[lang="en"] .seg button { padding: 0 10px; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -987,13 +1070,20 @@
       <div class="brand">
         <div class="logo-mark">W.</div>
         <div class="brand-txt">
-          <h1>웨이렌터카 부산지점</h1>
-          <span>초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리</span>
+          <h1 data-i18n="brand_name">웨이렌터카 부산지점</h1>
+          <span data-i18n="brand_sub">초량역 내방 · 부산역 · 김해공항 · 부산 자택 딜리버리</span>
         </div>
       </div>
-      <div class="seg" role="tablist" aria-label="대여 구분">
-        <button id="tabShort" class="active" type="button">단기</button>
-        <button id="tabMonthly" type="button">월렌트</button>
+      <div class="top-right">
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button id="langKo" class="active" type="button" data-lang="ko">KO</button>
+          <span class="lang-bar" aria-hidden="true"></span>
+          <button id="langEn" type="button" data-lang="en">EN</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="대여 구분">
+          <button id="tabShort" class="active" type="button" data-i18n="tab_short">단기</button>
+          <button id="tabMonthly" type="button" data-i18n="tab_monthly">월렌트</button>
+        </div>
       </div>
     </div>
 
@@ -1002,26 +1092,26 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <h2>중개 수수료 없이,<br />직거래 예상 요금 바로 확인</h2>
-            <p>이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />견적 문자 복사 후 오픈채팅·전화로 재고 확인이 끝나야 최종 확정돼요.</p>
+            <h2 data-i18n-html="hero_s_title">중개 수수료 없이,<br />직거래 예상 요금 바로 확인</h2>
+            <p data-i18n-html="hero_s_desc">이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />견적 문자 복사 후 오픈채팅·전화로 재고 확인이 끝나야 최종 확정돼요.</p>
           </div>
         </div>
         <div class="trust-grid">
           <div class="trust-item">
-            <strong>일반자차 포함</strong>
-            <span>기본 요금 포함</span>
+            <strong data-i18n="trust_ins_t">일반자차 포함</strong>
+            <span data-i18n="trust_ins_s">기본 요금 포함</span>
           </div>
           <div class="trust-item">
-            <strong>1일 500km</strong>
-            <span>초과 1km당 200원</span>
+            <strong data-i18n="trust_km_t">1일 500km</strong>
+            <span data-i18n="trust_km_s">초과 1km당 200원</span>
           </div>
           <div class="trust-item">
-            <strong>만 26세 이상</strong>
-            <span>운전경력 1년 이상</span>
+            <strong data-i18n="trust_age_t">만 26세 이상</strong>
+            <span data-i18n="trust_age_s">운전경력 1년 이상</span>
           </div>
           <div class="trust-item">
-            <strong>딜리버리 1만</strong>
-            <span>편도 · 내방 0원</span>
+            <strong data-i18n="trust_deliv_t">딜리버리 1만</strong>
+            <span data-i18n="trust_deliv_s">편도 · 내방 0원</span>
           </div>
         </div>
       </div>
@@ -1032,66 +1122,66 @@
           <div class="card">
             <div class="sec-head">
               <span class="step-num">1</span>
-              <h2 class="sec-title">대여 일정</h2>
+              <h2 class="sec-title" data-i18n="sec1_title">대여 일정</h2>
             </div>
-            <p class="sub" style="margin:-2px 0 10px;">먼저 원하시는 날짜와 시각을 고르시면 예약 가능한 차급을 바로 표시해 드립니다.</p>
+            <p class="sub" style="margin:-2px 0 10px;" data-i18n="sec1_sub">먼저 원하시는 날짜와 시각을 고르시면 예약 가능한 차급을 바로 표시해 드립니다.</p>
             <div class="quick-chips" id="quickChips">
-              <button type="button" class="qchip" data-q="tomorrow1">내일 1박</button>
-              <button type="button" class="qchip" data-q="weekend">이번 주말</button>
-              <button type="button" class="qchip" data-q="two">2박 3일</button>
-              <button type="button" class="qchip" data-q="week">일주일</button>
+              <button type="button" class="qchip" data-q="tomorrow1" data-i18n="q_tomorrow">내일 1박</button>
+              <button type="button" class="qchip" data-q="weekend" data-i18n="q_weekend">이번 주말</button>
+              <button type="button" class="qchip" data-q="two" data-i18n="q_two">2박 3일</button>
+              <button type="button" class="qchip" data-q="week" data-i18n="q_week">일주일</button>
             </div>
             <div class="cal-box">
               <div class="cal-head">
-                <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+                <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달" data-i18n-aria="cal_prev">‹</button>
                 <span class="cal-title" id="calTitle">2027년 1월</span>
-                <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+                <button type="button" class="cal-nav" id="calNext" aria-label="다음 달" data-i18n-aria="cal_next">›</button>
               </div>
               <div class="cal-grid" id="calDow">
-                <div class="cal-dow sun">일</div>
-                <div class="cal-dow">월</div>
-                <div class="cal-dow">화</div>
-                <div class="cal-dow">수</div>
-                <div class="cal-dow">목</div>
-                <div class="cal-dow">금</div>
-                <div class="cal-dow sat">토</div>
+                <div class="cal-dow sun" data-i18n="dow_sun">일</div>
+                <div class="cal-dow" data-i18n="dow_mon">월</div>
+                <div class="cal-dow" data-i18n="dow_tue">화</div>
+                <div class="cal-dow" data-i18n="dow_wed">수</div>
+                <div class="cal-dow" data-i18n="dow_thu">목</div>
+                <div class="cal-dow" data-i18n="dow_fri">금</div>
+                <div class="cal-dow sat" data-i18n="dow_sat">토</div>
               </div>
               <div class="cal-grid" id="calDays"></div>
               <div class="cal-legend">
-                <span><i style="background:var(--key);"></i>선택</span>
-                <span><i style="background:var(--red-bg);border:1px solid var(--red);"></i>선택 차급 마감</span>
+                <span><i style="background:var(--key);"></i><span data-i18n="legend_sel">선택</span></span>
+                <span><i style="background:var(--red-bg);border:1px solid var(--red);"></i><span data-i18n="legend_sold">선택 차급 마감</span></span>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="startDate">인수일</label>
+                <label for="startDate" data-i18n="lbl_start_date">인수일</label>
                 <input id="startDate" type="date" />
               </div>
               <div class="field">
-                <label for="startTime">인수 시각</label>
+                <label for="startTime" data-i18n="lbl_start_time">인수 시각</label>
                 <select id="startTime"></select>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="endDate">반납일</label>
+                <label for="endDate" data-i18n="lbl_end_date">반납일</label>
                 <input id="endDate" type="date" />
               </div>
               <div class="field">
-                <label for="endTime">반납 시각</label>
+                <label for="endTime" data-i18n="lbl_end_time">반납 시각</label>
                 <select id="endTime"></select>
               </div>
             </div>
-            <p class="sub" style="margin:2px 0 0;">· 24시간 미만 단독 대여는 1일 요금 · 추가 1시간은 일 요금 10%(11시간↑는 1일 일괄)</p>
+            <p class="sub" style="margin:2px 0 0;" data-i18n="time_note">· 24시간 미만 단독 대여는 1일 요금 · 추가 1시간은 일 요금 10%(11시간↑는 1일 일괄)</p>
           </div>
 
           <!-- 2. 차급 선택 -->
           <div class="card">
             <div class="sec-head">
               <span class="step-num">2</span>
-              <h2 class="sec-title">차급 선택</h2>
+              <h2 class="sec-title" data-i18n="sec2_title">차급 선택</h2>
             </div>
-            <p class="sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
+            <p class="sub" data-i18n="sec2_sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
             <div id="availSummary" class="avail-summary hidden"></div>
             <div id="soldOutBanner" class="note-box hidden" style="background:var(--red-bg);color:var(--red);margin:-4px 0 12px;font-size:12px;"></div>
             <div id="carGrid" class="car-grid"></div>
@@ -1101,108 +1191,127 @@
           <div class="card">
             <div class="sec-head">
               <span class="step-num">3</span>
-              <h2 class="sec-title">인수 · 반납 장소</h2>
+              <h2 class="sec-title" data-i18n="sec3_title">인수 · 반납 장소</h2>
             </div>
             <div class="field">
-              <label>인수 장소</label>
+              <label data-i18n="lbl_pickup">인수 장소</label>
               <div class="chips" id="pickupChips">
-                <button type="button" class="chip active" data-val="초량역 내방">초량역 내방<small>0원</small></button>
-                <button type="button" class="chip" data-val="부산역">부산역<small>+10,000원</small></button>
-                <button type="button" class="chip" data-val="김해공항">김해공항<small>+10,000원</small></button>
-                <button type="button" class="chip" data-val="부산 자택">부산 자택<small>+10,000원</small></button>
+                <button type="button" class="chip active" data-val="초량역 내방"><span data-i18n="place_choryang">초량역 내방</span><small data-i18n="fee_free">0원</small></button>
+                <button type="button" class="chip" data-val="부산역"><span data-i18n="place_busan">부산역</span><small data-i18n="fee_10k">+10,000원</small></button>
+                <button type="button" class="chip" data-val="김해공항"><span data-i18n="place_airport">김해공항</span><small data-i18n="fee_10k">+10,000원</small></button>
+                <button type="button" class="chip" data-val="부산 자택"><span data-i18n="place_home">부산 자택</span><small data-i18n="fee_10k">+10,000원</small></button>
               </div>
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label>반납 장소</label>
+              <label data-i18n="lbl_return">반납 장소</label>
               <div class="chips" id="returnChips">
-                <button type="button" class="chip active" data-val="초량역 내방">초량역 내방<small>0원</small></button>
-                <button type="button" class="chip" data-val="부산역">부산역<small>+10,000원</small></button>
-                <button type="button" class="chip" data-val="김해공항">김해공항<small>+10,000원</small></button>
-                <button type="button" class="chip" data-val="부산 자택">부산 자택<small>+10,000원</small></button>
+                <button type="button" class="chip active" data-val="초량역 내방"><span data-i18n="place_choryang">초량역 내방</span><small data-i18n="fee_free">0원</small></button>
+                <button type="button" class="chip" data-val="부산역"><span data-i18n="place_busan">부산역</span><small data-i18n="fee_10k">+10,000원</small></button>
+                <button type="button" class="chip" data-val="김해공항"><span data-i18n="place_airport">김해공항</span><small data-i18n="fee_10k">+10,000원</small></button>
+                <button type="button" class="chip" data-val="부산 자택"><span data-i18n="place_home">부산 자택</span><small data-i18n="fee_10k">+10,000원</small></button>
               </div>
             </div>
             <div class="field hidden" id="addrWrap" style="margin-top:10px;margin-bottom:0;">
-              <label for="addrInput">딜리버리 주소 (부산 지역)</label>
-              <input id="addrInput" type="text" placeholder="예: 부산 동구 초량동 ○○아파트" />
+              <label for="addrInput" data-i18n="lbl_addr">딜리버리 주소 (부산 지역)</label>
+              <input id="addrInput" type="text" placeholder="예: 부산 동구 초량동 ○○아파트" data-i18n-ph="ph_addr" />
             </div>
           </div>
 
           <!-- 픽업 · 반납 위치 안내 -->
           <div class="card">
             <div class="sec-head">
-              <h2 class="sec-title">픽업 · 반납 위치 안내</h2>
-              <span class="sec-sub">실제 현장 로드뷰</span>
+              <h2 class="sec-title" data-i18n="loc_title">픽업 · 반납 위치 안내</h2>
+              <span class="sec-sub" data-i18n="loc_sub">실제 현장 로드뷰</span>
             </div>
             <div class="loc-grid">
               <div class="loc-card">
-                <img src="img/loc-choryang.jpg" alt="초량역 내방 제1노상공영주차장" loading="lazy" />
+                <img src="img/loc-choryang.jpg" alt="초량역 내방 제1노상공영주차장" loading="lazy" data-i18n-alt="loc_alt_choryang" />
                 <div class="loc-body">
-                  <div class="loc-name">초량역 내방 <span class="loc-badge">무료</span></div>
-                  <div class="loc-desc">부산 동구 초량동 1168-1<br />제1노상공영주차장 (하이트진로 앞)</div>
+                  <div class="loc-name"><span data-i18n="place_choryang">초량역 내방</span> <span class="loc-badge" data-i18n="badge_free">무료</span></div>
+                  <div class="loc-desc" data-i18n-html="loc_desc_choryang">부산 동구 초량동 1168-1<br />제1노상공영주차장 (하이트진로 앞)</div>
                   <div class="loc-btns">
-                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener">네이버지도</a>
-                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener">카카오맵</a>
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener" data-i18n="btn_naver">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%B4%88%EB%9F%89%EB%8F%99%201168-1" target="_blank" rel="noopener" data-i18n="btn_kakao">카카오맵</a>
                   </div>
                 </div>
               </div>
               <div class="loc-card">
-                <img src="img/loc-busan.jpg" alt="부산역 5번 출구 아스티호텔 옆" loading="lazy" />
+                <img src="img/loc-busan.jpg" alt="부산역 5번 출구 아스티호텔 옆" loading="lazy" data-i18n-alt="loc_alt_busan" />
                 <div class="loc-body">
-                  <div class="loc-name">부산역 <span class="loc-badge">편도 1만</span></div>
-                  <div class="loc-desc">나가는 곳 5번 (아스티호텔 옆)<br />스타벅스 1층 정문 앞</div>
+                  <div class="loc-name"><span data-i18n="place_busan">부산역</span> <span class="loc-badge" data-i18n="badge_10k">편도 1만</span></div>
+                  <div class="loc-desc" data-i18n-html="loc_desc_busan">나가는 곳 5번 (아스티호텔 옆)<br />스타벅스 1층 정문 앞</div>
                   <div class="loc-btns">
-                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">네이버지도</a>
-                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">카카오맵</a>
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener" data-i18n="btn_naver">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EC%95%84%EC%8A%A4%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%B6%80%EC%82%B0%EC%97%AD" target="_blank" rel="noopener" data-i18n="btn_kakao">카카오맵</a>
                   </div>
                 </div>
               </div>
               <div class="loc-card">
-                <img src="img/loc-airport.jpg" alt="김해국제공항 GATE4 건너편 P1주차장" loading="lazy" />
+                <img src="img/loc-airport.jpg" alt="김해국제공항 GATE4 건너편 P1주차장" loading="lazy" data-i18n-alt="loc_alt_airport" />
                 <div class="loc-body">
-                  <div class="loc-name">김해공항 <span class="loc-badge">편도 1만</span></div>
-                  <div class="loc-desc">국내선 GATE 4 건너편<br />택시승차장 횡단보도 앞 P1 주차장</div>
+                  <div class="loc-name"><span data-i18n="place_airport">김해공항</span> <span class="loc-badge" data-i18n="badge_10k">편도 1만</span></div>
+                  <div class="loc-desc" data-i18n-html="loc_desc_airport">국내선 GATE 4 건너편<br />택시승차장 횡단보도 앞 P1 주차장</div>
                   <div class="loc-btns">
-                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
-                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
+                    <a class="loc-btn naver" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener" data-i18n="btn_naver">네이버지도</a>
+                    <a class="loc-btn kakao" href="https://map.kakao.com/link/search/%EA%B9%80%ED%95%B4%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20P1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener" data-i18n="btn_kakao">카카오맵</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- 대여 조건 · 보험 · 변경·취소 요약 (접이식) -->
+          <div class="card" id="rulesCard">
+            <div class="sec-head">
+              <h2 class="sec-title" data-i18n="rules_title">대여 조건 · 보험 · 변경·취소 안내</h2>
+            </div>
+            <details class="rule-item">
+              <summary><span data-i18n="rule1_q">① 대여 조건 핵심</span><span class="rule-arrow">▼</span></summary>
+              <div class="rule-a" data-i18n="rule1_a">만 26세 이상, 운전경력 1년 이상이어야 하며 인수 시 운전면허증을 반드시 지참해 주세요.</div>
+            </details>
+            <details class="rule-item">
+              <summary><span data-i18n="rule2_q">② 일반자차 · 사고 처리 안내</span><span class="rule-arrow">▼</span></summary>
+              <div class="rule-a" data-i18n="rule2_a">모든 요금에 일반자차가 기본 포함되어 있습니다. 주행 중 사고나 접촉사고가 발생하면 즉시 저희에게 연락해 주세요. 세부 보장 범위와 처리 절차는 상담 시 안내해 드립니다.</div>
+            </details>
+            <details class="rule-item">
+              <summary><span data-i18n="rule3_q">③ 예약 변경 · 취소 안내</span><span class="rule-arrow">▼</span></summary>
+              <div class="rule-a" data-i18n="rule3_a">예약 일정을 변경하거나 취소하시는 시점에 따라 수수료가 발생할 수 있습니다. 적용 기준과 정확한 금액은 예약 확정 전 상담으로 안내해 드립니다.</div>
+            </details>
+          </div>
+
           <!-- 위치 및 이용 안내 -->
           <div class="card">
             <div class="sec-head">
-              <h2 class="sec-title">이용 안내 & 자주 묻는 질문</h2>
+              <h2 class="sec-title" data-i18n="info_title">이용 안내 & 자주 묻는 질문</h2>
             </div>
             <div class="info-row">
-              <span>초량역 내방</span>
-              <strong>초량동 1168-1 (제1노상공영주차장)</strong>
+              <span data-i18n="place_choryang">초량역 내방</span>
+              <strong data-i18n="info_office_val">초량동 1168-1 (제1노상공영주차장)</strong>
             </div>
             <div class="info-row">
-              <span>대여 자격</span>
-              <strong>만 26세 이상 · 운전경력 1년 이상</strong>
+              <span data-i18n="info_elig_lbl">대여 자격</span>
+              <strong data-i18n="info_elig_val">만 26세 이상 · 운전경력 1년 이상</strong>
             </div>
             <div class="info-row">
-              <span>약정 주행거리</span>
-              <strong>1일 500km (초과 1km당 200원)</strong>
+              <span data-i18n="info_km_lbl">약정 주행거리</span>
+              <strong data-i18n="info_km_val">1일 500km (초과 1km당 200원)</strong>
             </div>
             <div style="margin-top:8px;">
               <div class="faq-item">
-                <button type="button" class="faq-q"><span>자차 보험은 어떻게 포함되나요?</span><span class="faq-arrow">▼</span></button>
-                <div class="faq-a">표시된 모든 요금에 기본 일반자차가 포함되어 있습니다. 세부 보장 조건은 오픈채팅이나 전화 상담 시 안내해 드립니다.</div>
+                <button type="button" class="faq-q"><span data-i18n="faq1_q">자차 보험은 어떻게 포함되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a" data-i18n="faq1_a">표시된 모든 요금에 기본 일반자차가 포함되어 있습니다. 세부 보장 조건은 오픈채팅이나 전화 상담 시 안내해 드립니다.</div>
               </div>
               <div class="faq-item">
-                <button type="button" class="faq-q"><span>24시간 넘게 빌리면 시간 요금은 어떻게 되나요?</span><span class="faq-arrow">▼</span></button>
-                <div class="faq-a">24시간 미만 단독 대여는 1일 요금이 적용됩니다. 24시간 초과 후 추가되는 시간은 해당 요일 1일 요금의 10%씩 계산되며, 11시간 이상 추가 시 1일 요금으로 일괄 적용됩니다.</div>
+                <button type="button" class="faq-q"><span data-i18n="faq2_q">24시간 넘게 빌리면 시간 요금은 어떻게 되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a" data-i18n="faq2_a">24시간 미만 단독 대여는 1일 요금이 적용됩니다. 24시간 초과 후 추가되는 시간은 해당 요일 1일 요금의 10%씩 계산되며, 11시간 이상 추가 시 1일 요금으로 일괄 적용됩니다.</div>
               </div>
               <div class="faq-item">
-                <button type="button" class="faq-q"><span>부산역·김해공항 말고 집 앞에서도 받을 수 있나요?</span><span class="faq-arrow">▼</span></button>
-                <div class="faq-a">네! 초량역 내방(무료) 외에도 부산역·김해공항은 물론 부산 전 지역 자택·숙소·회사까지 편도 10,000원 딜리버리가 가능합니다.</div>
+                <button type="button" class="faq-q"><span data-i18n="faq3_q">부산역·김해공항 말고 집 앞에서도 받을 수 있나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a" data-i18n="faq3_a">네! 초량역 내방(무료) 외에도 부산역·김해공항은 물론 부산 전 지역 자택·숙소·회사까지 편도 10,000원 딜리버리가 가능합니다.</div>
               </div>
               <div class="faq-item">
-                <button type="button" class="faq-q"><span>예약 확정은 어떻게 진행되나요?</span><span class="faq-arrow">▼</span></button>
-                <div class="faq-a">오른쪽(또는 아래) 견적 문자를 만들어 복사한 뒤 오픈채팅이나 전화로 보내 주시면, 실시간 배차 가능 차량을 확인해 바로 확정 안내를 드립니다.</div>
+                <button type="button" class="faq-q"><span data-i18n="faq4_q">예약 확정은 어떻게 진행되나요?</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-a" data-i18n="faq4_a">오른쪽(또는 아래) 견적 문자를 만들어 복사한 뒤 오픈채팅이나 전화로 보내 주시면, 실시간 배차 가능 차량을 확인해 바로 확정 안내를 드립니다.</div>
               </div>
             </div>
           </div>
@@ -1213,11 +1322,11 @@
           <div class="card">
             <div class="sec-head">
               <span class="step-num">4</span>
-              <h2 class="sec-title">예상 견적 · 바로 문의</h2>
+              <h2 class="sec-title" data-i18n="sec4_title">예상 견적 · 바로 문의</h2>
             </div>
 
             <div class="quote-preview">
-              <img id="qImg" src="img/semimid.jpg" alt="선택 차급" />
+              <img id="qImg" src="img/semimid.jpg" alt="선택 차급" data-i18n-alt="alt_selected_car" />
               <div class="quote-preview-info">
                 <strong id="qCar">-</strong>
                 <span id="qDuration">-</span>
@@ -1225,61 +1334,62 @@
             </div>
 
             <div class="quote-row">
-              <span>차량 요금 <small id="qBreakdown" style="color:var(--quiet);font-weight:500;"></small></span>
+              <span><span data-i18n="q_rent_lbl">차량 요금</span> <small id="qBreakdown" style="color:var(--quiet);font-weight:500;"></small></span>
               <strong id="qRent">0원</strong>
             </div>
             <div class="quote-row">
-              <span>딜리버리</span>
+              <span data-i18n="q_deliv_lbl">딜리버리</span>
               <strong id="qDelivery">0원</strong>
             </div>
             <div class="quote-row">
-              <span>일반자차 보험</span>
-              <strong style="color:var(--green);">기본 포함</strong>
+              <span data-i18n="q_ins_lbl">일반자차 보험</span>
+              <strong style="color:var(--green);" data-i18n="q_ins_val">기본 포함</strong>
             </div>
             <div class="quote-total">
-              <span class="lbl">예상 합계</span>
-              <div><span class="amt" id="qTotal">0</span><span class="unit">원</span></div>
+              <span class="lbl" data-i18n="q_total_lbl">예상 합계</span>
+              <div><span class="amt" id="qTotal">0</span><span class="unit" id="qTotalUnit" data-i18n="won_unit">원</span></div>
             </div>
 
             <div class="field-row" style="margin-top:8px;">
               <div class="field">
-                <label for="custName">성함 (선택)</label>
-                <input id="custName" type="text" placeholder="홍길동" />
+                <label for="custName" data-i18n="lbl_name">성함 (선택)</label>
+                <input id="custName" type="text" placeholder="홍길동" data-i18n-ph="ph_name" />
               </div>
               <div class="field">
-                <label for="custPhone">연락처 (선택)</label>
+                <label for="custPhone" data-i18n="lbl_phone">연락처 (선택)</label>
                 <input id="custPhone" type="tel" placeholder="010-0000-0000" />
               </div>
             </div>
             <div class="field">
-              <label for="custMemo">요청사항 (선택)</label>
-              <input id="custMemo" type="text" placeholder="희망 유종(가솔린/LPG), 카시트 등" />
+              <label for="custMemo" data-i18n="lbl_memo">요청사항 (선택)</label>
+              <input id="custMemo" type="text" placeholder="희망 유종(가솔린/LPG), 카시트 등" data-i18n-ph="ph_memo" />
             </div>
 
             <div id="conflictBox" class="note-box hidden" style="background:var(--red-bg);color:var(--red);font-weight:700;border-left:3px solid var(--red);">
-              🚫 선택하신 일정은 해당 차급 마감 구간과 겹칩니다.
+              <span data-i18n="conflict_title">🚫 선택하신 일정은 해당 차급 마감 구간과 겹칩니다.</span>
               <div id="conflictSuggest" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-weight:600;"></div>
             </div>
             <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);">
-              ⚠ 아직 예약 확정이 아닙니다!<br />
-              <span style="font-weight:500;opacity:.92;">오픈채팅·전화 상담으로 실제 배차 가능 여부와 최종 금액을 확인한 뒤 예약이 확정됩니다.</span>
+              <span data-i18n="warn_title">⚠ 아직 예약 확정이 아닙니다!</span><br />
+              <span style="font-weight:500;opacity:.92;" data-i18n="warn_desc">오픈채팅·전화 상담으로 실제 배차 가능 여부와 최종 금액을 확인한 뒤 예약이 확정됩니다.</span>
             </div>
             <div class="note-box" style="margin-top:-4px;">
-              · 금·토·일 시작 24시간 블록은 주말 요금이 적용됩니다.<br />
-              · <span id="availUpdatedTxt">예약 현황 동기화 준비 중</span>
+              <div data-i18n="note_weekend">· 금·토·일 시작 24시간 블록은 주말 요금이 적용됩니다.</div>
+              <div>· <span id="availUpdatedTxt">예약 현황 동기화 준비 중</span></div>
             </div>
 
             <div class="btn-stack">
-              <button type="button" class="btn btn-primary" id="btnCopy">견적 문자 만들기 (복사용)</button>
+              <button type="button" class="btn btn-primary" id="btnCopy" data-i18n="btn_copy">견적 문자 만들기 (복사용)</button>
               <div id="summaryBoxWrap" class="hidden">
-                <label for="summaryText" style="display:block;margin-bottom:4px;">아래 박스를 길게 눌러 복사 → 오픈채팅에 붙여넣기</label>
+                <label for="summaryText" style="display:block;margin-bottom:4px;" data-i18n="summary_lbl">아래 박스를 길게 눌러 복사 → 오픈채팅에 붙여넣기</label>
                 <textarea id="summaryText" readonly style="min-height:132px;font-size:13px;line-height:1.45;"></textarea>
               </div>
               <div class="btn-row">
-                <a class="btn btn-kakao" id="linkKakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 문의</a>
-                <a class="btn btn-secondary" id="linkTel" href="tel:01059630331">전화 상담</a>
+                <a class="btn btn-kakao" id="linkKakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener" data-i18n="btn_kakao_chat">오픈채팅 문의</a>
+                <a class="btn btn-secondary" id="linkTel" href="tel:01059630331" data-i18n="btn_call">전화 상담</a>
               </div>
-              <button type="button" class="btn btn-secondary" id="btnSendSms" style="width:100%;">💬 문자로 견적 바로 보내기</button>
+              <button type="button" class="btn btn-secondary" id="btnSendSms" style="width:100%;" data-i18n="btn_sms">💬 문자로 견적 바로 보내기</button>
+              <button type="button" class="btn btn-secondary" id="btnShareLink" style="width:100%;" data-i18n="btn_share">🔗 이 조건 링크 복사</button>
             </div>
           </div>
         </div>
@@ -1291,26 +1401,26 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <h2>부산 월렌트,<br />약정 주행거리별 예상 요금</h2>
-            <p>이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />1,000km 상향 시 +10만 원 (초과 단가 1km당 200원보다 유리!)</p>
+            <h2 data-i18n-html="hero_m_title">부산 월렌트,<br />약정 주행거리별 예상 요금</h2>
+            <p data-i18n-html="hero_m_desc">이 페이지는 <strong>예상 견적 확인·문의용</strong>이며, 아직 예약 확정이 아닙니다.<br />1,000km 상향 시 +10만 원 (초과 단가 1km당 200원보다 유리!)</p>
           </div>
         </div>
         <div class="trust-grid">
           <div class="trust-item">
-            <strong>일반자차 포함</strong>
-            <span>기본 요금 포함</span>
+            <strong data-i18n="trust_ins_t">일반자차 포함</strong>
+            <span data-i18n="trust_ins_s">기본 요금 포함</span>
           </div>
           <div class="trust-item">
-            <strong>기본 2,000km</strong>
-            <span>1,000km당 +10만</span>
+            <strong data-i18n="trust_mkm_t">기본 2,000km</strong>
+            <span data-i18n="trust_mkm_s">1,000km당 +10만</span>
           </div>
           <div class="trust-item">
-            <strong>만 26세 이상</strong>
-            <span>운전경력 1년 이상</span>
+            <strong data-i18n="trust_age_t">만 26세 이상</strong>
+            <span data-i18n="trust_age_s">운전경력 1년 이상</span>
           </div>
           <div class="trust-item">
-            <strong>초량역 내방</strong>
-            <span>부산 전역 딜리버리</span>
+            <strong data-i18n="place_choryang">초량역 내방</strong>
+            <span data-i18n="trust_off_s">부산 전역 딜리버리</span>
           </div>
         </div>
       </div>
@@ -1318,32 +1428,32 @@
       <div class="card" style="margin-bottom:14px;">
         <div class="sec-head">
           <span class="step-num">1</span>
-          <h2 class="sec-title">월 약정 주행거리 선택</h2>
+          <h2 class="sec-title" data-i18n="m_sec1">월 약정 주행거리 선택</h2>
         </div>
         <div class="chips" id="mKmChips" style="grid-template-columns:repeat(3,minmax(0,1fr));">
-          <button type="button" class="chip active" data-km="2000">월 2,000km<small>기본</small></button>
-          <button type="button" class="chip" data-km="3000">월 3,000km<small>+10만 원</small></button>
-          <button type="button" class="chip" data-km="4000">월 4,000km<small>+20만 원</small></button>
+          <button type="button" class="chip active" data-km="2000"><span data-i18n="m_km2">월 2,000km</span><small data-i18n="m_km2_s">기본</small></button>
+          <button type="button" class="chip" data-km="3000"><span data-i18n="m_km3">월 3,000km</span><small data-i18n="m_km3_s">+10만 원</small></button>
+          <button type="button" class="chip" data-km="4000"><span data-i18n="m_km4">월 4,000km</span><small data-i18n="m_km4_s">+20만 원</small></button>
         </div>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
         <div class="sec-head">
           <span class="step-num">2</span>
-          <h2 class="sec-title">차급별 예상 월 이용료</h2>
+          <h2 class="sec-title" data-i18n="m_sec2">차급별 예상 월 이용료</h2>
         </div>
-        <p class="sub">재고·연식·계약 기간에 따라 변동되며, 오픈채팅·전화 상담 후 최종 확정됩니다.</p>
+        <p class="sub" data-i18n="m_sub">재고·연식·계약 기간에 따라 변동되며, 오픈채팅·전화 상담 후 최종 확정됩니다.</p>
         <div id="monthlyGrid" class="car-grid"></div>
       </div>
 
       <div class="card">
         <div class="note-box" style="background:var(--amber-bg);color:var(--amber);font-weight:600;border-left:3px solid var(--amber);margin-top:0;">
-          ⚠ 아직 예약 확정이 아닙니다!<br />
-          <span style="font-weight:500;opacity:.92;">월렌트 차량별 배차 가능 일정과 보증금 조건은 상담 후 안내·확정됩니다.</span>
+          <span data-i18n="warn_title">⚠ 아직 예약 확정이 아닙니다!</span><br />
+          <span style="font-weight:500;opacity:.92;" data-i18n="m_warn_desc">월렌트 차량별 배차 가능 일정과 보증금 조건은 상담 후 안내·확정됩니다.</span>
         </div>
         <div class="btn-row">
-          <a class="btn btn-kakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener">오픈채팅 월렌트 문의</a>
-          <a class="btn btn-secondary" href="tel:01059630331">전화 상담</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/s5OXQVIe" target="_blank" rel="noopener" data-i18n="m_btn_kakao">오픈채팅 월렌트 문의</a>
+          <a class="btn btn-secondary" href="tel:01059630331" data-i18n="btn_call">전화 상담</a>
         </div>
       </div>
     </div>
@@ -1455,6 +1565,10 @@
     }
 
     function fmtBtnDt(d) {
+      if (currentLang === 'en') {
+        const w = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+        return `${d.getMonth() + 1}/${d.getDate()} (${w}) ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
       const w = ['일','월','화','수','목','금','토'][d.getDay()];
       return `${d.getMonth() + 1}/${d.getDate()}(${w}) ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
@@ -1476,7 +1590,7 @@
       }
       el.classList.remove('hidden');
       const tags = list.map(s => `${fmtShortDt(s.start)} ~ ${fmtShortDt(s.end)}`).join(' · ');
-      el.innerHTML = `<strong>🚫 ${car.name} 마감 일정</strong><br />${tags}`;
+      el.innerHTML = `${t('soldout_banner', carLabel(car))}<br />${tags}`;
     }
 
     async function loadAvailability() {
@@ -1486,9 +1600,7 @@
         const json = await res.json();
         if (json && typeof json === 'object') {
           availData = json;
-          if (json.updated_at && $('availUpdatedTxt')) {
-            $('availUpdatedTxt').textContent = `마감 현황 기준: ${json.updated_at} (정기 업데이트)`;
-          }
+          updateAvailUpdatedTxt();
           renderSoldOutBanner();
           renderCars();
           renderCalendar();
@@ -1499,6 +1611,341 @@
 
     const $ = id => document.getElementById(id);
     const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+
+    // ===== Language (KO | EN) =====
+    const LS_LANG = 'wayrent_lang';
+    function loadLang() {
+      try {
+        const v = localStorage.getItem(LS_LANG);
+        if (v === 'en' || v === 'ko') return v;
+      } catch (e) {}
+      return 'ko';
+    }
+    let currentLang = loadLang();
+
+    const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const CLASS_EN = {
+      compact_ray: { name: 'Mini (Ray)', ex: 'Ray · Morning', seat: '4–5 seats', tag: 'Best value' },
+      compact_casper: { name: 'Mini (Casper)', ex: 'Casper', seat: '4 seats', tag: 'City style' },
+      semimid: { name: 'Compact', ex: 'Avante (Elantra)', seat: '5 seats', tag: 'Popular' },
+      mid: { name: 'Midsize', ex: 'K5 · Sonata', seat: '5 seats', tag: 'Steady pick' },
+      large: { name: 'Full-size', ex: 'Grandeur · K8', seat: '5 seats', tag: 'Premium' },
+      ssuv: { name: 'Small SUV', ex: 'Seltos', seat: '5 seats', tag: 'City & trips' },
+      msuv: { name: 'Compact SUV', ex: 'Sportage', seat: '5 seats', tag: 'Popular' },
+      lsuv: { name: 'Midsize SUV', ex: 'Sorento · Santa Fe · Palisade', seat: '5–7 seats', tag: 'Family' },
+      van: { name: 'Van · Minibus', ex: 'Carnival 9-seat · Staria 11-seat', seat: '9–11 seats', tag: 'Large group' },
+      ev: { name: 'Electric SUV', ex: 'Tesla Model Y', seat: '5 seats', tag: 'EV' }
+    };
+
+    const MONTHLY_EN = {
+      compact_ray: { name: 'Mini (Ray)', ex: 'Ray · Morning', note: 'Deposit ₩300k · not confirmed' },
+      compact_casper: { name: 'Mini (Casper)', ex: 'Casper', note: 'Deposit ₩300k · not confirmed' },
+      ssuv: { name: 'Small SUV', ex: 'Seltos', note: '3–4 months · deposit ₩500k' },
+      msuv_lpg: { name: 'Compact SUV (LPG)', ex: 'Sportage LPG', note: '3–4 months · deposit ₩500k' },
+      msuv_gas: { name: 'Compact SUV (Gasoline)', ex: 'Sportage Gasoline', note: '3–4 months · deposit ₩500k' },
+      semimid: { name: 'Compact', ex: 'Avante (Elantra)', note: 'Latest models · not confirmed' },
+      mid: { name: 'Midsize', ex: 'K5 · Sonata', note: 'Latest models · not confirmed' },
+      large_k8: { name: 'Full-size (K8)', ex: 'K8', note: 'Latest models · not confirmed' },
+      large_gr: { name: 'Full-size (Grandeur)', ex: 'Grandeur', note: 'Latest models · not confirmed' },
+      lsuv: { name: 'Midsize SUV', ex: 'Sorento · Santa Fe', note: 'Latest models · not confirmed' }
+    };
+
+    function carLabel(c) {
+      return (currentLang === 'en' && CLASS_EN[c.id]) ? CLASS_EN[c.id].name : c.name;
+    }
+    function carEx(c) {
+      return (currentLang === 'en' && CLASS_EN[c.id]) ? CLASS_EN[c.id].ex : c.ex;
+    }
+    function carSeat(c) {
+      return (currentLang === 'en' && CLASS_EN[c.id]) ? CLASS_EN[c.id].seat : c.seat;
+    }
+    function carTag(c) {
+      return (currentLang === 'en' && CLASS_EN[c.id]) ? CLASS_EN[c.id].tag : c.tag;
+    }
+    function won(n) {
+      return currentLang === 'en' ? `₩${fmt(n)}` : `${fmt(n)}원`;
+    }
+
+    const STR = {
+      ko: {
+        doc_title: '웨이렌터카 부산지점 · 실시간 예상 견적',
+        avail_ready: '예약 현황 동기화 준비 중',
+        avail_basis: (u) => `마감 현황 기준: ${u} (정기 업데이트)`,
+        car_selected: '선택됨',
+        car_soldout_badge: '선택 일정 마감',
+        car_price_from: (n) => `${fmt(n)}원~`,
+        car_weekend: (n) => `주말 ${fmt(n)}원`,
+        avail_all_soldout: '선택하신 일정은 전 차급 마감입니다. 다른 날짜를 골라 주세요.',
+        avail_some: (open, total, closed) => `선택하신 일정 예약 가능 ${open}/${total} 차급 (마감 ${closed}개 표시)`,
+        avail_all: (total) => `선택하신 일정 전 차급(${total}개) 예약 가능`,
+        soldout_banner: (name) => `<strong>🚫 ${name} 마감 일정</strong>`,
+        q_need_dates: '일정을 확인해 주세요',
+        bb_need_dates: '일정 확인 필요',
+        dur_text: (d, h, hours) => `${d > 0 ? d + '일 ' : ''}${h > 0 ? h + '시간' : ''} (총 ${hours}시간)`.trim(),
+        breakdown_wd: (n) => `평일 ${n}`,
+        breakdown_we: (n) => `주말 ${n}`,
+        bb_estimate: (name) => `${name} · 확정 전 예상 견적`,
+        q_delivery_free: '0원 (내방)',
+        q_delivery_one: (amt) => `${amt} (편도)`,
+        q_delivery_round: (amt) => `${amt} (왕복)`,
+        conflict_next: (dt) => `📅 ${dt}부터 가능해요 →`,
+        conflict_alts: '같은 날짜에 바로 가능한 비슷한 차급',
+        diff_same: '동일가',
+        diff_more: (diff) => `+${Math.round(diff / 10000)}만`,
+        diff_less: (diff) => `${Math.round(diff / 10000)}만`,
+        btn_copy: '견적 문자 만들기 (복사용)',
+        btn_copy_soldout: '해당 일정 마감 (선택 불가)',
+        bb_soldout: '마감',
+        bb_go_change: '일정 변경',
+        bb_go_quote: '견적 · 문의하기',
+        bb_conflict: (name) => `${name} · 해당 일정 마감`,
+        toast_check_dates: '인수·반납 일정을 확인해 주세요.',
+        toast_soldout: '해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.',
+        toast_moved: (dt) => `${dt}로 이동했어요!`,
+        toast_switched: (name) => `${name} 차급으로 바꿨어요!`,
+        toast_quote_ready: '견적 문자를 만들었어요! 길게 눌러 복사 후 오픈채팅에 보내세요.',
+        toast_copy_hint: '아래 박스를 길게 눌러 복사해 주세요.',
+        toast_link_copied: '조건 링크를 복사했어요!',
+        toast_link_prompt: '아래 주소를 복사해 주세요.',
+        monthly_price: (n) => `월 ${fmt(n)}원`,
+        monthly_km_tag: (km) => `월 ${fmt(km)}km`
+      },
+      en: {
+        doc_title: 'Way Rent Car Busan · Instant Estimate',
+        avail_ready: 'Syncing availability…',
+        avail_basis: (u) => `Availability updated: ${u} (regular sync)`,
+        car_selected: 'Selected',
+        car_soldout_badge: 'Sold out for these dates',
+        car_price_from: (n) => `₩${fmt(n)}~`,
+        car_weekend: (n) => `Weekend ₩${fmt(n)}`,
+        avail_all_soldout: 'All classes are sold out for these dates. Please choose another date.',
+        avail_some: (open, total, closed) => `${open} of ${total} classes available for these dates (${closed} sold out)`,
+        avail_all: (total) => `All ${total} classes available for these dates`,
+        soldout_banner: (name) => `<strong>🚫 ${name} — sold out</strong>`,
+        q_need_dates: 'Please check your dates',
+        bb_need_dates: 'Check your dates',
+        dur_text: (d, h, hours) => `${d > 0 ? d + 'd ' : ''}${h > 0 ? h + 'h' : ''} (total ${hours}h)`.trim(),
+        breakdown_wd: (n) => `weekday ×${n}`,
+        breakdown_we: (n) => `weekend ×${n}`,
+        bb_estimate: (name) => `${name} · estimate (not confirmed)`,
+        q_delivery_free: 'Free (office)',
+        q_delivery_one: (amt) => `${amt} (one way)`,
+        q_delivery_round: (amt) => `${amt} (round trip)`,
+        conflict_next: (dt) => `📅 Available from ${dt} →`,
+        conflict_alts: 'Similar classes available on the same dates',
+        diff_same: 'Same price',
+        diff_more: (diff) => `+₩${fmt(diff)}`,
+        diff_less: (diff) => `-₩${fmt(-diff)}`,
+        btn_copy: 'Build quote text (to copy)',
+        btn_copy_soldout: 'Sold out for these dates',
+        bb_soldout: 'Sold out',
+        bb_go_change: 'Change dates',
+        bb_go_quote: 'Quote · Contact',
+        bb_conflict: (name) => `${name} · sold out for these dates`,
+        toast_check_dates: 'Please check your pick-up and return dates.',
+        toast_soldout: 'Those dates are sold out. Please choose another date.',
+        toast_moved: (dt) => `Moved to ${dt}.`,
+        toast_switched: (name) => `Switched to ${name}.`,
+        toast_quote_ready: 'Quote text is ready! Press and hold to copy it, then paste it into Open Chat.',
+        toast_copy_hint: 'Press and hold the box below to copy.',
+        toast_link_copied: 'Link copied!',
+        toast_link_prompt: 'Copy the link below.',
+        monthly_price: (n) => `₩${fmt(n)}/mo`,
+        monthly_km_tag: (km) => `${fmt(km)} km/mo`
+      }
+    };
+
+    function t(key, ...args) {
+      const dict = STR[currentLang] || STR.ko;
+      let v = dict[key];
+      if (v === undefined) v = STR.ko[key];
+      if (typeof v === 'function') return v(...args);
+      return v === undefined ? key : v;
+    }
+
+    const EN_STATIC = {
+      brand_name: 'Way Rent Car Busan',
+      brand_sub: 'Choryang Stn. office · Busan Stn. · Gimhae Airport · Busan home delivery',
+      tab_short: 'Short-term',
+      tab_monthly: 'Monthly',
+      hero_s_title: 'No broker fee —<br />get your direct rental estimate',
+      hero_s_desc: 'This page shows an <strong>estimate for inquiries only</strong> and is not a confirmed booking.<br />After you copy the quote, availability must be confirmed via Open Chat or phone.',
+      trust_ins_t: 'Basic insurance included',
+      trust_ins_s: 'Included in every rate',
+      trust_km_t: '500 km / day',
+      trust_km_s: '₩200 per extra km',
+      trust_age_t: 'Age 26 or older',
+      trust_age_s: '1+ year driving experience',
+      trust_deliv_t: 'Delivery ₩10,000',
+      trust_deliv_s: 'One way · free at office',
+      sec1_title: 'Rental dates & times',
+      sec1_sub: "Pick your dates and times first — we'll instantly show which classes are available.",
+      q_tomorrow: '1 night, tomorrow',
+      q_weekend: 'This weekend',
+      q_two: '2 nights (3 days)',
+      q_week: 'One week',
+      cal_prev: 'Previous month',
+      cal_next: 'Next month',
+      dow_sun: 'Sun',
+      dow_mon: 'Mon',
+      dow_tue: 'Tue',
+      dow_wed: 'Wed',
+      dow_thu: 'Thu',
+      dow_fri: 'Fri',
+      dow_sat: 'Sat',
+      legend_sel: 'Selected',
+      legend_sold: 'Selected class sold out',
+      lbl_start_date: 'Pick-up date',
+      lbl_start_time: 'Pick-up time',
+      lbl_end_date: 'Return date',
+      lbl_end_time: 'Return time',
+      time_note: '· Rentals under 24h are charged as 1 day · each extra hour is 10% of the daily rate (11h+ = full day)',
+      sec2_title: 'Choose a car class',
+      sec2_sub: 'All rates include basic insurance and are per 24 hours. (Photos show a representative car for each class.)',
+      sec3_title: 'Pick-up & return location',
+      lbl_pickup: 'Pick-up location',
+      lbl_return: 'Return location',
+      place_choryang: 'Choryang Stn. office',
+      place_busan: 'Busan Station',
+      place_airport: 'Gimhae Airport',
+      place_home: 'Home in Busan',
+      fee_free: 'Free',
+      fee_10k: '+₩10,000',
+      lbl_addr: 'Delivery address (Busan area)',
+      ph_addr: 'e.g. 123 Choryang-dong, Dong-gu, Busan',
+      loc_title: 'Pick-up & return spots',
+      loc_sub: 'Real street view',
+      badge_free: 'Free',
+      badge_10k: '₩10,000 one-way',
+      loc_alt_choryang: 'Public parking lot at Choryang Station',
+      loc_alt_busan: 'Busan Station Exit 5, next to Asti Hotel',
+      loc_alt_airport: 'Gimhae International Airport, P1 parking across from GATE 4',
+      loc_desc_choryang: '1168-1 Choryang-dong, Dong-gu, Busan (Choryang Station)<br />1st Street Public Parking Lot, in front of HiteJinro<br />부산 동구 초량동 1168-1 제1노상공영주차장 (하이트진로 앞)',
+      loc_desc_busan: 'Exit 5 (next to Asti Hotel)<br />In front of the Starbucks 1F main entrance<br />부산역 5번 출구 아스티호텔 스타벅스 1층 정문 앞',
+      loc_desc_airport: 'Across from Domestic Terminal GATE 4<br />P1 Parking, crosswalk in front of the taxi stand<br />국내선 GATE 4 건너편 택시승차장 횡단보도 앞 P1 주차장',
+      btn_naver: 'Naver Map',
+      btn_kakao: 'Kakao Map',
+      rules_title: 'Rental terms · insurance · changes & cancellations',
+      rule1_q: '① Key rental requirements',
+      rule1_a: 'You must be 26 or older with at least 1 year of driving experience. Please bring your driver\'s licence when picking up the car.',
+      rule2_q: '② Insurance & what to do after an accident',
+      rule2_a: 'Basic rental insurance is included in every rate. If an accident or collision happens while driving, please contact us right away. Detailed coverage and claim procedures are explained during consultation.',
+      rule3_q: '③ Changes & cancellations',
+      rule3_a: 'Changing or cancelling a reservation may incur a fee depending on when you make the change. Applicable terms and exact amounts are explained during consultation before your booking is confirmed.',
+      info_title: 'Good to know & FAQ',
+      info_office_val: '1168-1 Choryang-dong (1st Street Public Parking Lot)',
+      info_elig_lbl: 'Eligibility',
+      info_elig_val: 'Age 26+ · 1+ year licensed',
+      info_km_lbl: 'Included mileage',
+      info_km_val: '500 km/day (₩200 per extra km)',
+      faq1_q: 'Is insurance included in the price?',
+      faq1_a: 'Basic rental insurance is included in all listed rates. Detailed coverage is explained during Open Chat or phone consultation.',
+      faq2_q: 'How are extra hours charged beyond 24 hours?',
+      faq2_a: "Rentals under 24 hours are charged as one day. After 24 hours, each extra hour costs 10% of that day's daily rate, and 11 or more extra hours are charged as a full day.",
+      faq3_q: 'Can I get the car delivered to my home?',
+      faq3_a: 'Yes! Besides the free Choryang Station office, we deliver to Busan Station, Gimhae Airport, and anywhere in Busan — your home, hotel or office — for a ₩10,000 one-way fee.',
+      faq4_q: 'How does the booking get confirmed?',
+      faq4_a: 'Build and copy the quote text on the right (or below), then send it via Open Chat or phone. We check live availability and confirm your booking right away.',
+      sec4_title: 'Estimate · contact us',
+      alt_selected_car: 'Selected class',
+      q_rent_lbl: 'Rental fee',
+      q_deliv_lbl: 'Delivery',
+      q_ins_lbl: 'Basic insurance',
+      q_ins_val: 'Included',
+      q_total_lbl: 'Estimated total',
+      won_unit: '원',
+      lbl_name: 'Name (optional)',
+      ph_name: 'e.g. John Doe',
+      lbl_phone: 'Phone (optional)',
+      lbl_memo: 'Requests (optional)',
+      ph_memo: 'Fuel type (gasoline/LPG), child seat, etc.',
+      conflict_title: '🚫 Your dates overlap a sold-out period for this class.',
+      warn_title: '⚠ This is not a confirmed booking yet!',
+      warn_desc: 'Your booking is confirmed after we check live availability and the final price via Open Chat or phone.',
+      note_weekend: '· Any 24-hour block starting on Fri, Sat or Sun is charged at the weekend rate.',
+      btn_copy: 'Build quote text (to copy)',
+      summary_lbl: 'Press and hold the box below to copy → paste into Open Chat',
+      btn_kakao_chat: 'Open Chat',
+      btn_call: 'Call us',
+      btn_sms: '💬 Send quote by SMS',
+      btn_share: '🔗 Copy link with these details',
+      hero_m_title: 'Monthly rental in Busan —<br />rates by mileage plan',
+      hero_m_desc: 'This page shows an <strong>estimate for inquiries only</strong> and is not a confirmed booking.<br />+1,000 km adds ₩100,000 (cheaper than ₩200 per extra km!)',
+      trust_mkm_t: '2,000 km base',
+      trust_mkm_s: '+₩100k per 1,000 km',
+      trust_off_s: 'Delivery across Busan',
+      m_sec1: 'Choose your monthly mileage',
+      m_km2: '2,000 km / month',
+      m_km2_s: 'Base',
+      m_km3: '3,000 km / month',
+      m_km3_s: '+₩100,000',
+      m_km4: '4,000 km / month',
+      m_km4_s: '+₩200,000',
+      m_sec2: 'Estimated monthly rate by class',
+      m_sub: 'Rates vary with stock, model year and contract length; final terms are confirmed after Open Chat or phone consultation.',
+      m_warn_desc: 'Available dates and deposit terms for each monthly car are confirmed after consultation.',
+      m_btn_kakao: 'Monthly via Open Chat'
+    };
+
+    const staticKoCache = new Map();
+    function cacheStaticKo() {
+      document.querySelectorAll('[data-i18n]').forEach(el => staticKoCache.set(el, { kind: 'text', key: el.getAttribute('data-i18n'), v: el.textContent }));
+      document.querySelectorAll('[data-i18n-html]').forEach(el => staticKoCache.set(el, { kind: 'html', key: el.getAttribute('data-i18n-html'), v: el.innerHTML }));
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => staticKoCache.set(el, { kind: 'ph', key: el.getAttribute('data-i18n-ph'), v: el.getAttribute('placeholder') || '' }));
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => staticKoCache.set(el, { kind: 'aria', key: el.getAttribute('data-i18n-aria'), v: el.getAttribute('aria-label') || '' }));
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => staticKoCache.set(el, { kind: 'alt', key: el.getAttribute('data-i18n-alt'), v: el.getAttribute('alt') || '' }));
+    }
+
+    function applyStaticText(lang) {
+      staticKoCache.forEach((info, el) => {
+        const en = EN_STATIC[info.key];
+        const val = (lang === 'en' && en !== undefined) ? en : info.v;
+        if (info.kind === 'text') el.textContent = val;
+        else if (info.kind === 'html') el.innerHTML = val;
+        else if (info.kind === 'ph') el.setAttribute('placeholder', val);
+        else if (info.kind === 'aria') el.setAttribute('aria-label', val);
+        else if (info.kind === 'alt') el.setAttribute('alt', val);
+      });
+    }
+
+    function updateAvailUpdatedTxt() {
+      const el = $('availUpdatedTxt');
+      if (!el) return;
+      el.textContent = availData.updated_at ? t('avail_basis', availData.updated_at) : t('avail_ready');
+    }
+
+    function refreshPlaceChips() {
+      const apply = (boxId, val) => {
+        const box = $(boxId);
+        if (!box) return;
+        box.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.val === val));
+      };
+      apply('pickupChips', pickupPlace);
+      apply('returnChips', returnPlace);
+      const aw = $('addrWrap');
+      if (aw) aw.classList.toggle('hidden', pickupPlace !== '부산 자택' && returnPlace !== '부산 자택');
+    }
+
+    function applyLang(lang, opts) {
+      const next = lang === 'en' ? 'en' : 'ko';
+      const changed = next !== currentLang;
+      currentLang = next;
+      try { localStorage.setItem(LS_LANG, currentLang); } catch (e) {}
+      document.documentElement.setAttribute('lang', currentLang);
+      document.title = t('doc_title');
+      const k = $('langKo'), e = $('langEn');
+      if (k) k.classList.toggle('active', currentLang === 'ko');
+      if (e) e.classList.toggle('active', currentLang === 'en');
+      applyStaticText(currentLang);
+      updateAvailUpdatedTxt();
+      renderSoldOutBanner();
+      renderCars();
+      renderCalendar();
+      calcQuote();
+      renderMonthly();
+      if (changed && opts && opts.track) trackEvent('switch_lang', { lang: currentLang });
+    }
 
     function showToast(msg) {
       const el = $('toast');
@@ -1590,26 +2037,27 @@
       const total = rent + delivery;
 
       $('qImg').src = car.img;
-      $('qCar').textContent = `${car.name} (${car.ex})`;
+      $('qCar').textContent = `${carLabel(car)} (${carEx(car)})`;
       if (!valid) {
-        $('qDuration').textContent = '일정을 확인해 주세요';
+        $('qDuration').textContent = t('q_need_dates');
         $('qBreakdown').textContent = '';
-        $('bbSub').textContent = '일정 확인 필요';
+        $('bbSub').textContent = t('bb_need_dates');
       } else {
         const d = Math.floor(hours / 24);
         const h = hours % 24;
-        const durTxt = `${d > 0 ? d + '일 ' : ''}${h > 0 ? h + '시간' : ''} (총 ${hours}시간)`.trim();
-        $('qDuration').textContent = durTxt;
+        $('qDuration').textContent = t('dur_text', d, h, hours);
         const parts = [];
-        if (wdDays) parts.push(`평일 ${wdDays}`);
-        if (weDays) parts.push(`주말 ${weDays}`);
+        if (wdDays) parts.push(t('breakdown_wd', wdDays));
+        if (weDays) parts.push(t('breakdown_we', weDays));
         if (extraHours) parts.push(`+${extraHours}h`);
         $('qBreakdown').textContent = parts.length ? `(${parts.join(' · ')})` : '';
-        $('bbSub').textContent = `${car.name} · 확정 전 예상 견적`;
+        $('bbSub').textContent = t('bb_estimate', carLabel(car));
       }
-      $('qRent').textContent = `${fmt(rent)}원`;
-      $('qDelivery').textContent = delivCount ? `${fmt(delivery)}원 (${delivCount === 2 ? '왕복' : '편도'})` : '0원 (내방)';
-      $('qTotal').textContent = fmt(total);
+      $('qRent').textContent = won(rent);
+      $('qDelivery').textContent = delivCount
+        ? t(delivCount === 2 ? 'q_delivery_round' : 'q_delivery_one', won(delivery))
+        : t('q_delivery_free');
+      $('qTotal').textContent = currentLang === 'en' ? `₩${fmt(total)}` : fmt(total);
 
       const conflict = valid ? findConflict(car.id, start, end) : null;
       const cBox = $('conflictBox');
@@ -1627,15 +2075,16 @@
             btn.type = 'button';
             btn.className = 'btn btn-secondary';
             btn.style.cssText = 'width:100%;padding:9px 10px;font-size:12px;border-color:var(--red);color:var(--text);background:var(--card);';
-            btn.textContent = `📅 ${fmtBtnDt(nextStart)}부터 가능해요 →`;
+            btn.textContent = t('conflict_next', fmtBtnDt(nextStart));
             btn.addEventListener('click', () => {
               $('startDate').value = toDateStr(nextStart);
               $('startTime').value = `${pad(nextStart.getHours())}:${pad(nextStart.getMinutes())}`;
               $('endDate').value = toDateStr(nextEnd);
               $('endTime').value = `${pad(nextEnd.getHours())}:${pad(nextEnd.getMinutes())}`;
               renderCalendar();
+              renderCars();
               calcQuote();
-              showToast(`${fmtBtnDt(nextStart)}로 이동했어요!`);
+              showToast(t('toast_moved', fmtBtnDt(nextStart)));
             });
             sug.appendChild(btn);
           }
@@ -1643,43 +2092,44 @@
           if (alts.length) {
             const lbl = document.createElement('div');
             lbl.style.cssText = 'font-size:11px;color:var(--text);opacity:.85;margin-top:2px;';
-            lbl.textContent = '같은 날짜에 바로 가능한 비슷한 차급';
+            lbl.textContent = t('conflict_alts');
             sug.appendChild(lbl);
             const row = document.createElement('div');
             row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;';
             alts.forEach(ac => {
               const diff = ac.weekday - car.weekday;
-              const diffTxt = diff === 0 ? '동일가' : (diff > 0 ? `+${Math.round(diff/10000)}만` : `${Math.round(diff/10000)}만`);
+              const diffTxt = diff === 0 ? t('diff_same') : (diff > 0 ? t('diff_more', diff) : t('diff_less', diff));
               const b = document.createElement('button');
               b.type = 'button';
               b.className = 'chip';
               b.style.cssText = 'padding:6px 10px;font-size:11.5px;background:var(--card);color:var(--text);border-color:var(--line);';
-              b.textContent = `${ac.name} (${diffTxt})`;
+              b.textContent = `${carLabel(ac)} (${diffTxt})`;
               b.addEventListener('click', () => {
                 selectedCarId = ac.id;
+                try { sessionStorage.setItem('wr_car', selectedCarId); } catch (e) {}
                 renderCars();
                 renderSoldOutBanner();
                 renderCalendar();
                 calcQuote();
-                showToast(`${ac.name} 차급으로 바꿨어요!`);
+                showToast(t('toast_switched', carLabel(ac)));
               });
               row.appendChild(b);
             });
             sug.appendChild(row);
           }
         }
-        if (btnCopy) { btnCopy.disabled = true; btnCopy.style.opacity = '.45'; btnCopy.textContent = '해당 일정 마감 (선택 불가)'; }
+        if (btnCopy) { btnCopy.disabled = true; btnCopy.style.opacity = '.45'; btnCopy.textContent = t('btn_copy_soldout'); }
         if (btnSms) { btnSms.disabled = true; btnSms.style.opacity = '.45'; }
-        $('bbSub').textContent = `${car.name} · 해당 일정 마감`;
-        $('bbTotal').textContent = '마감';
-        $('bbGoQuote').textContent = '일정 변경';
+        $('bbSub').textContent = t('bb_conflict', carLabel(car));
+        $('bbTotal').textContent = t('bb_soldout');
+        $('bbGoQuote').textContent = t('bb_go_change');
       } else {
         if (cBox) cBox.classList.add('hidden');
         if ($('conflictSuggest')) $('conflictSuggest').innerHTML = '';
-        if (btnCopy) { btnCopy.disabled = false; btnCopy.style.opacity = '1'; btnCopy.textContent = '견적 문자 만들기 (복사용)'; }
+        if (btnCopy) { btnCopy.disabled = false; btnCopy.style.opacity = '1'; btnCopy.textContent = t('btn_copy'); }
         if (btnSms) { btnSms.disabled = false; btnSms.style.opacity = '1'; }
-        $('bbTotal').textContent = `${fmt(total)}원`;
-        $('bbGoQuote').textContent = '견적 · 문의하기';
+        $('bbTotal').textContent = won(total);
+        $('bbGoQuote').textContent = t('bb_go_quote');
       }
 
       return { car, sd, st, ed, et, hours, rent, delivery, delivCount, total, valid, conflict };
@@ -1693,28 +2143,34 @@
       const start = new Date(`${sd}T${st}:00`);
       const end = new Date(`${ed}T${et}:00`);
       const hasValidRange = !isNaN(end - start) && end > start;
-      let openCount = 0;
 
-      $('carGrid').innerHTML = classes.map(c => {
-        const isSoldOut = hasValidRange && !!findConflict(c.id, start, end);
-        if (!isSoldOut) openCount++;
+      const list = classes.map(c => ({
+        c,
+        isSoldOut: hasValidRange && !!findConflict(c.id, start, end)
+      }));
+      // 마감 차급은 자동으로 맨 아래로 (가능 차급끼리·마감 차급끼리는 기존 순서 유지)
+      const sorted = list.filter(x => !x.isSoldOut).concat(list.filter(x => x.isSoldOut));
+      const openCount = list.filter(x => !x.isSoldOut).length;
+
+      $('carGrid').innerHTML = sorted.map(({ c, isSoldOut }) => {
+        const name = carLabel(c);
         return `
         <button type="button" class="car-card ${c.id === selectedCarId ? 'active' : ''} ${isSoldOut ? 'soldout' : ''}" data-id="${c.id}">
           <div class="car-img-wrap">
-            <img src="${c.img}" alt="${c.name}" loading="lazy" />
-            <span class="car-tag">${c.tag}</span>
-            <span class="car-sel-dot">선택됨</span>
-            ${isSoldOut ? '<span class="car-sold-badge">선택 일정 마감</span>' : ''}
+            <img src="${c.img}" alt="${name}" loading="lazy" />
+            <span class="car-tag">${carTag(c)}</span>
+            <span class="car-sel-dot">${t('car_selected')}</span>
+            ${isSoldOut ? `<span class="car-sold-badge">${t('car_soldout_badge')}</span>` : ''}
           </div>
           <div class="car-body">
             <div class="car-name-row">
-              <span class="car-name">${c.name}</span>
-              <span class="car-seat">${c.seat}</span>
+              <span class="car-name">${name}</span>
+              <span class="car-seat">${carSeat(c)}</span>
             </div>
-            <div class="car-ex">${c.ex}</div>
+            <div class="car-ex">${carEx(c)}</div>
             <div class="car-price-line">
-              <span class="car-price">${fmt(c.weekday)}원~</span>
-              <span class="car-price-sub">주말 ${fmt(c.weekend)}원</span>
+              <span class="car-price">${t('car_price_from', c.weekday)}</span>
+              <span class="car-price-sub">${t('car_weekend', c.weekend)}</span>
             </div>
           </div>
         </button>
@@ -1728,13 +2184,13 @@
           const closedCount = classes.length - openCount;
           if (openCount === 0) {
             sumEl.classList.add('warn');
-            sumEl.textContent = '선택하신 일정은 전 차급 마감입니다. 다른 날짜를 골라 주세요.';
+            sumEl.textContent = t('avail_all_soldout');
           } else if (closedCount > 0) {
             sumEl.classList.remove('warn');
-            sumEl.textContent = `선택하신 일정 예약 가능 ${openCount}/${classes.length} 차급 (마감 ${closedCount}개 표시)`;
+            sumEl.textContent = t('avail_some', openCount, classes.length, closedCount);
           } else {
             sumEl.classList.remove('warn');
-            sumEl.textContent = `선택하신 일정 전 차급(${classes.length}개) 예약 가능`;
+            sumEl.textContent = t('avail_all', classes.length);
           }
         } else {
           sumEl.classList.add('hidden');
@@ -1816,7 +2272,9 @@
     function renderCalendar() {
       const daysEl = $('calDays');
       if (!daysEl) return;
-      $('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
+      $('calTitle').textContent = currentLang === 'en'
+        ? `${MONTHS_EN[calMonth]} ${calYear}`
+        : `${calYear}년 ${calMonth + 1}월`;
       const firstDow = new Date(calYear, calMonth, 1).getDay();
       const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
       const todayStr = toDateStr(new Date());
@@ -1920,8 +2378,8 @@
 
     $('btnCopy').addEventListener('click', () => {
       const q = calcQuote();
-      if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
-      if (q.conflict) { showToast('해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.'); return; }
+      if (!q.valid) { showToast(t('toast_check_dates')); return; }
+      if (q.conflict) { showToast(t('toast_soldout')); return; }
       const txt = buildSummaryText(q);
       const wrap = $('summaryBoxWrap');
       const area = $('summaryText');
@@ -1931,9 +2389,9 @@
       area.select();
       try {
         document.execCommand('copy');
-        showToast('견적 문자를 만들었어요! 길게 눌러 복사 후 오픈채팅에 보내세요.');
+        showToast(t('toast_quote_ready'));
       } catch (e) {
-        showToast('아래 박스를 길게 눌러 복사해 주세요.');
+        showToast(t('toast_copy_hint'));
       }
     });
 
@@ -1955,21 +2413,25 @@
     function renderMonthly() {
       const extra = (selectedKm - 2000) / 1000 * 100000;
       $('monthlyGrid').innerHTML = MONTHLY_DATA.map(m => {
+        const en = currentLang === 'en' ? MONTHLY_EN[m.id] : null;
+        const name = en ? en.name : m.name;
+        const ex = en ? en.ex : m.ex;
+        const note = en ? en.note : m.note;
         const priceHtml = m.base2k
-          ? `<span class="car-price">월 ${fmt(m.base2k + extra)}원</span>`
+          ? `<span class="car-price">${t('monthly_price', m.base2k + extra)}</span>`
           : `<span class="car-price">${m.rangeTxt}</span>`;
         return `
           <div class="car-card" style="cursor:default;">
             <div class="car-img-wrap">
-              <img src="${m.img}" alt="${m.name}" loading="lazy" />
-              <span class="car-tag">월 ${fmt(selectedKm)}km</span>
+              <img src="${m.img}" alt="${name}" loading="lazy" />
+              <span class="car-tag">${t('monthly_km_tag', selectedKm)}</span>
             </div>
             <div class="car-body">
-              <div class="car-name">${m.name}</div>
-              <div class="car-ex">${m.ex}</div>
+              <div class="car-name">${name}</div>
+              <div class="car-ex">${ex}</div>
               <div class="car-price-line">
                 ${priceHtml}
-                <span class="car-price-sub">${m.note}</span>
+                <span class="car-price-sub">${note}</span>
               </div>
             </div>
           </div>
@@ -1977,21 +2439,17 @@
       }).join('');
     }
 
-    $('tabShort').addEventListener('click', () => {
-      $('tabShort').classList.add('active');
-      $('tabMonthly').classList.remove('active');
-      $('viewCustomer').classList.remove('hidden');
-      $('viewMonthly').classList.add('hidden');
-      $('bottomBar').classList.remove('hidden');
-    });
-    $('tabMonthly').addEventListener('click', () => {
-      $('tabMonthly').classList.add('active');
-      $('tabShort').classList.remove('active');
-      $('viewMonthly').classList.remove('hidden');
-      $('viewCustomer').classList.add('hidden');
-      $('bottomBar').classList.add('hidden');
-      renderMonthly();
-    });
+    function switchTab(tab) {
+      const monthly = tab === 'monthly';
+      $('tabMonthly').classList.toggle('active', monthly);
+      $('tabShort').classList.toggle('active', !monthly);
+      $('viewMonthly').classList.toggle('hidden', !monthly);
+      $('viewCustomer').classList.toggle('hidden', monthly);
+      $('bottomBar').classList.toggle('hidden', monthly);
+      if (monthly) renderMonthly();
+    }
+    $('tabShort').addEventListener('click', () => switchTab('short'));
+    $('tabMonthly').addEventListener('click', () => switchTab('monthly'));
     $('mKmChips').querySelectorAll('.chip').forEach(ch => {
       ch.addEventListener('click', () => {
         $('mKmChips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
@@ -2004,8 +2462,8 @@
     // 문자로 견적 바로 보내기 (외부 서버·인증 0%)
     $('btnSendSms').addEventListener('click', () => {
       const q = calcQuote();
-      if (!q.valid) { showToast('인수·반납 일정을 확인해 주세요.'); return; }
-      if (q.conflict) { showToast('해당 일정은 마감되었습니다. 다른 날짜를 선택해 주세요.'); return; }
+      if (!q.valid) { showToast(t('toast_check_dates')); return; }
+      if (q.conflict) { showToast(t('toast_soldout')); return; }
       const digits = (config.phone || '01059630331').replace(/[^0-9]/g, '');
       const body = encodeURIComponent(buildSummaryText(q));
       const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -2034,12 +2492,140 @@
       if (e.target.closest('#tabMonthly')) trackEvent('switch_tab', { tab: 'monthly' });
     });
 
+    // ===== Shareable condition link =====
+    const PLACE_CODE = { '초량역 내방': 'choryang', '부산역': 'busan', '김해공항': 'airport', '부산 자택': 'home' };
+    const CODE_PLACE = { choryang: '초량역 내방', busan: '부산역', airport: '김해공항', home: '부산 자택' };
+    function placeToCode(p) { return PLACE_CODE[p] || 'choryang'; }
+    function placeFromCode(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      if (CODE_PLACE[s]) return CODE_PLACE[s];
+      if (PLACE_CODE[s]) return s;
+      const low = s.toLowerCase();
+      if (low === 'choryang' || low === 'office' || low === 'station') return '초량역 내방';
+      if (low === 'busan' || low === 'busan_station' || low === 'busanstation') return '부산역';
+      if (low === 'airport' || low === 'gimhae' || low === 'gimhae_airport') return '김해공항';
+      if (low === 'home' || low === 'house' || low === 'delivery') return '부산 자택';
+      return null;
+    }
+
+    function currentTab() {
+      return ($('tabMonthly') && $('tabMonthly').classList.contains('active')) ? 'monthly' : 'short';
+    }
+
+    function buildShareUrl() {
+      const u = new URL(location.href);
+      u.hash = '';
+      const p = new URLSearchParams();
+      p.set('tab', currentTab());
+      if ($('startDate').value) p.set('startDate', $('startDate').value);
+      if ($('startTime').value) p.set('startTime', $('startTime').value);
+      if ($('endDate').value) p.set('endDate', $('endDate').value);
+      if ($('endTime').value) p.set('endTime', $('endTime').value);
+      if (selectedCarId) p.set('car', selectedCarId);
+      p.set('pickup', placeToCode(pickupPlace));
+      p.set('ret', placeToCode(returnPlace));
+      u.search = p.toString();
+      return u.toString();
+    }
+
+    function copyShareLink() {
+      const url = buildShareUrl();
+      trackEvent('click_share_link', {
+        tab: currentTab(),
+        car: selectedCarId,
+        pickup: placeToCode(pickupPlace),
+        ret: placeToCode(returnPlace)
+      });
+      const done = () => showToast(t('toast_link_copied'));
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        let copied = false;
+        try {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, url.length);
+          copied = document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        if (copied) done();
+        else window.prompt(t('toast_link_prompt'), url);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function isDateStr(s) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+      const d = new Date(`${s}T00:00:00`);
+      return !isNaN(d.getTime());
+    }
+
+    function applyTimeSelect(id, raw) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec((raw || '').trim());
+      if (!m) return;
+      const norm = `${pad(Number(m[1]))}:${m[2]}`;
+      const sel = $(id);
+      if (sel && Array.from(sel.options).some(o => o.value === norm)) sel.value = norm;
+    }
+
+    function applyUrlParams() {
+      let params;
+      try { params = new URLSearchParams(location.search); } catch (e) { return; }
+      if (!params.toString()) return;
+      const tab = (params.get('tab') || '').toLowerCase();
+      if (tab === 'monthly') switchTab('monthly');
+      else if (tab === 'short') switchTab('short');
+
+      const sd = params.get('startDate');
+      const ed = params.get('endDate');
+      if (isDateStr(sd)) {
+        $('startDate').value = sd;
+        const d = new Date(`${sd}T00:00:00`);
+        calYear = d.getFullYear();
+        calMonth = d.getMonth();
+        if (!isDateStr(ed)) {
+          const n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+          $('endDate').value = toDateStr(n);
+        }
+      }
+      if (isDateStr(ed)) $('endDate').value = ed;
+      applyTimeSelect('startTime', params.get('startTime'));
+      applyTimeSelect('endTime', params.get('endTime'));
+
+      const car = params.get('car');
+      if (car && classes.some(c => c.id === car)) {
+        selectedCarId = car;
+        try { sessionStorage.setItem('wr_car', selectedCarId); } catch (e) {}
+      }
+      const pk = placeFromCode(params.get('pickup'));
+      if (pk) pickupPlace = pk;
+      const rt = placeFromCode(params.get('ret'));
+      if (rt) returnPlace = rt;
+      refreshPlaceChips();
+    }
+
+    $('langKo').addEventListener('click', () => { if (currentLang !== 'ko') applyLang('ko', { track: true }); });
+    $('langEn').addEventListener('click', () => { if (currentLang !== 'en') applyLang('en', { track: true }); });
+    $('btnShareLink').addEventListener('click', copyShareLink);
+
     // Init
     initTimes();
-    renderCars();
+    cacheStaticKo();
+    applyUrlParams();
+    applyLang(currentLang);
     applyContactLinks();
-    renderCalendar();
-    calcQuote();
+    updateAvailUpdatedTxt();
     loadAvailability();
   </script>
 </body>
