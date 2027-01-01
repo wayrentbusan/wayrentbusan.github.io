@@ -1076,10 +1076,29 @@
       if (savedSort === 'model' || savedSort === 'num' || savedSort === 'default') sortMode = savedSort;
     } catch (e) {}
 
+    const MODEL_ORDER = [
+      '모닝', '레이', '캐스퍼',
+      '아반떼',
+      'K5', '쏘나타',
+      'K8', '그랜저',
+      '셀토스', '스포티지', '테슬라', '쏘렌토', '싼타페', '팰리',
+      '카니발', '스타리아'
+    ];
+    function modelRank(name) {
+      const m = (name || '').trim();
+      const exact = MODEL_ORDER.indexOf(m);
+      if (exact !== -1) return exact;
+      const partial = MODEL_ORDER.findIndex(k => m.includes(k));
+      return partial !== -1 ? partial : 999;
+    }
+
     function sortCars(list) {
       if (sortMode === 'default') return list;
       return [...list].sort((a, b) => {
         if (sortMode === 'model') {
+          const ra = modelRank(a.model);
+          const rb = modelRank(b.model);
+          if (ra !== rb) return ra - rb;
           const m = (a.model || '').localeCompare(b.model || '', 'ko');
           if (m !== 0) return m;
           return (Number(a.num) || 0) - (Number(b.num) || 0);
