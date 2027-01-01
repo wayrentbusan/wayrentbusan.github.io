@@ -348,6 +348,33 @@
       transition: opacity 140ms ease-out, transform 140ms ease-out;
     }
     .car-card.active .car-sel-dot { opacity: 1; transform: scale(1); }
+    .car-card.soldout {
+      opacity: .56;
+    }
+    .car-card.soldout .car-img-wrap img {
+      filter: grayscale(.55);
+    }
+    .car-sold-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+    .avail-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--key);
+      margin: -2px 0 10px;
+    }
+    .avail-summary.warn {
+      color: var(--red);
+    }
     .car-tag {
       position: absolute;
       top: 8px;
@@ -1001,23 +1028,13 @@
 
       <div class="grid-main">
         <div class="stack">
-          <!-- 1. 차급 선택 -->
+          <!-- 1. 대여 일정 -->
           <div class="card">
             <div class="sec-head">
               <span class="step-num">1</span>
-              <h2 class="sec-title">차급 선택</h2>
-            </div>
-            <p class="sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
-            <div id="soldOutBanner" class="note-box hidden" style="background:var(--red-bg);color:var(--red);margin:-4px 0 12px;font-size:12px;"></div>
-            <div id="carGrid" class="car-grid"></div>
-          </div>
-
-          <!-- 2. 대여 일정 -->
-          <div class="card">
-            <div class="sec-head">
-              <span class="step-num">2</span>
               <h2 class="sec-title">대여 일정</h2>
             </div>
+            <p class="sub" style="margin:-2px 0 10px;">먼저 원하시는 날짜와 시각을 고르시면 예약 가능한 차급을 바로 표시해 드립니다.</p>
             <div class="quick-chips" id="quickChips">
               <button type="button" class="qchip" data-q="tomorrow1">내일 1박</button>
               <button type="button" class="qchip" data-q="weekend">이번 주말</button>
@@ -1042,7 +1059,7 @@
               <div class="cal-grid" id="calDays"></div>
               <div class="cal-legend">
                 <span><i style="background:var(--key);"></i>선택</span>
-                <span><i style="background:var(--red-bg);border:1px solid var(--red);"></i>마감(클릭 불가)</span>
+                <span><i style="background:var(--red-bg);border:1px solid var(--red);"></i>선택 차급 마감</span>
               </div>
             </div>
             <div class="field-row">
@@ -1066,6 +1083,18 @@
               </div>
             </div>
             <p class="sub" style="margin:2px 0 0;">· 24시간 미만 단독 대여는 1일 요금 · 추가 1시간은 일 요금 10%(11시간↑는 1일 일괄)</p>
+          </div>
+
+          <!-- 2. 차급 선택 -->
+          <div class="card">
+            <div class="sec-head">
+              <span class="step-num">2</span>
+              <h2 class="sec-title">차급 선택</h2>
+            </div>
+            <p class="sub">모든 요금은 일반자차 기본 포함 · 24시간 기준입니다. (이미지는 차급 대표 이미지입니다)</p>
+            <div id="availSummary" class="avail-summary hidden"></div>
+            <div id="soldOutBanner" class="note-box hidden" style="background:var(--red-bg);color:var(--red);margin:-4px 0 12px;font-size:12px;"></div>
+            <div id="carGrid" class="car-grid"></div>
           </div>
 
           <!-- 3. 인수 / 반납 장소 -->
@@ -1461,6 +1490,7 @@
             $('availUpdatedTxt').textContent = `마감 현황 기준: ${json.updated_at} (정기 업데이트)`;
           }
           renderSoldOutBanner();
+          renderCars();
           renderCalendar();
           calcQuote();
         }
@@ -1656,12 +1686,25 @@
     }
 
     function renderCars() {
-      $('carGrid').innerHTML = classes.map(c => `
-        <button type="button" class="car-card ${c.id === selectedCarId ? 'active' : ''}" data-id="${c.id}">
+      const sd = $('startDate').value;
+      const ed = $('endDate').value;
+      const st = $('startTime').value || '10:00';
+      const et = $('endTime').value || '10:00';
+      const start = new Date(`${sd}T${st}:00`);
+      const end = new Date(`${ed}T${et}:00`);
+      const hasValidRange = !isNaN(end - start) && end > start;
+      let openCount = 0;
+
+      $('carGrid').innerHTML = classes.map(c => {
+        const isSoldOut = hasValidRange && !!findConflict(c.id, start, end);
+        if (!isSoldOut) openCount++;
+        return `
+        <button type="button" class="car-card ${c.id === selectedCarId ? 'active' : ''} ${isSoldOut ? 'soldout' : ''}" data-id="${c.id}">
           <div class="car-img-wrap">
             <img src="${c.img}" alt="${c.name}" loading="lazy" />
             <span class="car-tag">${c.tag}</span>
             <span class="car-sel-dot">선택됨</span>
+            ${isSoldOut ? '<span class="car-sold-badge">선택 일정 마감</span>' : ''}
           </div>
           <div class="car-body">
             <div class="car-name-row">
@@ -1675,7 +1718,28 @@
             </div>
           </div>
         </button>
-      `).join('');
+      `;
+      }).join('');
+
+      const sumEl = $('availSummary');
+      if (sumEl) {
+        if (hasValidRange) {
+          sumEl.classList.remove('hidden');
+          const closedCount = classes.length - openCount;
+          if (openCount === 0) {
+            sumEl.classList.add('warn');
+            sumEl.textContent = '선택하신 일정은 전 차급 마감입니다. 다른 날짜를 골라 주세요.';
+          } else if (closedCount > 0) {
+            sumEl.classList.remove('warn');
+            sumEl.textContent = `선택하신 일정 예약 가능 ${openCount}/${classes.length} 차급 (마감 ${closedCount}개 표시)`;
+          } else {
+            sumEl.classList.remove('warn');
+            sumEl.textContent = `선택하신 일정 전 차급(${classes.length}개) 예약 가능`;
+          }
+        } else {
+          sumEl.classList.add('hidden');
+        }
+      }
       $('carGrid').querySelectorAll('.car-card').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedCarId = btn.dataset.id;
@@ -1791,6 +1855,7 @@
             calPickStep = 'start';
           }
           renderCalendar();
+          renderCars();
           calcQuote();
         });
       });
@@ -1832,6 +1897,7 @@
         calMonth = s.getMonth();
         calPickStep = 'start';
         renderCalendar();
+        renderCars();
         calcQuote();
       });
     });
@@ -1844,6 +1910,7 @@
           if (!isNaN(d)) { calYear = d.getFullYear(); calMonth = d.getMonth(); }
         }
         renderCalendar();
+        renderCars();
         calcQuote();
       });
     });
