@@ -19,14 +19,14 @@
   <meta property="og:title" content="웨이렌터카 부산지점 · 배차/반납 이용 가이드" />
   <meta property="og:description" content="초량역 내방·부산역·김해공항·노포터미널 픽업 동선, 특약·자주 묻는 증상, 사고 시 긴급연락" />
   <meta property="og:url" content="https://wayrentbusan.github.io/guide.html" />
-  <meta property="og:image" content="https://wayrentbusan.github.io/img/og-thumb.png?v=2" />
+  <meta property="og:image" content="https://wayrentbusan.github.io/img/og-guide.png?v=1" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="웨이렌터카 부산지점 · 배차/반납 이용 가이드" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="웨이렌터카 부산지점 · 배차/반납 이용 가이드" />
   <meta name="twitter:description" content="초량역 내방·부산역·김해공항·노포터미널 픽업 동선, 특약·자주 묻는 증상, 사고 시 긴급연락" />
-  <meta name="twitter:image" content="https://wayrentbusan.github.io/img/og-thumb.png?v=2" />
+  <meta name="twitter:image" content="https://wayrentbusan.github.io/img/og-guide.png?v=1" />
   <meta name="theme-color" content="#0A1C52" />
   <link rel="canonical" href="https://wayrentbusan.github.io/guide.html" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A1C52'/><text x='32' y='44' font-family='sans-serif' font-weight='900' font-size='32' text-anchor='middle' fill='white'>W.</text></svg>" />
@@ -47,6 +47,11 @@
       --shadow: 0 1px 2px rgba(10, 28, 82, .05);
       --kakao: #FEE500;
       --kakao-txt: #191919;
+      --aha-bg: #FFF6E4;
+      --aha-line: rgba(196, 130, 0, .38);
+      --aha-bar: #E08A00;
+      --aha-title: #4A3200;
+      --aha-text: #6B5320;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -63,6 +68,11 @@
         --head-grad: linear-gradient(155deg, #0A153C 0%, #132A72 100%);
         --line: rgba(255, 255, 255, .10);
         --shadow: none;
+        --aha-bg: #2A2112;
+        --aha-line: rgba(255, 190, 92, .32);
+        --aha-bar: #F2A93B;
+        --aha-title: #FFE0AA;
+        --aha-text: #E2CBA0;
       }
     }
     * { box-sizing: border-box; }
@@ -299,6 +309,27 @@
     }
     .copy-btn:active { transform: scale(.99); }
     .sos-note { margin: 8px 2px 0; font-size: 12px; color: var(--faint); }
+
+    /* ---------- After-hours accident report ---------- */
+    .aha {
+      margin-top: 12px; padding: 13px 14px 14px;
+      background: var(--aha-bg); border: 1px solid var(--aha-line);
+      border-left: 4px solid var(--aha-bar); border-radius: 16px;
+    }
+    .aha-head { display: flex; align-items: flex-start; gap: 6px; }
+    .aha-ico { flex-shrink: 0; font-size: 15px; line-height: 1.4; }
+    .aha-t { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; color: var(--aha-title); }
+    .aha-d { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--aha-text); }
+    .aha-d b { font-weight: 800; color: var(--aha-title); }
+    .aha-call {
+      margin-top: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      min-height: 50px; padding: 8px 10px; border-radius: 13px;
+      background: var(--navy); color: #fff; text-decoration: none; text-align: center;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .aha-call small { display: block; font-size: 11.5px; font-weight: 700; opacity: .85; letter-spacing: 0; }
+    .aha-call:active { transform: scale(.98); }
 
     /* ---------- Footer ---------- */
     footer {
@@ -760,6 +791,18 @@
         </a>
       </div>
 
+      <div class="aha" role="note">
+        <div class="aha-head">
+          <span class="aha-ico" aria-hidden="true">🌙</span>
+          <p class="aha-t" data-i18n="after_title">영업시간 외(21:00 ~ 09:00) 사고 접수</p>
+        </div>
+        <p class="aha-d" data-i18n-html="after_desc">영업시간(09:00~21:00) 외에 사고가 발생한 경우 <b>전국렌터카공제조합 1661-7977</b>(ARS 1번, 24시간)으로 바로 접수해 주세요.</p>
+        <a class="aha-call" href="tel:16617977" data-track="click_tel" data-where="guide_after_hours">
+          <span>📞 <span data-i18n="after_call">공제조합 사고접수 전화</span></span>
+          <small data-i18n="after_call_s">1661-7977 · ARS 1번 · 24시간</small>
+        </a>
+      </div>
+
       <button type="button" class="copy-btn" id="copyLink">🔗 <span data-i18n="copy_link">가이드 링크 복사</span></button>
       <p class="sos-note" data-i18n="sos_note">사고·긴급 상황이면 바로 연락 주세요.</p>
     </section>
@@ -907,6 +950,10 @@
       copy_place_link_aria: 'Copy this location link',
       toast_place_copied: ' link copied!',
       sos_note: 'For an accident or emergency, contact us right away.',
+      after_title: 'After-hours Accident Report (21:00 – 09:00)',
+      after_desc: 'Outside business hours (09:00–21:00), please report accidents directly to <b>Korea Rental Car Mutual Aid Association: 1661-7977</b> (press 1, 24/7).',
+      after_call: 'Call the Accident Report Line',
+      after_call_s: '1661-7977 · press 1 · 24/7',
 
       footer_tag: 'Choryang Stn. office · Busan Station · Gimhae Airport · Nopo Terminal',
       footer_back: 'Back to booking page →',
