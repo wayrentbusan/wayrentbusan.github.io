@@ -226,6 +226,11 @@
     .shot figcaption::before { content: "🔍 "; }
     .shots--single { margin-top: 10px; }
 
+    /* Compact inline guide card inside a parking spot (.rspot) */
+    .rspot .rshot { max-width: 260px; margin: 10px auto 0; }
+    .rspot .rshot .shot-btn { border-radius: 12px; }
+    .rspot .rshot figcaption { text-align: center; font-size: 12px; padding: 0 4px; }
+
     /* ---------- Terms ---------- */
     .tlist { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
     .tlist li {
@@ -806,6 +811,12 @@
                   <a class="rlink kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%EC%97%AD%20%EC%84%A0%EC%83%81%EC%A3%BC%EC%B0%A8%EC%9E%A5%20%EB%B6%80%EC%82%B0%20%EB%8F%99%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C%20206" target="_blank" rel="noopener" data-map="kakao" data-i18n="btn_kakao">카카오맵</a>
                   <button type="button" class="rlink" data-copy-addr="부산 동구 중앙대로 206" data-i18n="copy_addr">⧉ 주소 복사</button>
                 </div>
+                <figure class="shot rshot">
+                  <button type="button" class="shot-btn" data-zoom>
+                    <img src="img/guide/busan-deck-spot.jpg?v=1" width="1080" height="1420" loading="lazy" decoding="async" alt="부산역 선상주차장 이동 안내" data-i18n-alt="alt_deck_guide" />
+                  </button>
+                  <figcaption data-i18n="cap_deck_guide">부산역 선상주차장 이동 안내 (탭하면 크게 보기)</figcaption>
+                </figure>
               </div>
             </div>
           </li>
@@ -1160,6 +1171,8 @@
       sec2_sub: 'Please check before signing. Tap the image to read the full original terms.',
       alt_terms: 'Rental terms and usage guide (original)',
       cap_terms: 'Rental terms and usage guide (original)',
+      alt_deck_guide: 'Busan Stn. On-Board Parking Guide',
+      cap_deck_guide: 'Busan Stn. On-Board Parking Guide (tap to zoom)',
       t1_t: 'No smoking',
       t1_b: 'All vehicles are strictly non-smoking. Smoking incurs a ₩200,000 cleaning fee plus a ₩200,000 loss-of-use fee. At pickup you must agree to the non-smoking rule; if you do not, the rental cannot proceed.',
       t2_t: 'Vehicle damage',
